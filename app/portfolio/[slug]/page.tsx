@@ -14,9 +14,10 @@ export function generateStaticParams() {
   return chapters.map((c) => ({ slug: c.slug }));
 }
 
+// A chapter with no projects yet is a thin page: keep it out of Google until real projects are added.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getChapter((await params).slug);
-  return c ? pageMeta({ title: `${c.title} Portfolio`, description: c.intro, path: `/portfolio/${c.slug}/` }) : {};
+  return c ? pageMeta({ title: `${c.title} Portfolio`, description: c.intro, path: `/portfolio/${c.slug}/`, noindex: c.projects.length === 0 }) : {};
 }
 
 export default async function ChapterPage({ params }: Props) {

@@ -1,6 +1,289 @@
 {
   "redirects": [
-    { "source": "/blog/ecommerce-agency-pakistan/", "destination": "/blog/outsource-ecommerce-management/", "permanent": true },
-    { "source": "/blog/ecommerce-agency-pakistan", "destination": "/blog/outsource-ecommerce-management/", "permanent": true }
+    {
+      "source": "/blog/ecommerce-agency-pakistan",
+      "destination": "/blog/outsource-ecommerce-management/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ecommerce-agency-pakistan/",
+      "destination": "/blog/outsource-ecommerce-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/amazon",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/amazon/",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/walmart",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/walmart/",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/etsy",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/etsy/",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/tiktok-shop",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/tiktok-shop/",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/ebay",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/ebay/",
+      "destination": "/services/marketplace-management/",
+      "permanent": true
+    },
+    {
+      "source": "/service/(.*)",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/project/(.*)",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/project_category/(.*)",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/our-team",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/our-team/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-grid",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-grid/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/sample-page",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sample-page/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/five-ways-that-can-develop-your-business/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/five-ways-that-can-develop-your-business",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/five-ways-that-can-develop-your-business/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/five-ways-that-can-develop-your-business-website/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/five-ways-that-can-develop-your-business-website",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/five-ways-that-can-develop-your-business-website/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-bring-fold-to-your-startup/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-bring-fold-to-your-startup",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-bring-fold-to-your-startup/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ways-of-lying-about-your-relationship/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ways-of-lying-about-your-relationship",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ways-of-lying-about-your-relationship/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ten-ways-of-lying-about-your-relationship/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ten-ways-of-lying-about-your-relationship",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ten-ways-of-lying-about-your-relationship/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/10-ways-to-archieve-our-business-goal/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/10-ways-to-archieve-our-business-goal",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/10-ways-to-archieve-our-business-goal/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/necesity-may-give-us-best-virtual-court/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/necesity-may-give-us-best-virtual-court",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/necesity-may-give-us-best-virtual-court/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-manage-a-talented-design-team/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-manage-a-talented-design-team",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-manage-a-talented-design-team/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-manage-a-talented-design-team-2/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-manage-a-talented-design-team-2",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-manage-a-talented-design-team-2/",
+      "destination": "/blog/",
+      "permanent": true
+    }
   ]
 }
