@@ -9,7 +9,7 @@ import { services, getService } from "@/lib/services";
 import { posts } from "@/lib/content";
 import { getPackages } from "@/lib/packages";
 import { Packages } from "@/components/Packages";
-import { pageMeta, JsonLd, ldBreadcrumbs, ldService } from "@/lib/seo";
+import { pageMeta, JsonLd, ldBreadcrumbs, ldService, ldFaq } from "@/lib/seo";
 
 // Lower-case a title for use mid-sentence, keeping acronyms like SEO, PPC and AI.
 const lc = (t: string) => t.split(" ").map((w) => (/^[A-Z]{2,}/.test(w) ? w : w.toLowerCase())).join(" ");
@@ -86,6 +86,23 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
+      {s.faq && (
+        <section className="container-x mt-28 grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <SectionHeading eyebrow="FAQ" title={<>{s.title} <span className="text-gradient">questions.</span></>} />
+          <div className="space-y-3">
+            {s.faq.map((f) => (
+              <details key={f.q} className="glass group p-6 open:border-brand-500/40">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">
+                  <h3 className="text-base font-medium">{f.q}</h3>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 text-brand-400 transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 text-sm leading-relaxed text-white/60">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="container-x mt-28">
         <SectionHeading eyebrow="Explore more" title="Related services" />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -110,7 +127,7 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <CtaBand title={`Let's talk about your ${lc(s.title)}.`} />
-      <JsonLd data={[ldService(s), ldBreadcrumbs([["Services", "/services/"], [s.title, `/services/${s.slug}/`]])]} />
+      <JsonLd data={[ldService(s), ldBreadcrumbs([["Services", "/services/"], [s.title, `/services/${s.slug}/`]]), ...(s.faq ? [ldFaq(s.faq)] : [])]} />
     </>
   );
 }
