@@ -29,6 +29,8 @@ export type Service = {
   features: { title: string; text: string }[];
   process: string[];
   why: string[];
+  /** Optional questions and answers, shown on the page and marked up as FAQPage. */
+  faq?: { q: string; a: string }[];
   packages?: Package[];
 };
 
@@ -38,15 +40,15 @@ const serviceList: Omit<Service, "packages">[] = [
   {
     slug: "marketplace-management",
     title: "Marketplace Management",
-    seoTitle: "Amazon, Walmart & eBay Account Management",
+    seoTitle: "Amazon Account Management Services | Walmart, eBay & TikTok Shop",
     seoDescription:
-      "Amazon, Walmart, eBay, TikTok Shop and Etsy account management: listings, PPC, sourcing, orders and account health, run end to end by eSeller Zone.",
+      "Full-service Amazon account management for US and UK brands, plus Walmart, eBay and TikTok Shop: listings, PPC, inventory, account health and reporting.",
     short: "Amazon, Walmart, eBay and TikTok Shop, run end to end: listings, sourcing, ads and account health.",
     icon: "store",
     category: "Commerce",
     headline: "Sell smarter on every marketplace.",
     intro:
-      "We run your listings, orders, customer support, advertising and account performance on Amazon, Walmart, eBay, TikTok Shop and Etsy, so you can focus on the business while the stores grow.",
+      "Full-service Amazon account management for US and UK brands, plus Walmart, eBay, TikTok Shop and Etsy. We run your listings, orders, customer support, advertising and account health, so you can focus on the business while the stores grow.",
     features: [
       { title: "Private label", text: "Product launch, brand registry and listing strategy for your own brand." },
       { title: "Wholesale", text: "Brand approvals, supplier relationships and repeatable buy-box wins." },
@@ -63,6 +65,13 @@ const serviceList: Omit<Service, "packages">[] = [
       "Private label, wholesale and dropshipping models under one team",
       "Decisions driven by sales, ad and inventory data",
       "Transparent weekly and monthly reporting",
+    ],
+    faq: [
+      { q: "What do Amazon account management services include?", a: "Listing creation and optimization, Sponsored Products and Sponsored Brands management, inventory and FBA shipment planning, account health monitoring, case handling with Seller Support, and weekly reporting. We cover Walmart, eBay and TikTok Shop the same way." },
+      { q: "How much does Amazon account management cost?", a: "Our marketplace management starts at $499 a month for one marketplace. Ad spend is separate and paid directly to Amazon. You get a fixed written scope before work starts." },
+      { q: "Do you manage full Amazon accounts or only ads?", a: "Both. Most clients use full account management, but we also run PPC-only or listing-only projects." },
+      { q: "Do I keep control of my Amazon account?", a: "Yes. You add us as a user in Seller Central with only the permissions we need, and you can remove access at any time. Never share your main login with any agency." },
+      { q: "Which countries do you manage Amazon accounts in?", a: "Mainly Amazon US and Amazon UK, plus Canada and the EU marketplaces. Our team works your business hours." },
     ],
   },
   {
