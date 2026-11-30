@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import { sendForm } from "@/lib/form";
 import { Icon } from "./Icon";
 
 const field = "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/30 outline-none transition focus:border-brand-500/70 focus:bg-white/[0.06]";
@@ -11,21 +12,18 @@ export function ContactForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (!site.formEndpoint) {
-      // No form backend configured yet: open the visitor's email app with the details filled in.
-      const body = `Name: ${data.name}\nEmail: ${data.email}\nPhone/WhatsApp: ${data.phone}\nService: ${data.service}\n\n${data.message}`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`New enquiry: ${data.service}`)}&body=${encodeURIComponent(body)}`;
-      setState("done");
-      return;
-    }
+    const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    if (d.website_url) return; // spam trap
     setState("sending");
-    try {
-      const res = await fetch(site.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-      setState(res.ok ? "done" : "error");
-    } catch {
-      setState("error");
-    }
+    const ok = await sendForm(`New enquiry: ${d.service} (${d.name})`, {
+      Name: d.name,
+      Email: d.email,
+      "Phone / WhatsApp": d.phone,
+      Service: d.service,
+      Message: d.message,
+      Page: typeof window !== "undefined" ? window.location.href : "",
+    });
+    setState(ok ? "done" : "error");
   };
 
   if (state === "done")
@@ -56,6 +54,7 @@ export function ContactForm() {
         </label>
       </div>
       <label className="block"><span className="mb-2 block text-sm text-white/60">Tell us about your project</span><textarea required name="message" rows={5} className={field} placeholder="Your goals, current platforms, timeline and budget range." /></label>
+      <input type="text" name="website_url" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <button disabled={state === "sending"} className="btn-primary w-full disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Send message"} <Icon name="arrow" className="h-4 w-4" />
       </button>

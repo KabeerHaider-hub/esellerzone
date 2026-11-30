@@ -1,19 +1,21 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { CompareRow, Package } from "@/lib/packages";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
+import { PackageRequest, CUSTOM } from "./PackageRequest";
 
 const gridCols = (n: number) => (n === 4 ? "md:grid-cols-2 xl:grid-cols-4" : n === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3");
 
 /** Package cards (each with a "View full package" toggle), a custom package card, and a comparison chart. */
 export function Packages({ packages, compare, serviceTitle }: { packages: Package[]; compare: CompareRow[]; serviceTitle: string }) {
+  const [req, setReq] = useState<string | null>(null);
   return (
     <>
+      <PackageRequest open={req !== null} onClose={() => setReq(null)} serviceTitle={serviceTitle} packages={packages} initial={req ?? packages[0].name} />
       <div className={`mt-14 grid items-start gap-5 ${gridCols(packages.length)}`}>
-        {packages.map((p, i) => <PackageCard key={p.name} p={p} i={i} />)}
+        {packages.map((p, i) => <PackageCard key={p.name} p={p} i={i} onRequest={() => setReq(p.name)} />)}
       </div>
 
       <Reveal>
@@ -23,16 +25,16 @@ export function Packages({ packages, compare, serviceTitle }: { packages: Packag
             <h3 className="mt-2 font-display text-2xl font-semibold text-white">Create your own custom package</h3>
             <p className="mt-2 max-w-xl text-sm text-white/55">Need something different? Pick exactly what you need and we&apos;ll build a {serviceTitle.toLowerCase()} package and quote around it.</p>
           </div>
-          <Link href="/contact/" className="btn-primary shrink-0">Build my package <Icon name="arrow" className="h-4 w-4" /></Link>
+          <button type="button" onClick={() => setReq(CUSTOM)} className="btn-primary shrink-0">Build my package <Icon name="arrow" className="h-4 w-4" /></button>
         </div>
       </Reveal>
 
-      {compare.length > 0 && <CompareChart packages={packages} rows={compare} />}
+      {compare.length > 0 && <CompareChart packages={packages} rows={compare} onRequest={setReq} />}
     </>
   );
 }
 
-function PackageCard({ p, i }: { p: Package; i: number }) {
+function PackageCard({ p, i, onRequest }: { p: Package; i: number; onRequest: () => void }) {
   const [open, setOpen] = useState(false);
   const featured = !!p.popular;
   return (
@@ -80,7 +82,7 @@ function PackageCard({ p, i }: { p: Package; i: number }) {
         </AnimatePresence>
 
         <div className="flex-1" />
-        <Link href="/contact/" className={`${featured ? "btn-primary" : "btn-ghost"} mt-7 w-full`}>Get started</Link>
+        <button type="button" onClick={onRequest} className={`${featured ? "btn-primary" : "btn-ghost"} mt-7 w-full`}>Get started</button>
       </div>
     </Reveal>
   );
@@ -92,7 +94,7 @@ function Cell({ v }: { v: string | boolean }) {
   return <span className="text-white/75">{v}</span>;
 }
 
-function CompareChart({ packages, rows }: { packages: Package[]; rows: CompareRow[] }) {
+function CompareChart({ packages, rows, onRequest }: { packages: Package[]; rows: CompareRow[]; onRequest: (name: string) => void }) {
   const pop = packages.findIndex((p) => p.popular);
   const col = (i: number) => (i === pop ? "bg-brand-500/[0.07]" : "");
   return (
@@ -127,7 +129,7 @@ function CompareChart({ packages, rows }: { packages: Package[]; rows: CompareRo
                 <th scope="row" className="sticky left-0 z-10 bg-ink-900 px-5 py-5" />
                 {packages.map((p, i) => (
                   <td key={p.name} className={`px-4 py-5 text-center ${col(i)}`}>
-                    <Link href="/contact/" className={`${i === pop ? "btn-primary" : "btn-ghost"} !px-4 !py-2 text-xs`}>Choose</Link>
+                    <button type="button" onClick={() => onRequest(p.name)} className={`${i === pop ? "btn-primary" : "btn-ghost"} !px-4 !py-2 text-xs`}>Choose</button>
                   </td>
                 ))}
               </tr>
