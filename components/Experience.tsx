@@ -112,8 +112,8 @@ export function Cursor() {
   if (!enabled) return null;
   return (
     <>
-      <div ref={ring} className="pointer-events-none fixed left-0 top-0 z-[90] h-9 w-9 rounded-full border border-brand-500/70 transition-[background-color] duration-200" />
-      <div ref={dot} className="pointer-events-none fixed left-0 top-0 z-[91] h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_10px_2px_rgba(255,89,13,0.9)]" />
+      <div ref={ring} className="pointer-events-none fixed left-0 top-0 z-[200] h-9 w-9 rounded-full border border-brand-500/70 transition-[background-color] duration-200" />
+      <div ref={dot} className="pointer-events-none fixed left-0 top-0 z-[201] h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_10px_2px_rgba(255,89,13,0.9)]" />
     </>
   );
 }
