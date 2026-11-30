@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...base,
     ...services.map((s) => ({ url: `${site.domain}/services/${s.slug}/` })),
-    ...chapters.map((c) => ({ url: `${site.domain}/portfolio/${c.slug}/` })),
+    ...chapters.filter((c) => c.projects.length > 0).map((c) => ({ url: `${site.domain}/portfolio/${c.slug}/` })),
     ...posts.map((p) => ({ url: `${site.domain}/blog/${p.slug}/`, lastModified: p.date })),
   ];
 }
