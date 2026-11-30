@@ -1,3 +1,4 @@
+import { servicePackages, type Package } from "./packages";
 export type IconName =
   | "store"
   | "cart"
@@ -11,7 +12,7 @@ export type IconName =
   | "target"
   | "book";
 
-export type Package = { name: string; price: string; note: string; features: string[] };
+export type { Package };
 
 export type Service = {
   slug: string;
@@ -33,7 +34,7 @@ export type Service = {
 
 const steps = (a: string, b: string, c: string, d: string, e: string) => [a, b, c, d, e];
 
-export const services: Service[] = [
+const serviceList: Omit<Service, "packages">[] = [
   {
     slug: "marketplace-management",
     title: "Marketplace Management",
@@ -62,11 +63,6 @@ export const services: Service[] = [
       "Private label, wholesale and dropshipping models under one team",
       "Decisions driven by sales, ad and inventory data",
       "Transparent weekly and monthly reporting",
-    ],
-    packages: [
-      { name: "Starter", price: "$499/mo", note: "One marketplace", features: ["Up to 50 listings", "Listing optimisation", "Order & inventory handling", "Monthly report"] },
-      { name: "Professional", price: "$999/mo", note: "Up to 2 marketplaces", features: ["Up to 150 listings", "PPC management", "Account health monitoring", "Bi-weekly reporting"] },
-      { name: "Business", price: "$1,499/mo", note: "Up to 4 marketplaces", features: ["Unlimited growth plan", "Dedicated account manager", "Sourcing support", "Weekly reporting"] },
     ],
   },
   {
@@ -97,11 +93,6 @@ export const services: Service[] = [
       "From simple stores to high-volume platforms",
       "Scalable, secure builds",
       "Training and ongoing support after launch",
-    ],
-    packages: [
-      { name: "Basic", price: "$999", note: "Up to 100 products", features: ["Theme customisation", "Payment setup", "Basic SEO", "Launch support"] },
-      { name: "Professional", price: "$1,699", note: "Unlimited products", features: ["Custom design", "Apps & integrations", "Speed optimisation", "30 days support"] },
-      { name: "Business", price: "$2,999", note: "Growth-ready store", features: ["Advanced features", "Automation flows", "Dedicated account manager", "90 days support"] },
     ],
   },
   {
@@ -153,11 +144,6 @@ export const services: Service[] = [
     ],
     process: steps("Consultation & requirements", "Planning & app structure", "UI/UX & prototype", "Development & testing", "Launch & ongoing support"),
     why: ["Built for your users and business model", "End-to-end team from strategy to post-launch", "Scalable and secure architecture", "Regular updates, documentation and support"],
-    packages: [
-      { name: "Starter", price: "$2,499", note: "One platform", features: ["Up to 8 screens", "Core features", "Store submission", "30 days support"] },
-      { name: "Professional", price: "$5,999", note: "iOS & Android", features: ["Up to 20 screens", "API integrations", "Admin panel", "60 days support"] },
-      { name: "Business", price: "$9,999", note: "Full platform", features: ["Custom backend", "Multiple user roles", "Analytics", "90 days support"] },
-    ],
   },
   {
     slug: "software-solutions",
@@ -183,11 +169,6 @@ export const services: Service[] = [
     ],
     process: steps("Consultation & analysis", "Planning & architecture", "UI/UX & prototype", "Development & testing", "Deployment, training & support"),
     why: ["Built around your real processes", "Planning through support in one team", "Scalable, secure systems", "User training and post-launch help"],
-    packages: [
-      { name: "Starter", price: "$999", note: "Focused tool", features: ["Core module", "User roles", "Cloud hosting setup", "Training session"] },
-      { name: "Professional", price: "$2,499", note: "Multi-module", features: ["Dashboards", "Integrations", "Reporting", "60 days support"] },
-      { name: "Enterprise", price: "$4,999", note: "Full system", features: ["Custom architecture", "Advanced automation", "Priority support", "Team training"] },
-    ],
   },
   {
     slug: "ai-automation",
@@ -238,11 +219,6 @@ export const services: Service[] = [
     ],
     process: steps("Consultation & audit", "Research & strategy", "On-page & technical fixes", "Content & authority building", "Monitoring & growth"),
     why: ["One organised strategy across every SEO type", "Research-driven decisions", "Built for long-term organic growth", "Clear monthly progress reports"],
-    packages: [
-      { name: "Basic", price: "$849/mo", note: "10 keywords", features: ["Technical audit", "On-page SEO", "Local SEO", "Monthly report"] },
-      { name: "Professional", price: "$1,549/mo", note: "20 keywords", features: ["Content optimisation", "Link building", "Competitor tracking", "Monthly report"] },
-      { name: "Elite", price: "$2,149/mo", note: "30 keywords", features: ["Content production", "Advanced link building", "CRO insights", "Strategy calls"] },
-    ],
   },
   {
     slug: "ppc-paid-advertising",
@@ -268,11 +244,6 @@ export const services: Service[] = [
     ],
     process: steps("Consultation & audit", "Research & strategy", "Setup & tracking", "Launch & active management", "Testing, reporting & scaling"),
     why: ["Results-focused strategy", "Multi-channel expertise", "Continuous A/B testing", "Transparent reporting with a dedicated manager"],
-    packages: [
-      { name: "Basic", price: "$1,399/mo", note: "One channel", features: ["Campaign setup", "Conversion tracking", "Monthly optimisation", "Monthly report"] },
-      { name: "Professional", price: "$3,999/mo", note: "Multi-channel", features: ["Google + Meta", "Retargeting", "Creative testing", "Bi-weekly report"] },
-      { name: "Elite", price: "$6,999/mo", note: "Full funnel", features: ["All channels", "Landing pages", "Dedicated manager", "Weekly report"] },
-    ],
   },
   {
     slug: "social-media-marketing",
@@ -298,11 +269,6 @@ export const services: Service[] = [
     ],
     process: steps("Consultation & audit", "Strategy & content plan", "Content creation", "Publishing & engagement", "Reporting & optimisation"),
     why: ["Brand-focused approach", "Strategy through reporting, fully managed", "Consistent, platform-native content", "Clear reporting and support"],
-    packages: [
-      { name: "Startup", price: "$449/mo", note: "3 posts / week", features: ["2 platforms", "Content design", "Scheduling", "Monthly report"] },
-      { name: "Professional", price: "$999/mo", note: "5 posts / week", features: ["3 platforms", "Reels & stories", "Community management", "Monthly report"] },
-      { name: "Plus", price: "$1,499/mo", note: "Up to 10 posts / week", features: ["All platforms", "Video content", "Influencer outreach", "Bi-weekly report"] },
-    ],
   },
   {
     slug: "branding-creative",
@@ -328,11 +294,6 @@ export const services: Service[] = [
     ],
     process: steps("Discovery & consultation", "Research & direction", "Concept development", "Design & refinement", "Delivery & brand support"),
     why: ["Strategy-led concepts", "One partner for every creative need", "Consistent identity across platforms", "Revisions and full source files included"],
-    packages: [
-      { name: "Brand Starter", price: "$399", note: "Essentials", features: ["Logo concepts", "Colour palette", "Typography", "Source files"] },
-      { name: "Professional", price: "$899", note: "Full identity", features: ["Logo suite", "Brand guidelines", "Stationery", "Social kit"] },
-      { name: "Business Creative", price: "$1,499", note: "Brand + launch", features: ["Everything in Professional", "Packaging or brochure", "Motion logo", "Launch creatives"] },
-    ],
   },
   {
     slug: "ebook-writing-publishing",
@@ -360,5 +321,7 @@ export const services: Service[] = [
     why: ["Experienced writers across genres", "Everything from manuscript to marketing", "You keep 100% of rights and royalties", "Clear milestones and revisions"],
   },
 ];
+
+export const services: Service[] = serviceList.map((s) => ({ ...s, packages: servicePackages[s.slug]?.packages }));
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);

@@ -7,6 +7,8 @@ import { Icon } from "@/components/Icon";
 import { Spotlight } from "@/components/Spotlight";
 import { services, getService } from "@/lib/services";
 import { posts } from "@/lib/content";
+import { getPackages } from "@/lib/packages";
+import { Packages } from "@/components/Packages";
 import { pageMeta, JsonLd, ldBreadcrumbs, ldService } from "@/lib/seo";
 
 // Lower-case a title for use mid-sentence, keeping acronyms like SEO, PPC and AI.
@@ -27,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
+  const pk = getPackages(s.slug);
   const others = services.filter((x) => x.slug !== s.slug);
   const reading = posts.filter((p) => p.services?.includes(s.slug)).slice(0, 4);
   const more = [...others.filter((x) => x.category === s.category), ...others.filter((x) => x.category !== s.category)].slice(0, 3);
@@ -36,7 +39,7 @@ export default async function ServicePage({ params }: Props) {
       <PageHero eyebrow={s.title} eyebrowIsH1 title={s.headline} text={s.intro}>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Link href="/contact/" className="btn-primary">Get a free quote <Icon name="arrow" className="h-4 w-4" /></Link>
-          {s.packages && <a href="#packages" className="btn-ghost">View packages</a>}
+          {pk && <a href="#packages" className="btn-ghost">View packages</a>}
         </div>
       </PageHero>
 
@@ -76,31 +79,10 @@ export default async function ServicePage({ params }: Props) {
         </ul>
       </section>
 
-      {s.packages && (
+      {pk && (
         <section id="packages" className="container-x mt-28 scroll-mt-28">
-          <SectionHeading center eyebrow="Packages" title={<>Transparent <span className="text-gradient">starting packages.</span></>} text="Every business is different. These are starting points; we'll tailor the final scope and quote to you." />
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
-            {s.packages.map((p, i) => {
-              const featured = i === 1;
-              return (
-                <Reveal key={p.name} delay={i * 0.08}>
-                  <div className={`relative h-full rounded-3xl border p-8 ${featured ? "border-brand-500/60 bg-gradient-to-b from-brand-500/15 to-ink-900 shadow-[0_0_60px_-20px_rgba(255,89,13,0.7)]" : "border-white/10 bg-white/[0.03]"}`}>
-                    {featured && <span className="absolute -top-3 left-8 rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-ink-950">Most popular</span>}
-                    <h3 className="font-display text-xl font-semibold text-white">{p.name}</h3>
-                    <p className="mt-1 text-sm text-white/50">{p.note}</p>
-                    <p className="mt-6 text-xs uppercase tracking-[0.2em] text-white/40">Starting at</p>
-                    <p className="h-display mt-1 text-4xl">{p.price}</p>
-                    <ul className="mt-8 space-y-3 text-sm">
-                      {p.features.map((f) => (
-                        <li key={f} className="flex gap-3 text-white/70"><Icon name="check" className="h-5 w-5 shrink-0 text-brand-500" />{f}</li>
-                      ))}
-                    </ul>
-                    <Link href="/contact/" className={`${featured ? "btn-primary" : "btn-ghost"} mt-8 w-full`}>Get started</Link>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+          <SectionHeading center eyebrow="Packages" title={<>Transparent <span className="text-gradient">starting packages.</span></>} text="Open any package to see everything it includes, compare them side by side, or build your own custom package." />
+          <Packages packages={pk.packages} compare={pk.compare} serviceTitle={s.title} />
         </section>
       )}
 
