@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { services } from "@/lib/services";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollFx";
 import { SmoothScroll, Cursor, Grain } from "@/components/Experience";
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Cursor />
         <Grain />
         <ScrollProgress />
-        <Header />
+        <Header services={services.map(({ slug, title, short, icon, category }) => ({ slug, title, short, icon, category }))} />
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={ldSiteGraph()} />
