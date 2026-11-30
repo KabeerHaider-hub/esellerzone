@@ -61,7 +61,7 @@
       "permanent": true
     },
     {
-      "source": "/service/:path*",
+      "source": "/service/(.*)",
       "destination": "/services/",
       "permanent": true
     },
@@ -76,12 +76,12 @@
       "permanent": true
     },
     {
-      "source": "/project/:path*",
+      "source": "/project/(.*)",
       "destination": "/portfolio/",
       "permanent": true
     },
     {
-      "source": "/project_category/:path*",
+      "source": "/project_category/(.*)",
       "destination": "/portfolio/",
       "permanent": true
     },
@@ -96,17 +96,17 @@
       "permanent": true
     },
     {
-      "source": "/category/:path*",
+      "source": "/category/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
     {
-      "source": "/tag/:path*",
+      "source": "/tag/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
     {
-      "source": "/author/:path*",
+      "source": "/author/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -151,7 +151,7 @@
       "permanent": true
     },
     {
-      "source": "/five-ways-that-can-develop-your-business/:path*",
+      "source": "/five-ways-that-can-develop-your-business/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -166,7 +166,7 @@
       "permanent": true
     },
     {
-      "source": "/five-ways-that-can-develop-your-business-website/:path*",
+      "source": "/five-ways-that-can-develop-your-business-website/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -181,7 +181,7 @@
       "permanent": true
     },
     {
-      "source": "/how-to-bring-fold-to-your-startup/:path*",
+      "source": "/how-to-bring-fold-to-your-startup/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -196,7 +196,7 @@
       "permanent": true
     },
     {
-      "source": "/ways-of-lying-about-your-relationship/:path*",
+      "source": "/ways-of-lying-about-your-relationship/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -211,7 +211,7 @@
       "permanent": true
     },
     {
-      "source": "/ten-ways-of-lying-about-your-relationship/:path*",
+      "source": "/ten-ways-of-lying-about-your-relationship/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -226,7 +226,7 @@
       "permanent": true
     },
     {
-      "source": "/10-ways-to-archieve-our-business-goal/:path*",
+      "source": "/10-ways-to-archieve-our-business-goal/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -241,7 +241,7 @@
       "permanent": true
     },
     {
-      "source": "/necesity-may-give-us-best-virtual-court/:path*",
+      "source": "/necesity-may-give-us-best-virtual-court/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -256,7 +256,7 @@
       "permanent": true
     },
     {
-      "source": "/how-to-manage-a-talented-design-team/:path*",
+      "source": "/how-to-manage-a-talented-design-team/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
@@ -271,7 +271,7 @@
       "permanent": true
     },
     {
-      "source": "/how-to-manage-a-talented-design-team-2/:path*",
+      "source": "/how-to-manage-a-talented-design-team-2/(.*)",
       "destination": "/blog/",
       "permanent": true
     },
