@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import type { Package } from "@/lib/packages";
+import { priceParts, type Package } from "@/lib/packages";
 import { site } from "@/lib/site";
 import { sendForm } from "@/lib/form";
 import { Icon } from "./Icon";
@@ -50,7 +50,7 @@ export function PackageRequest({
       "Phone / WhatsApp": d.phone,
       "Company / website": d.company,
       Service: serviceTitle,
-      "Requested package": isCustom ? CUSTOM : `${choice} (${pkg?.price ?? ""})`,
+      "Requested package": isCustom ? CUSTOM : `${choice} (${pkg ? `${priceParts(pkg.price).amount} ${priceParts(pkg.price).label}` : ""})`,
       "Package includes": isCustom ? "" : (pkg?.details ?? []).map((x) => `• ${x}`).join("\n"),
       "Custom package: selected items": isCustom ? picked.map((x) => `• ${x}`).join("\n") : "",
       "Budget range": d.budget,
@@ -99,7 +99,7 @@ export function PackageRequest({
                 <label className="block">
                   <span className="mb-2 block text-sm text-white/60">Package</span>
                   <select name="package" value={choice} onChange={(e) => setChoice(e.target.value)} className={`${field} [&>option]:bg-ink-900`}>
-                    {packages.map((p) => <option key={p.name} value={p.name}>{p.name} ({p.price})</option>)}
+                    {packages.map((p) => <option key={p.name} value={p.name}>{p.name} ({priceParts(p.price).amount} {priceParts(p.price).short})</option>)}
                     <option value={CUSTOM}>{CUSTOM}</option>
                   </select>
                 </label>

@@ -916,4 +916,10 @@ export const servicePackages: Record<string, ServicePackages> = {
   },
 };
 
+/** Marketing (SEO, PPC, social media) and marketplace packages are billed monthly ("/mo" in the price); everything else is a one-time fee. */
+export const priceParts = (price: string) => {
+  const monthly = price.includes("/mo");
+  return { amount: price.replace("/mo", ""), monthly, label: monthly ? "per month" : "one-time fee", short: monthly ? "/month" : "one-time" };
+};
+
 export const getPackages = (slug: string): ServicePackages | undefined => servicePackages[slug];
