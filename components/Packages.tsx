@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import type { CompareRow, Package } from "@/lib/packages";
+import { priceParts, type CompareRow, type Package } from "@/lib/packages";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 import { PackageRequest, CUSTOM } from "./PackageRequest";
@@ -23,7 +23,7 @@ export function Packages({ packages, compare, serviceTitle }: { packages: Packag
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-brand-400">Custom package</p>
             <h3 className="mt-2 font-display text-2xl font-semibold text-white">Create your own custom package</h3>
-            <p className="mt-2 max-w-xl text-sm text-white/55">Need something different? Pick exactly what you need and we&apos;ll build a {serviceTitle.toLowerCase()} package and quote around it.</p>
+            <p className="mt-2 max-w-xl text-sm text-white/55">Need something different? Pick exactly what you need and we&apos;ll build a package and quote around it.</p>
           </div>
           <button type="button" onClick={() => setReq(CUSTOM)} className="btn-primary shrink-0">Build my package <Icon name="arrow" className="h-4 w-4" /></button>
         </div>
@@ -44,7 +44,7 @@ function PackageCard({ p, i, onRequest }: { p: Package; i: number; onRequest: ()
         <h3 className="font-display text-xl font-semibold text-white">{p.name}</h3>
         <p className="mt-1 text-sm text-white/50">Ideal for {p.ideal.charAt(0).toLowerCase() + p.ideal.slice(1)}</p>
         <p className="mt-6 text-xs uppercase tracking-[0.2em] text-white/40">Starting at</p>
-        <p className="h-display mt-1 text-4xl">{p.price}</p>
+        <p className="mt-1 flex items-baseline gap-2"><span className="h-display text-4xl">{priceParts(p.price).amount}</span><span className="text-sm text-white/50">{priceParts(p.price).label}</span></p>
         <ul className="mt-7 space-y-3 text-sm">
           {p.highlights.map((f) => (
             <li key={f} className="flex gap-3 text-white/75"><Icon name="check" className="h-5 w-5 shrink-0 text-brand-500" />{f}</li>
@@ -111,7 +111,8 @@ function CompareChart({ packages, rows, onRequest }: { packages: Package[]; rows
                   <th key={p.name} scope="col" className={`min-w-[8rem] px-3 py-5 text-center align-bottom sm:px-4 ${col(i)}`}>
                     {i === pop && <span className="mb-2 inline-block rounded-full bg-brand-500 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-950">Popular</span>}
                     <span className="block font-display text-base font-semibold text-white">{p.name}</span>
-                    <span className="mt-1 block font-display text-lg text-brand-400">{p.price}</span>
+                    <span className="mt-1 block font-display text-lg text-brand-400">{priceParts(p.price).amount}</span>
+                    <span className="block text-[11px] font-normal text-white/45">{priceParts(p.price).label}</span>
                   </th>
                 ))}
               </tr>
