@@ -8,6 +8,19 @@ import { site } from "@/lib/site";
 import { getService } from "@/lib/services";
 import { pageMeta, JsonLd, ldPost, ldBreadcrumbs, ldFaq } from "@/lib/seo";
 
+/** Renders [text](/internal/path/) links inside article text. */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[^)]*\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+        return m ? <Link key={i} href={m[2]} className="text-brand-400 underline underline-offset-4 hover:text-white">{m[1]}</Link> : part;
+      })}
+    </>
+  );
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -41,8 +54,8 @@ export default async function PostPage({ params }: Props) {
           {p.body.map((b, i) => (
             <div key={i}>
               {b.h && <h2>{b.h}</h2>}
-              {b.p && <p>{b.p}</p>}
-              {b.list && <ul>{b.list.map((l) => <li key={l}>{l}</li>)}</ul>}
+              {b.p && <p><Inline text={b.p} /></p>}
+              {b.list && <ul>{b.list.map((l) => <li key={l}><Inline text={l} /></li>)}</ul>}
             </div>
           ))}
         </div>
