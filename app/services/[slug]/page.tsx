@@ -9,6 +9,7 @@ import { services, getService } from "@/lib/services";
 import { posts } from "@/lib/content";
 import { getPackages } from "@/lib/packages";
 import { Packages } from "@/components/Packages";
+import { ServiceScene } from "@/components/ServiceScene";
 import { pageMeta, JsonLd, ldBreadcrumbs, ldService, ldFaq } from "@/lib/seo";
 
 // Lower-case a title for use mid-sentence, keeping acronyms like SEO, PPC and AI.
@@ -36,7 +37,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow={s.title} eyebrowIsH1 title={s.headline} text={s.intro}>
+      <PageHero eyebrow={s.title} eyebrowIsH1 title={s.headline} text={s.intro} background={<ServiceScene slug={s.slug} />}>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Link href="/contact/" className="btn-primary">Get a free quote <Icon name="arrow" className="h-4 w-4" /></Link>
           {pk && <a href="#packages" className="btn-ghost">View packages</a>}
