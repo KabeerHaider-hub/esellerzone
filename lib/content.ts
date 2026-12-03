@@ -79,6 +79,38 @@ export type Post = {
 // Starter articles for SEO. Add new posts to this array; pages and the sitemap update automatically.
 export const posts: Post[] = [
   {
+    slug: "sell-on-amazon-uk-europe-from-us",
+    services: ["marketplace-management", "ppc-paid-advertising"],
+    title: "How to Sell on Amazon UK and Europe from the US",
+    excerpt: "A practical guide for US brands expanding to Amazon UK and the EU: accounts, VAT, compliance, fulfilment options, listings and advertising.",
+    date: "2026-12-03",
+    readMins: 8,
+    category: "Amazon",
+    body: [
+      { p: "Once a product works on Amazon.com, the UK and European marketplaces are the natural next step. Shoppers there already trust Amazon, and a proven listing gives you a head start. Expansion is not a copy-and-paste job, though. Tax, product compliance, fulfilment and language all change at the border. This guide walks through the order we follow when we take a US brand to Amazon.co.uk and the EU stores." },
+      { h: "Step 1: Decide whether the product is ready to travel", list: ["Check demand: search the UK and German marketplaces for your main keywords and look at the competing listings, prices and review counts", "Check margin: fees, shipping, duties, VAT and storage all differ, so rebuild your profit calculation per marketplace instead of reusing US numbers", "Check compliance early: some categories need extra testing, marking or documents in the UK and EU", "Check your brand: register or extend your trademark so you can use Amazon Brand Registry in each region"] },
+      { p: "If you have not enrolled yet, our [Amazon Brand Registry guide](/blog/amazon-brand-registry-guide/) explains the trademark requirements and how registry protects your listings in new marketplaces." },
+      { h: "Step 2: Set up selling in Europe", p: "From Seller Central you can add the European marketplaces to your existing account and manage them from one login, rather than starting from scratch. Amazon will ask for verification details for Europe, and the UK and each EU store are switched on separately. You can choose which stores to sell in, so many brands start with the UK, then add Germany, and expand from there." },
+      { h: "Step 3: Sort out VAT before you ship", p: "VAT is the step that catches most US sellers out. In general, if you store goods in the UK or an EU country, you need to register for VAT there and file returns. Prices shown to consumers in the UK and EU include VAT, so it comes out of your listed price, not on top of it." },
+      { list: ["Register for UK VAT before inventory arrives at a UK fulfilment centre", "If you store stock in EU countries, expect to register in each country where it is held", "The EU One-Stop Shop (OSS) scheme can simplify reporting of cross-border sales to consumers", "Use an accountant or a VAT service that specialises in e-commerce. Rules change, and penalties for late registration are costly"] },
+      { h: "Step 4: Check product compliance and EPR", list: ["UK: products in many categories need UKCA or CE marking, plus a UK-based responsible person or importer details on the packaging or paperwork", "EU: CE marking where required, and an EU-based economic operator for many product types", "Extended Producer Responsibility (EPR): Germany and France require registration for packaging and certain product categories such as electronics and batteries before you sell there", "Labelling: local language safety warnings, instructions and importer address where the rules require them"] },
+      { p: "Amazon can block listings that are missing compliance details, so collect certificates and registration numbers before you create the offers." },
+      { h: "Step 5: Choose how to fulfil orders", list: ["FBA in the UK: send stock to UK fulfilment centres for fast Prime delivery to UK shoppers", "FBA in the EU: store stock in one EU country and let Amazon ship to the others, or use Pan-European FBA to spread stock across countries (this usually means more VAT registrations)", "Remote fulfilment with FBA: Amazon can serve some other marketplaces from your existing FBA stock, which is a low-risk way to test demand", "Merchant fulfilled: possible, but long delivery times from the US rarely compete with local Prime offers"] },
+      { p: "Most brands start with UK FBA plus a single EU hub, then move to wider storage once sales justify the extra tax filings." },
+      { h: "Step 6: Localise listings, not just translate them", p: "Seller Central can copy listings to other marketplaces, which saves time, but machine translation is only a starting point. Shoppers search with local words and spellings, so keyword research has to be done again for each store." },
+      { list: ["Research keywords natively in each marketplace: 'trainers' not 'sneakers' in the UK, and German compound words in Germany", "Have titles, bullets and A+ content translated by a native speaker who understands the category", "Use metric sizes and local units next to imperial where it helps", "Price with local competitors in mind, and remember the price includes VAT"] },
+      { p: "Our [Amazon listing optimization guide](/blog/amazon-listing-optimization-guide/) covers the title, bullet and backend keyword work you will repeat for each marketplace." },
+      { h: "Step 7: Launch with advertising", p: "A new marketplace means no sales history and no reviews, so organic ranking starts from zero. Sponsored Products campaigns help the listing collect its first sales and show which search terms convert. Start with automatic campaigns to learn local search behaviour, then build manual campaigns around the terms that work. Set budgets per marketplace and track ACoS in local currency." },
+      { h: "Common expansion mistakes", list: ["Shipping stock before VAT registration is in place", "Copying US prices and forgetting that VAT is included", "Relying on machine translation for titles and bullets", "Ignoring EPR registration in Germany or France", "Expanding to every EU store at once instead of proving one market first"] },
+      { p: "eSeller Zone helps US brands launch and manage Amazon UK and EU accounts, from listings and compliance checklists to advertising, as part of our marketplace management service. We work with your accountant on VAT rather than giving tax advice ourselves." },
+    ],
+    faq: [
+      { q: "Do I need a separate Amazon account to sell in the UK and Europe?", a: "No. You can add the UK and EU marketplaces to your existing Seller Central account and manage them from one login, after completing Amazon's verification for Europe." },
+      { q: "Do US sellers need to register for UK VAT?", a: "Generally yes if you store inventory in the UK, for example in Amazon UK fulfilment centres. Speak to a VAT specialist before you ship, because the rules depend on your setup." },
+      { q: "Which European Amazon marketplace should I start with?", a: "Most US brands start with the UK because of the shared language, then add Germany, Amazon's largest European store. Check demand for your keywords in each market before deciding." },
+    ],
+  },
+  {
     slug: "amazon-account-suspension-appeal",
     services: ["marketplace-management"],
     title: "Amazon Account Suspended? How to Write an Appeal That Works",
