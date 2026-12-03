@@ -56,7 +56,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
           <HeroCopy>
             {/* The keyword line is the page's <h1>; the big slogan below is styled text. */}
             <FadeIn delay={0.2}><h1 className="eyebrow">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> E-commerce &amp; digital marketing agency for US, UK &amp; global brands
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Digital agency for websites, apps, e-commerce &amp; marketing, serving US, UK &amp; global brands
             </h1></FadeIn>
             <p className="h-display mt-8 text-[2.9rem] leading-[0.98] sm:text-7xl lg:text-[6.2rem]">
               <SplitReveal text="We grow your business," delay={0.15} />
@@ -64,7 +64,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
               <SplitReveal text="not your expenses." delay={0.55} accentFrom={0} />
             </p>
             <FadeIn delay={1.1} className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
-              An e-commerce and digital marketing agency for US, UK and global brands: marketplaces, stores, websites, AI and marketing, run by one team that only wins when you do.
+              A full-service digital agency for US, UK and global brands: websites, mobile apps, software and AI, online stores and marketplaces, SEO and ads, branding and ebook publishing, run by one team that only wins when you do.
             </FadeIn>
             <FadeIn delay={1.3} className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Magnetic><Link href="/contact/" className="btn-primary">Get a free growth plan <Icon name="arrow" className="h-4 w-4" /></Link></Magnetic>
@@ -113,7 +113,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
         <span className="eyebrow">Who we are</span>
         <div className="mt-8">
           <ScrollText
-            text="We're the team behind brands that sell everywhere. Marketplaces, stores, software and marketing, built and run as one growth engine, so you can focus on what you do best."
+            text="We're the team behind brands that sell everywhere. Websites, apps, online stores, marketplaces, marketing and ebooks, built and run as one growth engine, so you can focus on what you do best."
             accent={["sell", "everywhere", "growth", "engine"]}
           />
         </div>
@@ -168,7 +168,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
       <section className="relative mt-32 overflow-hidden py-24">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-brand-500/[0.06] to-transparent" />
         <div className="container-x relative grid gap-14 lg:grid-cols-2">
-          <SectionHeading eyebrow="Why eSeller Zone" title={<>An e-commerce agency whose success <span className="text-gradient">is tied to yours.</span></>} text="We're a growth partner, not a vendor. That means honest advice, transparent reporting and plans that scale with your revenue." />
+          <SectionHeading eyebrow="Why eSeller Zone" title={<>A digital agency whose success <span className="text-gradient">is tied to yours.</span></>} text="We're a growth partner, not a vendor. That means honest advice, transparent reporting and plans that scale with your revenue." />
           <div className="grid gap-4 sm:grid-cols-2">
             {why.map((w, i) => (
               <Reveal key={w.t} delay={i * 0.08}>
@@ -213,7 +213,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
       {/* FAQ + BLOG */}
       <section className="container-x mt-32 grid gap-14 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <SectionHeading eyebrow="FAQ" title={<>E-commerce agency questions, <span className="text-gradient">answered.</span></>} />
+          <SectionHeading eyebrow="FAQ" title={<>Digital agency questions, <span className="text-gradient">answered.</span></>} />
           <Reveal className="mt-8">
             <p className="text-white/55">Latest from the blog</p>
             <ul className="mt-4 space-y-3">
