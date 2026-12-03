@@ -18,7 +18,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
-  title: { default: `${site.name} | E-Commerce, Amazon & Web Development Agency`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | Digital Agency for Web, Apps, E-Commerce & Marketing`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.domain }],

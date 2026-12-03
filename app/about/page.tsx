@@ -8,9 +8,9 @@ import { pageMeta, JsonLd, ldBreadcrumbs } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Us: E-Commerce & Digital Growth Agency",
+  title: "About Us: Full-Service Digital Agency",
   description:
-    "Meet eSeller Zone: an e-commerce, web development and digital marketing agency, partnered with Zenvyra Digital in the US, growing brands across the US, UK and worldwide.",
+    "Meet eSeller Zone: a full-service digital agency for websites, apps, e-commerce, marketing, branding and ebooks, partnered with Zenvyra Digital in the US, growing brands across the US, UK and worldwide.",
   path: "/about/",
 });
 
