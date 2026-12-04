@@ -11,24 +11,25 @@ import { ScrollText, HorizontalServices, CountUp, Parallax } from "@/components/
 import { faqs, posts } from "@/lib/content";
 import { chapters } from "@/lib/portfolio";
 
-const marketplaces = ["Amazon", "Walmart", "eBay", "TikTok Shop", "Shopify", "Etsy", "Google Ads", "Meta Ads", "WooCommerce", "Next.js"];
+// Ticker: technologies and platforms across every service, mixed so no single area dominates.
+const tech = ["Next.js", "React", "Flutter", "Python", "Shopify", "AI agents", "Node.js", "React Native", "WordPress", "Amazon", "OpenAI", "Laravel", "Swift", "Google Ads", "TypeScript", "Kotlin", "WooCommerce", "n8n", "Meta Ads", "PHP", "TikTok Shop", "Figma", "Kindle KDP"];
 
 const stats = [
   { k: "11", v: "Services under one roof" },
-  { k: "6+", v: "Marketplaces & platforms managed" },
-  { k: "3", v: "Selling models: private label, wholesale, dropship" },
+  { k: "15+", v: "Languages & frameworks we develop with" },
+  { k: "3", v: "Ways we build: websites & portals, mobile apps, AI agents" },
   { k: "US/UK", v: "Hours. We work while you do" },
 ];
 
 const pillars = [
-  { icon: "store" as const, title: "Sell", text: "We launch and run your stores on Amazon, Walmart, eBay, TikTok Shop and Shopify, from sourcing to account health." },
-  { icon: "code" as const, title: "Build", text: "Websites, apps, custom software and AI automations engineered to scale with you." },
+  { icon: "code" as const, title: "Build", text: "Websites, portals, mobile apps, custom software and AI agents and automations, engineered to scale with you." },
+  { icon: "store" as const, title: "Sell", text: "Online stores, marketplaces and published ebooks that put your products in front of buyers." },
   { icon: "target" as const, title: "Grow", text: "SEO, paid ads, social and branding that turn attention into revenue, measured every month." },
 ];
 
 const why = [
   { t: "Growth-aligned", d: "We grow when your business grows. Our plans are built around your revenue, not our billable hours." },
-  { t: "One accountable team", d: "Marketplace, web, ads and creative specialists working from one plan, with one point of contact." },
+  { t: "One accountable team", d: "Web, app, AI, e-commerce, marketing and creative specialists working from one plan, with one point of contact." },
   { t: "Data, not guesswork", d: "Every decision is tied to sales, ad and traffic data, reported in plain language." },
   { t: "Built to last", d: "Clean code, documented processes and training so you're never locked in." },
 ];
@@ -87,7 +88,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
         {/* marquee */}
         <div className="relative border-y border-white/10 bg-ink-900/60 py-5 backdrop-blur">
           <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
-            {[...marketplaces, ...marketplaces].map((m, i) => (
+            {[...tech, ...tech].map((m, i) => (
               <span key={i} className="flex items-center gap-12 font-display text-lg font-medium text-white/60">
                 {m} <span className="h-1.5 w-1.5 rotate-45 bg-brand-500/70" />
               </span>
@@ -119,12 +120,15 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
         </div>
         <Reveal>
           <p className="mt-10 max-w-3xl text-base leading-relaxed text-white/60 sm:text-lg">
-            Brands in the US, UK and worldwide use us for{" "}
-            <Link href="/services/marketplace-management/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">Amazon and Walmart account management</Link>,{" "}
-            <Link href="/services/ecommerce-development/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">Shopify store development</Link>,{" "}
-            <Link href="/services/ppc-paid-advertising/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">PPC management</Link>,{" "}
-            <Link href="/services/seo-services/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">SEO</Link> and{" "}
-            <Link href="/services/social-media-marketing/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">social media marketing</Link>.{" "}
+            Businesses in the US, UK and worldwide use us for{" "}
+            <Link href="/services/website-development/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">website design and development</Link>,{" "}
+            <Link href="/services/mobile-app-development/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">mobile apps</Link>,{" "}
+            <Link href="/services/ai-automation/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">AI agents and automation</Link>,{" "}
+            <Link href="/services/ecommerce-development/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">Shopify stores</Link>,{" "}
+            <Link href="/services/marketplace-management/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">marketplace management</Link>,{" "}
+            <Link href="/services/seo-services/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">SEO</Link>,{" "}
+            <Link href="/services/branding-creative/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">branding</Link> and{" "}
+            <Link href="/services/ebook-writing-publishing/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">ebook publishing</Link>.{" "}
             <Link href="/about/" className="text-brand-300 hover:text-brand-200">Meet the team</Link> or{" "}
             <Link href="/portfolio/" className="text-brand-300 hover:text-brand-200">see our work</Link>.
           </p>
@@ -135,8 +139,8 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
       <section className="container-x mt-32">
         <SectionHeading
           eyebrow="How we think"
-          title={<>One partner. <span className="text-gradient">A complete e-commerce growth engine.</span></>}
-          text="Most brands juggle a marketplace freelancer, a web developer, an ads agency and a designer. We replace the patchwork with one team running one plan, so every part pushes the same direction."
+          title={<>One partner. <span className="text-gradient">A complete digital growth engine.</span></>}
+          text="Most businesses juggle a web developer, an app team, a marketing agency, a designer and a marketplace freelancer. We replace the patchwork with one team running one plan, so every part pushes the same direction."
         />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {pillars.map((p, i) => (
@@ -154,7 +158,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
         </div>
       </section>
 
-      <KineticBand words={["Sell", "Build", "Grow", "Automate"]} />
+      <KineticBand words={["Build", "Automate", "Sell", "Grow"]} />
 
       {/* SERVICES: pinned horizontal scroll on desktop, grid below lg */}
       <div className="mt-24 lg:mt-24"><HorizontalServices services={services} /></div>
@@ -186,7 +190,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
       {/* WORK */}
       <section className="container-x mt-16">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Portfolio" title={<>Our e-commerce &amp; web projects, <span className="text-gradient">chapter by chapter.</span></>} />
+          <SectionHeading eyebrow="Portfolio" title={<>Our web, app &amp; e-commerce projects, <span className="text-gradient">chapter by chapter.</span></>} />
           <Reveal><Link href="/portfolio/" className="btn-ghost shrink-0">Enter the portfolio <Icon name="arrow" className="h-4 w-4" /></Link></Reveal>
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-3">
