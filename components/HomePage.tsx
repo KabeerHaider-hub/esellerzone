@@ -17,7 +17,7 @@ const tech = ["Next.js", "React", "Flutter", "Python", "Shopify", "AI agents", "
 const stats = [
   { k: "11", v: "Services under one roof" },
   { k: "15+", v: "Languages & frameworks we develop with" },
-  { k: "3", v: "Ways we build: websites & portals, mobile apps, AI agents" },
+  { k: "3", v: "Selling models: private label, wholesale, dropship" },
   { k: "US/UK", v: "Hours. We work while you do" },
 ];
 
