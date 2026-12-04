@@ -4,8 +4,9 @@
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const nextConfig = {
-  // Static export: the site can be hosted anywhere (GitHub Pages, Vercel, Netlify, cPanel).
-  output: "export",
+  // Static export everywhere except Vercel. On Vercel the pages are still prerendered, and the
+  // form function in app/api/contact/ runs as a serverless function.
+  output: process.env.VERCEL ? undefined : "export",
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
