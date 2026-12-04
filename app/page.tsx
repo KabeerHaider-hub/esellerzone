@@ -3,7 +3,7 @@ import { pageMeta, JsonLd, ldFaq } from "@/lib/seo";
 import { faqs } from "@/lib/content";
 
 export const metadata = pageMeta({
-  title: "Digital Agency: Web, Apps, E-Commerce & Marketing | eSeller Zone",
+  title: "Digital Agency: Web, Apps, E-Commerce, SEO | eSeller Zone",
   absoluteTitle: true,
   description:
     "Full-service digital agency for US, UK and global brands: websites, mobile apps, Shopify stores, Amazon management, SEO, ads, branding and ebooks.",
