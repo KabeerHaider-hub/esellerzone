@@ -331,6 +331,9 @@ const serviceList: Omit<Service, "packages">[] = [
   },
 ];
 
-export const services: Service[] = serviceList.map((s) => ({ ...s, packages: servicePackages[s.slug]?.packages }));
+// Display order: every service area gets equal billing, so build services lead and marketplaces sit mid-list.
+const order = ["website-development", "mobile-app-development", "software-solutions", "ai-automation", "ecommerce-development", "marketplace-management", "seo-services", "ppc-paid-advertising", "social-media-marketing", "branding-creative", "ebook-writing-publishing"];
+const rank = (slug: string) => (order.indexOf(slug) + 1 || 99);
+export const services: Service[] = [...serviceList].sort((a, b) => rank(a.slug) - rank(b.slug)).map((s) => ({ ...s, packages: servicePackages[s.slug]?.packages }));
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);

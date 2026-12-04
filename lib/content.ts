@@ -39,6 +39,10 @@ export const projects = [
 
 export const faqs = [
   {
+    q: "Which languages and technologies do you develop with?",
+    a: "Websites and portals in Next.js, React, Node.js, WordPress, PHP and Laravel; mobile apps in Flutter, React Native, Swift and Kotlin; AI agents and automations with Python, OpenAI and tools like n8n; and stores on Shopify and WooCommerce.",
+  },
+  {
     q: "Which marketplaces do you manage?",
     a: "Amazon, Walmart, eBay, TikTok Shop, Etsy and Shopify stores. We handle private label, wholesale and dropshipping models.",
   },
