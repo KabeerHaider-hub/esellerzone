@@ -65,7 +65,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
               <SplitReveal text="not your expenses." delay={0.55} accentFrom={0} />
             </p>
             <FadeIn delay={1.1} className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
-              A full-service digital agency for US, UK and global brands: websites, mobile apps, software and AI, online stores and marketplaces, SEO and ads, branding and ebook publishing, run by one team that only wins when you do.
+              A full-service digital agency serving US, UK and global brands: websites, mobile apps, software and AI, e-commerce stores and marketplaces, SEO, ads and marketing, branding and ebook publishing, run by one team that only wins when you do.
             </FadeIn>
             <FadeIn delay={1.3} className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Magnetic><Link href="/contact/" className="btn-primary">Get a free growth plan <Icon name="arrow" className="h-4 w-4" /></Link></Magnetic>
