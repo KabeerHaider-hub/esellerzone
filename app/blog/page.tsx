@@ -7,9 +7,9 @@ import { posts } from "@/lib/content";
 import { pageMeta, JsonLd, ldBreadcrumbs } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Blog: Amazon, E-Commerce, SEO & Marketing Guides",
+  title: "Blog: Web, App, AI, E-Commerce & Marketing Guides",
   description:
-    "Practical guides for online sellers and growing brands: Amazon listings, Shopify and custom stores, SEO, paid ads, social media and AI automation.",
+    "Practical guides for growing businesses: website and app development, AI automation, Shopify stores, marketplaces, SEO, paid ads, branding and ebooks.",
   path: "/blog/",
 });
 
@@ -19,7 +19,7 @@ export default function Blog() {
   const [lead, ...rest] = posts;
   return (
     <>
-      <PageHero eyebrow="Insights" title={<>Playbooks for <span className="text-gradient">modern sellers.</span></>} text="Practical guides on marketplaces, e-commerce, SEO, ads and automation from the eSeller Zone team." />
+      <PageHero eyebrow="Insights" title={<>Guides for <span className="text-gradient">growing businesses.</span></>} text="Practical guides on websites, apps, AI automation, e-commerce, marketplaces, SEO, ads, branding and ebooks from the eSeller Zone team." />
       <section className="container-x">
         <Reveal>
           <Link href={`/blog/${lead.slug}/`} className="glass group grid overflow-hidden lg:grid-cols-2">
