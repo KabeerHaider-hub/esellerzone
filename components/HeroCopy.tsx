@@ -18,8 +18,10 @@ export function HeroCopy({ children }: { children: ReactNode }) {
 /** Simple timed entrance for hero elements. */
 export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className={className}>
+    // Plain CSS animation: it starts with the first paint instead of waiting for JavaScript to load,
+    // so the hero text (Google's "largest contentful paint") shows almost immediately.
+    <div className={`hero-fade ${className}`} style={{ animationDelay: `${delay}s` }}>
       {children}
-    </motion.div>
+    </div>
   );
 }

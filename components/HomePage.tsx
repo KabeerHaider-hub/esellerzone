@@ -56,7 +56,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
 
           <HeroCopy>
             {/* The keyword line is the page's <h1>; the big slogan below is styled text. */}
-            <FadeIn delay={0.2}><h1 className="eyebrow">
+            <FadeIn delay={0.05}><h1 className="eyebrow">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Digital agency for websites, apps, e-commerce &amp; marketing, serving US, UK &amp; global brands
             </h1></FadeIn>
             <p className="h-display mt-8 text-[2.9rem] leading-[0.98] sm:text-7xl lg:text-[6.2rem]">
@@ -64,10 +64,10 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
               <br />
               <SplitReveal text="not your expenses." delay={0.55} accentFrom={0} />
             </p>
-            <FadeIn delay={1.1} className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
+            <FadeIn delay={0} className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
               A full-service digital agency serving US, UK and global brands: websites, mobile apps, software and AI, e-commerce stores and marketplaces, SEO, ads and marketing, branding and ebook publishing, run by one team that only wins when you do.
             </FadeIn>
-            <FadeIn delay={1.3} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <FadeIn delay={0.25} className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Magnetic><Link href="/contact/" className="btn-primary">Get a free growth plan <Icon name="arrow" className="h-4 w-4" /></Link></Magnetic>
               <Magnetic><Link href="/services/" className="btn-ghost">See what we do</Link></Magnetic>
             </FadeIn>
