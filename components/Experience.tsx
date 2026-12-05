@@ -141,14 +141,12 @@ export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; s
 
 /** Headline whose letters rise out of a mask one after another. */
 export function SplitReveal({ text, className = "", delay = 0, accentFrom }: { text: string; className?: string; delay?: number; accentFrom?: number }) {
+  // CSS-only letter reveal (see .split-letter in globals.css): it runs from the first paint instead of
+  // waiting for JavaScript, which keeps the hero headline from delaying Largest Contentful Paint.
   const words = text.split(" ");
-  const letter = {
-    hidden: { y: "110%", rotate: 8, opacity: 0 },
-    show: (i: number) => ({ y: "0%", rotate: 0, opacity: 1, transition: { duration: 0.8, delay: delay + i * 0.022, ease: [0.22, 1, 0.36, 1] } }),
-  };
   let idx = 0;
   return (
-    <motion.span className={className} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+    <span className={className}>
       <span className="sr-only">{text}</span>
       {words.map((w, wi) => {
         const accent = accentFrom !== undefined && wi >= accentFrom;
@@ -157,16 +155,16 @@ export function SplitReveal({ text, className = "", delay = 0, accentFrom }: { t
             {w.split("").map((ch) => {
               const i = idx++;
               return (
-                <motion.span key={i} custom={i} variants={letter} className={`inline-block ${accent ? "text-brand-500" : ""}`}>
+                <span key={i} className={`split-letter inline-block ${accent ? "text-brand-500" : ""}`} style={{ animationDelay: `${(delay + i * 0.018).toFixed(3)}s` }}>
                   {ch}
-                </motion.span>
+                </span>
               );
             })}
             {wi < words.length - 1 && <span className="inline-block">&nbsp;</span>}
           </span>
         );
       })}
-    </motion.span>
+    </span>
   );
 }
 

@@ -60,9 +60,9 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Digital agency for websites, apps, e-commerce &amp; marketing, serving US, UK &amp; global brands
             </h1></FadeIn>
             <p className="h-display mt-8 text-[2.9rem] leading-[0.98] sm:text-7xl lg:text-[6.2rem]">
-              <SplitReveal text="We grow your business," delay={0.15} />
+              <SplitReveal text="We grow your business," delay={0} />
               <br />
-              <SplitReveal text="not your expenses." delay={0.55} accentFrom={0} />
+              <SplitReveal text="not your expenses." delay={0.35} accentFrom={0} />
             </p>
             <FadeIn delay={0} className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
               A full-service digital agency serving US, UK and global brands: websites, mobile apps, software and AI, e-commerce stores and marketplaces, SEO, ads and marketing, branding and ebook publishing, run by one team that only wins when you do.
