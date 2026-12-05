@@ -61,14 +61,32 @@ void main(){
 }`;
 
 /** Builds the WebGL scene inside `el` and returns a cleanup function. Loaded lazily by HeroScene. */
+/** True when WebGL runs on the CPU (SwiftShader, llvmpipe, Microsoft Basic Render): too slow for this scene. */
+function isSoftwareGL(r: THREE.WebGLRenderer): boolean {
+  try {
+    const gl = r.getContext();
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
 export function startHeroScene(el: HTMLDivElement, fixed: boolean): () => void {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    // failIfMajorPerformanceCaveat: skip the 3D scene when the device has no real graphics chip
+    // (software rendering). There it would hog the CPU and make the whole page feel slow.
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
   } catch {
-    return () => {}; // no WebGL: the CSS glow behind still looks fine
+    return () => {}; // no (fast) WebGL: the CSS glow behind still looks fine
+  }
+  if (isSoftwareGL(renderer)) {
+    renderer.dispose();
+    return () => {};
   }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
@@ -180,9 +198,19 @@ export function startHeroScene(el: HTMLDivElement, fixed: boolean): () => void {
   const clock = new THREE.Clock();
   let raf = 0;
   let journey = 0, heroFade = 0;
+  // Frame budget guard: if the device can't keep up (slow frames), freeze on the current frame
+  // instead of slowing down scrolling and clicks for the visitor.
+  let frames = 0, slow = 0, last = 0;
   const tick = () => {
     raf = requestAnimationFrame(tick);
-    if (!visible) return;
+    if (!visible || document.hidden) { last = 0; return; }
+    const now = performance.now();
+    if (last && frames < 120) {
+      frames++;
+      if (now - last > 50) slow++;
+      if (frames === 120 && slow > 60) { cancelAnimationFrame(raf); return; }
+    }
+    last = now;
     const t = clock.getElapsedTime();
     uniforms.uTime.value = reduce ? 0 : t;
     if (fixed) {

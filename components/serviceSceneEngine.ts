@@ -323,13 +323,29 @@ void main(){
 }`;
 
 /** Renders the scene for `kind` into `el`. Returns a cleanup function. */
+/** True when WebGL runs on the CPU (SwiftShader, llvmpipe, Microsoft Basic Render): too slow for this scene. */
+function isSoftwareGL(r: THREE.WebGLRenderer): boolean {
+  try {
+    const gl = r.getContext();
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
 export function startServiceScene(el: HTMLDivElement, kind: SceneKind): () => void {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const small = window.matchMedia("(max-width: 767px)").matches;
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
   } catch {
+    return () => {}; // no fast WebGL (software rendering): keep the static banner
+  }
+  if (isSoftwareGL(renderer)) {
+    renderer.dispose();
     return () => {};
   }
   const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
