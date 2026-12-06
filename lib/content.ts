@@ -83,6 +83,37 @@ export type Post = {
 // Starter articles for SEO. Add new posts to this array; pages and the sitemap update automatically.
 export const posts: Post[] = [
   {
+    slug: "how-to-hire-a-ghostwriter",
+    services: ["ebook-writing-publishing", "branding-creative", "social-media-marketing"],
+    title: "How to Hire a Ghostwriter for Your Book: A Practical Guide",
+    excerpt: "How book ghostwriting works, what to look for in a ghostwriter, how ownership and credit work, and what a writing and publishing package should include.",
+    date: "2026-12-06",
+    readMins: 8,
+    category: "Ebooks & Publishing",
+    body: [
+      { p: "Many business owners, coaches, consultants and experts have a book in them but not the months it takes to write one. A ghostwriter turns your knowledge, stories and voice into a finished manuscript, while you stay the named author. Done well, a book builds authority, opens doors to speaking and media, and gives clients a reason to choose you. This guide explains how ghostwriting works, how to choose the right writer, and what to agree before work begins." },
+      { h: "What a ghostwriter actually does", p: "A ghostwriter is a professional writer who writes a book that is published under your name. The ideas, experience and voice are yours; the writer handles structure, drafting and polish." },
+      { list: ["Interviews you, usually in recorded calls, to capture your stories, opinions and expertise", "Researches facts, examples and context to support your ideas", "Builds an outline so every chapter has a clear purpose", "Drafts chapters in your voice and revises them with your feedback", "Works with editors, proofreaders and designers to prepare the book for publishing"] },
+      { h: "Who uses ghostwriters", p: "Ghostwriting is far more common than most readers realise. It suits anyone with valuable knowledge and limited time." },
+      { list: ["Founders and executives writing business, leadership or company-story books", "Coaches, consultants and speakers who want a book to support their programmes", "Professionals such as doctors, lawyers and financial advisers sharing expertise with the public", "People writing memoirs or family histories", "Authors of fiction or children's books who have the idea but want help with the craft"] },
+      { h: "How the ghostwriting process works", p: "Most book projects follow the same stages. Knowing them helps you plan your time and spot a writer who has a real process." },
+      { list: ["Discovery: goals, target reader, genre, length and the result you want the book to have", "Interviews and research: several sessions to gather your material", "Outline: a chapter-by-chapter plan you approve before drafting starts", "Drafting: chapters delivered in batches so you can give feedback early", "Revisions: agreed rounds of changes to get the voice and content right", "Editing and proofreading: a separate pass for clarity, consistency and errors", "Design and publishing: cover, interior formatting, ISBN and platform setup"] },
+      { h: "How to choose the right ghostwriter", p: "The best writer for your book is the one who can sound like you and understands your reader. Look beyond price and ask for evidence." },
+      { list: ["Read writing samples in your genre, ideally similar in tone to the book you want", "Ask how they capture a client's voice, and whether you can see a sample chapter early", "Check who does the editing and proofreading: it should not be only the writer", "Confirm the timeline, number of revision rounds and how feedback is handled", "Make sure communication fits you: regular calls, shared documents and one main contact"] },
+      { h: "Ownership, credit and confidentiality", p: "This is the part to get right in writing. A professional ghostwriting agreement should state that you own the full copyright and all royalties, that you are credited as the author, and that the writer keeps the project confidential. If you want to thank the writer in the acknowledgements, that is your choice, not an obligation." },
+      { h: "Publishing your book", p: "Writing is only half the job. To reach readers, the book needs a professional cover, clean formatting for ebook, paperback and hardcover, and accounts on the platforms where people buy books, such as Amazon Kindle Direct Publishing, Apple Books, Google Play Books and Barnes & Noble. Self-publishing keeps you in control of rights, pricing and timing. Make sure the publishing accounts are opened in your name so royalties go straight to you." },
+      { h: "Promoting the book", p: "A book does not sell itself. Plan the launch while it is being written: a simple author page or website, a clear book description with the right keywords, social media content drawn from the chapters, and outreach to your existing clients and network. Our guide to [business website development](/blog/business-website-development-guide/) covers building an author or company site, and [social media marketing](/blog/social-media-marketing-for-ecommerce/) explains how to turn content into steady attention." },
+      { h: "What a ghostwriting package costs", p: "Price depends mainly on length, research depth and how much publishing and marketing you need. eSeller Zone ebook writing and publishing packages are one-time fees. Silver at $2,699.99 covers ghostwriting of up to 150 pages, editing, cover design, formatting and publishing on up to 5 platforms. Gold at $4,699.99 covers up to 200 pages with strategic planning, plot and character development where needed, and publishing on up to 15 platforms. Platinum at $8,699.99 covers up to 300 pages and adds ISBN support, audiobook production, an author website, a book trailer and marketing support. In every package, you own your book in full." },
+      { h: "Questions to ask before you sign", list: ["Do I own 100% of the copyright and royalties?", "How many interviews and revision rounds are included?", "Who edits and proofreads the manuscript?", "Which formats and platforms are included in publishing?", "What happens if I need more pages or more time?"] },
+      { p: "eSeller Zone writes, designs and publishes books for business owners, experts and authors in the US, UK and worldwide. Tell us about your idea and we'll suggest the right package and a realistic timeline." },
+    ],
+    faq: [
+      { q: "Is it ethical to use a ghostwriter?", a: "Yes. Ghostwriting is a long-standing, widely used practice. The ideas and experience in the book are yours, and the writer is paid to help you express them. You are credited as the author and own the rights." },
+      { q: "How long does it take to ghostwrite a book?", a: "Most non-fiction books take a few months from first interview to final manuscript, depending on length, research and how quickly feedback comes in. Editing, design and publishing add a few more weeks." },
+      { q: "Will the book sound like me?", a: "It should. A good ghostwriter studies how you speak and write through interviews, recordings and samples, then shares early chapters so you can adjust the voice before the rest is drafted." },
+    ],
+  },
+  {
     slug: "mobile-app-development-cost",
     services: ["mobile-app-development", "software-solutions", "ai-automation"],
     title: "Mobile App Development Cost: What Drives the Price",
