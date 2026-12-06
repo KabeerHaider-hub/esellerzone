@@ -53,6 +53,7 @@ export const site = {
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/ESellerZone" },
     { label: "Instagram", href: "https://www.instagram.com/esellerzone/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/esellerzone/" },
   ],
   // Google Search Console ownership token (public by design; it appears in every page's <head>).
   googleSiteVerification: "fn9Y3V42TFSStuxpCDpWYsdNMhePRa0di2x3ef-DZeQ",
