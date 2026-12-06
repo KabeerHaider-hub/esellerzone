@@ -11,7 +11,7 @@ export function Footer() {
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Logo />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{site.description}</p>
+          <p className="mt-5 max-w-sm text-justify text-sm leading-relaxed text-white/60 [hyphens:auto] [text-align-last:left]">{site.description}</p>
           <div className="mt-6 flex gap-3">
             {site.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/10 px-4 py-2 text-xs text-white/70 transition hover:border-brand-500/60 hover:text-white">

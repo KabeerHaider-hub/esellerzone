@@ -88,7 +88,7 @@ const areaServed = site.areaServed.map((c) => ({ "@type": "Country", name: c }))
 
 /** Site-wide graph: the company, the website, and each office as a local business. */
 export function ldSiteGraph() {
-  const logo = { "@type": "ImageObject", "@id": ids.logo, url: abs("/brand/logo-stacked.png"), contentUrl: abs("/brand/logo-stacked.png"), caption: site.name };
+  const logo = { "@type": "ImageObject", "@id": ids.logo, url: abs("/brand/logo-stacked-light-bg.png"), contentUrl: abs("/brand/logo-stacked-light-bg.png"), caption: site.name };
   const sameAs = site.socials.map((s) => s.href);
   const offices = site.offices.map((o) => ({
     "@type": "ProfessionalService",

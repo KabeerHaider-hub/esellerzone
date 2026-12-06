@@ -9,7 +9,7 @@ export const site = {
   phone: "+1 707-786-3133", // US line via Zenvyra Digital; Karachi number is offices[0].phone
   whatsapp: "", // digits only, e.g. "923000000000"
   address: "Tariq Center, Office 211, Tariq Rd, P.E.C.H.S Block 2, Karachi 75400, Pakistan",
-  hours: "Mon to Sat, 5 PM to 1 AM (PKT). Sunday closed.",
+  hours: "Mon to Fri, 5 PM to 2 AM (PKT). Saturday and Sunday closed.",
   // Offices: Karachi (eSeller Zone) and the US office of our partner company, Zenvyra Digital.
   offices: [
     {
@@ -45,8 +45,8 @@ export const site = {
     address: "5680 Highway 6, #253, Missouri City, TX 77459, United States",
     phone: "+1 707-786-3133",
   },
-  // Opening hours in schema.org form (PKT). Closing after midnight is fine: Google reads 17:00-01:00 as overnight.
-  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "17:00", closes: "01:00" },
+  // Opening hours in schema.org form (PKT). Closing after midnight is fine: Google reads 17:00-02:00 as overnight.
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "17:00", closes: "02:00" },
   // Countries we serve (ISO codes), used in structured data.
   areaServed: ["US", "GB", "CA", "AU", "AE", "PK"],
   // Add every official profile here (LinkedIn, YouTube, TikTok, Clutch, etc.). They feed the footer and Google's sameAs.
