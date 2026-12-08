@@ -83,6 +83,37 @@ export type Post = {
 // Starter articles for SEO. Add new posts to this array; pages and the sitemap update automatically.
 export const posts: Post[] = [
   {
+    slug: "brand-identity-design-guide",
+    services: ["branding-creative", "website-development", "social-media-marketing"],
+    title: "Brand Identity Design: What It Includes and How It Works",
+    excerpt: "What a brand identity really includes beyond a logo, how the design process works, what to prepare, and how to keep your brand consistent everywhere.",
+    date: "2026-12-08",
+    readMins: 8,
+    category: "Branding",
+    body: [
+      { p: "Customers judge a business in seconds, often before they read a word. A clear, consistent brand identity tells them who you are, what you stand for and whether you look trustworthy enough to buy from. Many businesses start with a quick logo and then add colours, fonts and templates one by one, which leaves them looking slightly different on every channel. This guide explains what a complete brand identity includes, how the design process works and how to keep it consistent as you grow." },
+      { h: "Brand, brand identity and logo: the difference", p: "These words are often used as if they mean the same thing, but they don't." },
+      { list: ["Brand: how people think and feel about your business, shaped by every experience they have with it", "Brand identity: the visual and verbal tools you control to shape that perception, such as your logo, colours, type, imagery and tone of voice", "Logo: one part of the identity, the mark people use to recognise you"] },
+      { p: "A logo on its own rarely makes a business memorable. Recognition comes from using the whole identity consistently, everywhere customers meet you." },
+      { h: "What a complete brand identity includes", list: ["Logo suite: a primary logo plus variations for small spaces, dark and light backgrounds, and a standalone icon or favicon", "Colour palette: primary and supporting colours with exact codes for print (CMYK) and screens (RGB and HEX)", "Typography: headline and body fonts, with sizes and weights for web and print", "Imagery style: guidance on photography, illustrations and icons", "Tone of voice: how your business writes, from website headlines to customer emails", "Brand guidelines: a document that shows how to use all of the above correctly", "Brand assets: business cards, email signatures, social media profiles and post templates, letterheads, brochures and, for products, packaging"] },
+      { h: "How the brand identity design process works", p: "A good branding project starts with strategy, not sketches. The design decisions should all trace back to who your customers are and how you want to be seen." },
+      { list: ["Discovery: your goals, audience, competitors, values and the personality you want to project", "Mood boards: visual directions that set the overall look before any logo is drawn", "Logo concepts: several distinct options built from the chosen direction", "Refinement: revisions to the strongest concept, tested at small and large sizes and in one colour", "System build: colours, typography, imagery style and supporting graphics", "Guidelines and assets: a brand guide plus ready-to-use templates and final files in every format"] },
+      { h: "What to prepare before you start", list: ["A short description of what you sell and who buys it", "Three to five words that describe how you want customers to feel about you", "Brands you admire, in any industry, and what you like about them", "Competitors you want to stand apart from", "Where the brand will appear most: website, social media, packaging, signage or print", "Any existing elements you want to keep, such as a colour or symbol customers already recognise"] },
+      { h: "Signs it is time to rebrand", list: ["Your logo looks dated or does not work at small sizes, such as a social profile picture or favicon", "Your website, social media and printed materials all look different", "You have grown or changed what you offer, and the brand no longer fits", "You are moving into new markets, such as the US or UK, and need to look established there", "You struggle to stand out from competitors that look more professional"] },
+      { p: "A rebrand doesn't always mean starting again. A brand refresh keeps what customers already recognise and modernises the rest, which protects the trust you have built." },
+      { h: "Keeping your brand consistent everywhere", p: "The value of an identity comes from repetition. Every touchpoint should use the same logo, colours, fonts and tone, so customers recognise you instantly." },
+      { list: ["Website: apply the brand system across every page; our [business website development guide](/blog/business-website-development-guide/) covers planning a site around it", "Social media: use templates for posts, stories and covers so content stays on brand even when different people create it", "Advertising: keep ad creatives in line with your landing pages so clicks feel familiar", "Packaging and print: check colours against printed proofs, because screens and paper show colour differently", "Team: share the guidelines and templates with staff, freelancers and agencies"] },
+      { p: "For ideas on turning a consistent look into steady growth on social channels, see our [90-day social media marketing plan](/blog/social-media-marketing-for-ecommerce/)." },
+      { h: "eSeller Zone branding packages", p: "Our branding and creative packages are one-time fees. Brand Starter at $399 covers multiple logo concepts with revisions, colour and typography selection, business card, email signature and social profile designs, basic brand guidelines and final logo files in all formats. Professional at $899 delivers a complete brand identity with full guidelines, a colour and type system, letterhead, social media covers and post templates, and a brochure or flyer. Business Creative at $1,499 adds packaging and label design, a product catalogue, a social media creative system, advertising creatives, an explainer video or motion graphics, UI and UX design support and copywriting support." },
+      { p: "eSeller Zone designs brand identities for startups and established businesses in the US, UK and worldwide. Tell us about your business and audience, and we'll recommend the right package for where you are today." },
+    ],
+    faq: [
+      { q: "How long does brand identity design take?", a: "A logo and essential identity usually take one to three weeks, depending on how quickly feedback comes in. Full identities with guidelines, templates, packaging or video take longer, typically a few weeks more." },
+      { q: "Do I own my logo and brand files?", a: "You should. Make sure your agreement transfers full ownership of the final designs to you, and that you receive the source files plus ready-to-use formats such as PNG, SVG and PDF." },
+      { q: "Is a logo enough for a small business?", a: "A logo is a start, but a simple identity with set colours, fonts and a few templates makes a small business look far more established. It also saves time, because every new post or document starts from a ready design." },
+    ],
+  },
+  {
     slug: "custom-software-vs-off-the-shelf",
     services: ["software-solutions", "ai-automation", "website-development"],
     title: "Custom Software vs Off-the-Shelf: How to Choose",
