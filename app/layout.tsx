@@ -24,7 +24,17 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.domain }],
   publisher: site.name,
   formatDetection: { telephone: false, email: false, address: false },
-  icons: { icon: `${base}/brand/favicon.png`, apple: `${base}/brand/apple-touch-icon.png` },
+  // Google needs a square favicon whose size is a multiple of 48px; /favicon.ico covers browsers that ask for it directly.
+  icons: {
+    icon: [
+      { url: `${base}/favicon.ico`, sizes: "48x48" },
+      { url: `${base}/brand/icon-48.png`, sizes: "48x48", type: "image/png" },
+      { url: `${base}/brand/icon-96.png`, sizes: "96x96", type: "image/png" },
+      { url: `${base}/brand/icon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
+    apple: `${base}/brand/apple-touch-icon.png`,
+  },
+  manifest: `${base}/site.webmanifest`,
   openGraph: { type: "website", siteName: site.name, locale: "en_US", title: site.name, description: site.description, images: [defaultOgImage] },
   twitter: { card: "summary_large_image" },
   // Preview builds (GitHub Pages, Vercel previews) stay out of Google so they never compete with esellerzone.com.
