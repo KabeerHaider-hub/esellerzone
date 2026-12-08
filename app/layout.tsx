@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.domain }],
   publisher: site.name,
   formatDetection: { telephone: false, email: false, address: false },
-  icons: { icon: `${base}/brand/favicon.png`, apple: `${base}/brand/logo-icon.png` },
+  icons: { icon: `${base}/brand/favicon.png`, apple: `${base}/brand/apple-touch-icon.png` },
   openGraph: { type: "website", siteName: site.name, locale: "en_US", title: site.name, description: site.description, images: [defaultOgImage] },
   twitter: { card: "summary_large_image" },
   // Preview builds (GitHub Pages, Vercel previews) stay out of Google so they never compete with esellerzone.com.
