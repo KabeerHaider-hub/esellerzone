@@ -1,6 +1,6 @@
 import type { IconName } from "@/lib/services";
 
-const paths: Record<IconName | "arrow" | "check" | "mail" | "pin" | "clock" | "chat" | "spark", string> = {
+export const iconPaths: Record<IconName | "arrow" | "check" | "mail" | "pin" | "clock" | "chat" | "spark", string> = {
   store: "M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6",
   cart: "M3 4h2l2.4 11.2a1 1 0 001 .8h9.7a1 1 0 001-.8L21 8H6.2M9 20.5a.5.5 0 110-1 .5.5 0 010 1zm9 0a.5.5 0 110-1 .5.5 0 010 1z",
   code: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14",
@@ -21,12 +21,12 @@ const paths: Record<IconName | "arrow" | "check" | "mail" | "pin" | "clock" | "c
   spark: "M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z",
 };
 
-export type AnyIcon = keyof typeof paths;
+export type AnyIcon = keyof typeof iconPaths;
 
 export function Icon({ name, className = "h-5 w-5" }: { name: AnyIcon; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d={paths[name]} />
+      <path d={iconPaths[name]} />
     </svg>
   );
 }

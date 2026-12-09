@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { site } from "./site";
 import { services, type Service } from "./services";
 import type { Post } from "./content";
+import { ogImagePath } from "./og";
 
 const D = site.domain;
 export const abs = (path = "/") => `${D}${path.startsWith("/") ? path : `/${path}`}`;
@@ -21,8 +22,11 @@ export const defaultOgImage = {
   url: "/og/default.png",
   width: 1200,
   height: 630,
-  alt: `${site.name}: e-commerce, web development and social media agency`,
+  alt: `${site.name}: full-service digital agency`,
 };
+
+/** This page's own share image (drawn at build time by scripts/og/generate.ts). */
+export const pageOgImage = (path: string, alt: string) => ({ url: ogImagePath(path), width: 1200, height: 630, alt });
 
 type MetaInput = {
   title: string;
@@ -40,6 +44,7 @@ export function pageMeta({ title, description, path, absoluteTitle, type = "webs
   // Google shows about 60 characters. Long titles (e.g. blog posts) drop the brand suffix instead of being cut off.
   const plain = absoluteTitle || `${title} | ${site.name}`.length > 65;
   const fullTitle = plain ? title : `${title} | ${site.name}`;
+  const image = pageOgImage(path, title);
   return {
     title: plain ? { absolute: title } : title,
     description,
@@ -51,10 +56,10 @@ export function pageMeta({ title, description, path, absoluteTitle, type = "webs
       locale: "en_US",
       title: fullTitle,
       description,
-      images: [defaultOgImage],
+      images: [image],
       ...(type === "article" ? { publishedTime, modifiedTime: modifiedTime ?? publishedTime, authors: [site.name] } : {}),
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [defaultOgImage.url] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
@@ -219,7 +224,7 @@ export function ldPost(p: Post) {
     description: p.excerpt,
     url,
     mainEntityOfPage: url,
-    image: abs(defaultOgImage.url),
+    image: abs(ogImagePath(`/blog/${p.slug}/`)),
     datePublished: p.date,
     dateModified: p.updated ?? p.date,
     articleSection: p.category,
