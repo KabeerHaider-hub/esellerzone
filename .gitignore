@@ -10,3 +10,7 @@ node_modules
 out
 *.tsbuildinfo
 .env*.local
+
+# Share images are drawn at build time (npm run og); only the fallback is committed
+public/og/*
+!public/og/default.png
