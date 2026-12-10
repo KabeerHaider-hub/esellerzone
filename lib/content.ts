@@ -83,6 +83,34 @@ export type Post = {
 // Starter articles for SEO. Add new posts to this array; pages and the sitemap update automatically.
 export const posts: Post[] = [
   {
+    slug: "ai-chatbot-for-business",
+    services: ["ai-automation", "website-development", "software-solutions"],
+    title: "AI Chatbots for Business: Setup, Uses and Costs",
+    excerpt: "What a modern AI chatbot can do for your business, where it works best, how to set one up safely, and what to check before you put it on your website.",
+    date: "2026-12-10",
+    readMins: 8,
+    category: "AI & Automation",
+    body: [
+      { p: "Customers expect fast answers, often outside office hours. A well-built AI chatbot can answer common questions, capture leads and book appointments around the clock, while your team focuses on the conversations that need a person. Chatbots have improved a lot: today's AI assistants understand natural language and can answer from your own content instead of following rigid scripts. This guide explains what an AI chatbot can realistically do, how to set one up properly and what to watch out for." },
+      { h: "Rule-based bots vs AI chatbots", p: "Older chatbots followed fixed decision trees: click a button, get a set reply. They break as soon as a visitor asks something unexpected. AI chatbots use large language models to understand questions written in any wording, and can be connected to your own information so they answer accurately about your business." },
+      { list: ["Rule-based: predictable and cheap, but rigid and frustrating for anything off-script", "AI chatbot: understands free text, answers from your content, and can hand off to a person", "Hybrid: AI for open questions, plus fixed flows for tasks like booking or collecting details"] },
+      { h: "What businesses use AI chatbots for", list: ["Answering FAQs about services, pricing, delivery, returns and opening hours", "Capturing leads: asking qualifying questions and sending details to your CRM or inbox", "Booking appointments or calls through your calendar", "Order status and tracking for online stores", "Product recommendations based on what a shopper describes", "Internal help desks that answer staff questions from policies and manuals", "Out-of-hours cover, so enquiries never wait until the next morning"] },
+      { h: "Where a chatbot should not replace people", p: "A chatbot is a first line of support, not a replacement for your team. Complaints, complex quotes, sensitive personal matters and anything involving legal, medical or financial advice should go to a person. A good setup recognises these moments and hands over smoothly, with the conversation history attached so the customer does not have to repeat themselves." },
+      { h: "How to set up an AI chatbot properly", list: ["Define the jobs: list the top questions and tasks the bot should handle, and what it must never do", "Gather your knowledge: service pages, FAQs, policies, price lists and product data, kept up to date", "Connect your systems: CRM, calendar, help desk or store platform, so the bot can act, not just talk", "Write clear instructions: tone of voice, when to ask for contact details and when to hand over", "Add guardrails: keep answers to your own content, and let the bot say \"I'm not sure\" rather than guess", "Test with real questions, including awkward and off-topic ones, before going live", "Launch, then review conversations weekly to fill gaps and improve answers"] },
+      { h: "Privacy, accuracy and trust", p: "Customers will share names, emails and sometimes order details with your chatbot, so treat it like any other system that handles personal data." },
+      { list: ["Tell visitors they are talking to an AI assistant", "Collect only the data you need and explain how it is used in your privacy policy", "Check how the AI provider stores and uses conversation data, and choose settings that keep it private", "Follow the data protection rules that apply to your customers, such as UK GDPR or US state privacy laws", "Restrict the bot to approved information so it does not invent prices, promises or policies"] },
+      { h: "Measuring whether it works", list: ["Share of questions answered without a hand-off", "Leads and bookings captured by the bot", "Response time compared with email or contact forms", "Customer satisfaction ratings at the end of chats", "Common unanswered questions, which show where your content needs improving"] },
+      { p: "Chatbots are one part of a wider automation picture. Our post on [AI automations for online businesses](/blog/ai-automation-for-online-sellers/) covers other quick wins, and our guide to [custom software vs off-the-shelf tools](/blog/custom-software-vs-off-the-shelf/) helps when a chatbot needs to connect to systems that ready-made tools don't support." },
+      { h: "eSeller Zone AI automation packages", p: "Our AI automation packages are one-time fees. AI Starter at $999 includes AI chatbot setup, a business process review, automated customer responses and FAQ setup, lead collection, basic CRM integration, notifications, testing and team training. Business Automation at $2,499 adds AI customer support, CRM and sales automation, marketing and email automation, lead qualification with automated follow-ups, order automation, third-party integrations and a reporting dashboard. Enterprise AI at $6,999 covers a custom AI strategy, custom AI agents, multi-department automation, advanced support systems, enterprise and API integrations, security controls and performance monitoring." },
+      { p: "eSeller Zone builds AI chatbots, agents and automations for businesses in the US, UK and worldwide. Tell us which questions take up most of your team's time, and we'll show you what an AI assistant could handle." },
+    ],
+    faq: [
+      { q: "Can an AI chatbot answer questions about my specific business?", a: "Yes. A properly built chatbot is connected to your own content, such as service pages, FAQs, policies and product data, and instructed to answer from it. It should say when it doesn't know and offer to connect the visitor with your team." },
+      { q: "Will an AI chatbot work on my existing website?", a: "Usually, yes. Most chatbots are added with a small script, and they work on WordPress, Shopify, custom sites and web apps. They can also run on WhatsApp, Facebook Messenger or Instagram." },
+      { q: "How long does it take to set up a business chatbot?", a: "A focused chatbot that answers FAQs and captures leads can be ready in one to two weeks once content is gathered. Bots that connect to CRMs, booking systems or order data take longer, depending on the integrations." },
+    ],
+  },
+  {
     slug: "google-ads-vs-meta-ads",
     services: ["ppc-paid-advertising", "social-media-marketing", "seo-services"],
     title: "Google Ads vs Meta Ads: Which Is Right for Your Business?",
