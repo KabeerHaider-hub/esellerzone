@@ -80,7 +80,7 @@ export function startHeroScene(el: HTMLDivElement, fixed: boolean): () => void {
   try {
     // failIfMajorPerformanceCaveat: skip the 3D scene when the device has no real graphics chip
     // (software rendering). There it would hog the CPU and make the whole page feel slow.
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
+    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
   } catch {
     return () => {}; // no (fast) WebGL: the CSS glow behind still looks fine
   }
@@ -88,7 +88,9 @@ export function startHeroScene(el: HTMLDivElement, fixed: boolean): () => void {
     renderer.dispose();
     return () => {};
   }
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Glowing round points need no anti-aliasing, and above 1.5x the extra pixels are invisible on a soft
+  // particle cloud. On Retina Macs and iPhones this cuts the GPU work per frame roughly in half.
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   renderer.setPixelRatio(dpr);
   el.appendChild(renderer.domElement);
 

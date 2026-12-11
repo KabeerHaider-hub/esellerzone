@@ -40,7 +40,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
     <>
       {cosmic && (
         <div className="pointer-events-none fixed inset-0 z-0">
-          <div className="absolute right-[-10%] top-1/2 h-[700px] w-[700px] -translate-y-1/2 rounded-full bg-brand-500/[0.10] blur-[160px]" />
+          <div className="glow absolute right-[calc(-10%-160px)] top-1/2 h-[1020px] w-[1020px] -translate-y-1/2 [--glow:rgb(255_89_13/0.10)]" />
           <HeroScene mode="fixed" />
         </div>
       )}
@@ -49,7 +49,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
       <section className="relative overflow-hidden">
         <div className="relative flex min-h-[100svh] flex-col">
           <div className="grid-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_70%_50%,black_10%,transparent_70%)]" />
-          {!cosmic && <div className="pointer-events-none absolute right-[-10%] top-1/2 h-[700px] w-[700px] -translate-y-1/2 rounded-full bg-brand-500/[0.12] blur-[160px]" />}
+          {!cosmic && <div className="pointer-events-none glow absolute right-[calc(-10%-160px)] top-1/2 h-[1020px] w-[1020px] -translate-y-1/2 [--glow:rgb(255_89_13/0.12)]" />}
           {!cosmic && <HeroScene />}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/60 to-transparent lg:via-ink-950/30" />
           {!cosmic && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />}
@@ -86,7 +86,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
         </div>
 
         {/* marquee */}
-        <div className="relative border-y border-white/10 bg-ink-900/60 py-5 backdrop-blur">
+        <div className="relative border-y border-white/10 bg-ink-900/80 py-5">
           <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
             {[...tech, ...tech].map((m, i) => (
               <span key={i} className="flex items-center gap-12 font-display text-lg font-medium text-white/60">
@@ -101,7 +101,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
       <section className="container-x mt-20">
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <Reveal key={s.v} delay={i * 0.06} className={`p-6 sm:p-8 ${cosmic ? "bg-ink-950/70 backdrop-blur-md" : "bg-ink-950"}`}>
+          <Reveal key={s.v} delay={i * 0.06} className={`p-6 sm:p-8 ${cosmic ? "bg-ink-950/80" : "bg-ink-950"}`}>
             <p className="h-display text-3xl text-gradient sm:text-5xl"><CountUp value={s.k} /></p>
             <p className="mt-3 text-sm text-white/55">{s.v}</p>
           </Reveal>

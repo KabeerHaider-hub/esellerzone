@@ -9,6 +9,7 @@ import { SmoothScroll, Cursor, Grain } from "@/components/Experience";
 import { site } from "@/lib/site";
 import { JsonLd, ldSiteGraph, defaultOgImage, isPreviewBuild } from "@/lib/seo";
 import { Analytics } from "@/components/Analytics";
+import { RevealScript } from "@/components/Reveal";
 
 // Fonts are self-hosted (app/fonts, SIL Open Font License) so builds never depend on reaching Google Fonts.
 const display = localFont({ src: "./fonts/sora-latin-wght-normal.woff2", variable: "--font-display", weight: "100 800", display: "swap" });
@@ -52,8 +53,9 @@ export const viewport: Viewport = { themeColor: "#05060A" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <body>
+        <RevealScript />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-ink-950">Skip to content</a>
         <SmoothScroll />
         <Cursor />
