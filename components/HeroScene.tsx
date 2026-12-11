@@ -19,14 +19,15 @@ export function HeroScene({ mode = "hero" }: { mode?: "hero" | "fixed" }) {
       });
     };
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    let idle = 0;
+    let idle = 0, idleFallback = 0;
     const timer = window.setTimeout(() => {
       if (w.requestIdleCallback) idle = w.requestIdleCallback(load, { timeout: 2500 });
-      else load();
+      else idleFallback = window.setTimeout(load, 800); // Safari has no requestIdleCallback: give the page a moment first
     }, 1200);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
+      window.clearTimeout(idleFallback);
       if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
       cleanup?.();
     };

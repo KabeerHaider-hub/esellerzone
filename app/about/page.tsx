@@ -33,7 +33,7 @@ export default function About() {
         <Reveal>
           <div className="relative mx-auto aspect-square max-w-md">
             <div className="grid-bg absolute inset-0 rounded-3xl border border-white/10 [mask-image:radial-gradient(circle,black,transparent_75%)]" />
-            <div className="absolute inset-[18%] rounded-full bg-brand-500/25 blur-3xl" />
+            <div className="glow absolute inset-[8%] [--glow:rgb(255_89_13/0.25)]" />
             <div className="absolute inset-0 grid place-items-center"><LogoStacked className="h-auto w-[55%] animate-float" /></div>
           </div>
         </Reveal>

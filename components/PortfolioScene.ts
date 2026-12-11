@@ -260,8 +260,8 @@ const builders: Record<Chapter["model"], () => [THREE.Group, Anim[]]> = {
 
 export function createPortfolioScene(el: HTMLElement, chapters: Chapter[]): SceneApi {
   const small = window.innerWidth < 768;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x030407);
   el.appendChild(renderer.domElement);

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
+import { FadeIn } from "./HeroCopy";
 import { Icon } from "./Icon";
 import { Spotlight } from "./Spotlight";
 import type { Service } from "@/lib/services";
@@ -27,15 +28,16 @@ export function PageHero({ eyebrow, title, text, children, eyebrowIsH1 = false, 
   return (
     <section className="relative overflow-hidden pb-16 pt-40 sm:pt-44">
       <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] max-w-full -translate-x-1/2 rounded-full bg-brand-500/20 blur-[120px]" />
+      <div className="pointer-events-none glow absolute left-1/2 top-[-120px] h-[660px] w-[1060px] max-w-full -translate-x-1/2 [--glow:rgb(255_89_13/0.20)]" />
       {background}
       <div className="container-x relative">
-        <Reveal>
+        {/* CSS fade, not a JavaScript one: the title shows with the first paint instead of after the page's JavaScript loads. */}
+        <FadeIn>
           <Eyebrow className="eyebrow">{eyebrow}</Eyebrow>
           <Title className="h-display mt-6 max-w-4xl text-4xl leading-[1.05] sm:text-6xl">{title}</Title>
           {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">{text}</p>}
           {children}
-        </Reveal>
+        </FadeIn>
       </div>
     </section>
   );
@@ -73,7 +75,7 @@ export function CtaBand({ title = "Ready to grow without growing your expenses?"
       <ScaleIn>
         <div className="relative overflow-hidden border border-brand-500/30 bg-gradient-to-br from-brand-500/20 via-ink-800 to-ink-900 px-6 py-20 text-center sm:px-16 sm:py-28">
           <div className="grid-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-brand-500/40 blur-[100px]" />
+          <div className="pointer-events-none glow absolute -top-[196px] left-1/2 h-[456px] w-[456px] -translate-x-1/2 [--glow:rgb(255_89_13/0.40)]" />
           <div className="relative">
             <h2 className="h-display mx-auto max-w-3xl text-3xl sm:text-5xl">{title}</h2>
             <p className="mx-auto mt-5 max-w-2xl text-white/65">{text}</p>

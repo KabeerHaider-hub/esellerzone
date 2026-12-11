@@ -104,9 +104,9 @@ export function HorizontalServices({ services }: { services: Service[] }) {
             {services.map((s, i) => (
               <div
                 key={s.slug}
-                className="group relative flex shrink-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900/60 p-7 backdrop-blur-md transition hover:border-brand-500/50 lg:h-[420px] lg:w-[380px] lg:p-8"
+                className="group relative flex shrink-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900/80 p-7 transition hover:border-brand-500/50 lg:h-[420px] lg:w-[380px] lg:p-8"
               >
-                <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500/0 blur-3xl transition duration-500 group-hover:bg-brand-500/30" />
+                <div className="pointer-events-none absolute glow -right-28 -top-28 h-72 w-72 opacity-0 transition-opacity duration-500 [--glow:rgb(255_89_13/0.30)] group-hover:opacity-100" />
                 <div className="flex items-center justify-between">
                   <span className="font-display text-sm text-white/35">{String(i + 1).padStart(2, "0")} / {services.length}</span>
                   <span className="text-[11px] uppercase tracking-[0.2em] text-white/35">{s.category}</span>
