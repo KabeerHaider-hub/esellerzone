@@ -50,7 +50,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
     ["Type", r.type],
     ["Work mode", modeLabel(r)],
     ["Experience", expLabel(r)],
-    ["Timing", r.shift],
+    ["Shift", r.shift],
   ];
 
   return (

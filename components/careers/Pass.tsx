@@ -99,7 +99,7 @@ export function BoardingPass({ d, compact = false, highlight = false }: { d: Pas
             ["Department", d.dept],
             ["Experience", d.exp],
             ["Work mode", d.mode],
-            ["Timing", d.shift],
+            ["Shift", d.shift],
           ].map(([k, v]) => (
             <div key={k} className="min-w-0">
               <dt className="font-mono text-[9px] uppercase tracking-[0.28em] text-white/35">{k}</dt>

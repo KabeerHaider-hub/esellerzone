@@ -29,8 +29,8 @@ export const datePosted = "2026-12-18";
 export const departments: Department[] = ["Sales", "Marketing", "Design", "Content", "Engineering", "E-commerce", "Operations"];
 
 // Working hours. Most roles use the night shift; a role can set its own `shift`.
-export const SHIFT_NIGHT = "9 PM to 6 AM (PKT)";
-export const SHIFT_MARKETPLACE = "3 PM to 12 AM (PKT)";
+export const SHIFT_NIGHT = "Night shift";
+export const SHIFT_MARKETPLACE = "Evening shift";
 export const workModes: WorkMode[] = ["On-site", "Hybrid", "Remote"];
 
 const ALL: WorkMode[] = ["On-site", "Hybrid", "Remote"];
