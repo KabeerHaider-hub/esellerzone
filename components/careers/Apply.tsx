@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type DragEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { roles, workModes, experienceLevels, startOptions, CV_MAX_BYTES, CV_EXT, SHIFT_TBC, type Role } from "@/lib/careers";
+import { roles, workModes, experienceLevels, startOptions, CV_MAX_BYTES, CV_EXT, type Role } from "@/lib/careers";
 import { site } from "@/lib/site";
 import { Icon } from "../Icon";
 import { getLenis } from "../Experience";
@@ -157,7 +157,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
       dept: role?.department ?? "—",
       mode: d.mode || "—",
       exp: expLabel,
-      shift: role?.shift ?? SHIFT_TBC,
+      shift: role?.shift ?? "—",
       icon: role?.icon ?? ("spark" as const),
     }),
     [role, d.name, d.mode, expLabel],

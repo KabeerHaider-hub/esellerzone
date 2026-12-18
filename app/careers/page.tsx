@@ -78,7 +78,7 @@ export default function Careers() {
           <h2 className="h-display mt-5 text-3xl leading-tight sm:text-5xl">
             Pick a seat. <span className="text-gradient">Your boarding pass is ready.</span>
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/60">Every role is open to on-site, hybrid or remote applicants. Timings are confirmed with you directly.</p>
+          <p className="mt-5 text-lg leading-relaxed text-white/60">Every role is open to on-site, hybrid or remote applicants. Each pass shows the role&apos;s working hours.</p>
         </Reveal>
         <div className="mt-12">
           <RoleBoard />

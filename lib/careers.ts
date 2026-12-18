@@ -13,7 +13,7 @@ export type Role = {
   icon: AnyIcon;
   modes: WorkMode[];
   type: string; // employment type shown on the card
-  shift: string; // working hours; "To be confirmed" until the team decides
+  shift: string; // working hours shown on the card and role page
   freshers: boolean; // true = people with no experience can apply
   experience: string; // e.g. "0 to 3 years"
   hook: string; // one line on the card
@@ -28,8 +28,9 @@ export const datePosted = "2026-12-18";
 
 export const departments: Department[] = ["Sales", "Marketing", "Design", "Content", "Engineering", "E-commerce", "Operations"];
 
-// Shown on every role until the timing is confirmed. Set a role's own `shift` to override it.
-export const SHIFT_TBC = "To be confirmed";
+// Working hours. Most roles use the night shift; a role can set its own `shift`.
+export const SHIFT_NIGHT = "9 PM to 6 AM (PKT)";
+export const SHIFT_MARKETPLACE = "3 PM to 12 AM (PKT)";
 export const workModes: WorkMode[] = ["On-site", "Hybrid", "Remote"];
 
 const ALL: WorkMode[] = ["On-site", "Hybrid", "Remote"];
@@ -43,7 +44,7 @@ export const roles: Role[] = [
     icon: "target",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Open doors with brands in the US, UK and worldwide, and turn conversations into long-term clients.",
@@ -73,7 +74,7 @@ export const roles: Role[] = [
     icon: "megaphone",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 2 years",
     hook: "Post, engage and grow communities across Instagram, Facebook, TikTok and LinkedIn for real brands.",
@@ -103,7 +104,7 @@ export const roles: Role[] = [
     icon: "chat",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: false,
     experience: "2+ years",
     hook: "Own the strategy, lead the calendar and turn followers into customers for a portfolio of brands.",
@@ -133,7 +134,7 @@ export const roles: Role[] = [
     icon: "pen",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Design brand identities, social creatives, ads, packaging and ebook covers that stop the scroll.",
@@ -163,7 +164,7 @@ export const roles: Role[] = [
     icon: "code",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Build fast, beautiful websites and stores, from WordPress and Shopify to custom React and Next.js.",
@@ -193,7 +194,7 @@ export const roles: Role[] = [
     icon: "phone",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Ship iOS and Android apps people actually keep on their home screen.",
@@ -223,7 +224,7 @@ export const roles: Role[] = [
     icon: "spark",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 2+ years",
     hook: "Write hooks, captions and scripts that people stop, read, share and act on.",
@@ -253,7 +254,7 @@ export const roles: Role[] = [
     icon: "book",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Research, outline and write ebooks and long-form content that people finish reading.",
@@ -283,7 +284,7 @@ export const roles: Role[] = [
     icon: "search",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Run Meta, Google and TikTok campaigns where every dollar has to earn its place.",
@@ -313,7 +314,7 @@ export const roles: Role[] = [
     icon: "store",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_MARKETPLACE,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Manage stores and listings on Amazon, Walmart, eBay, Etsy, TikTok Shop and Shopify.",
@@ -343,7 +344,7 @@ export const roles: Role[] = [
     icon: "check",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: true,
     experience: "Freshers to 3+ years",
     hook: "Break things before our clients' customers do, so every website and app ships clean.",
@@ -373,7 +374,7 @@ export const roles: Role[] = [
     icon: "clock",
     modes: ALL,
     type: "Full-time",
-    shift: SHIFT_TBC,
+    shift: SHIFT_NIGHT,
     freshers: false,
     experience: "2+ years",
     hook: "Keep designers, developers and marketers in sync, and keep every client project on time.",
