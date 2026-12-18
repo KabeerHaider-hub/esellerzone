@@ -5,6 +5,7 @@ import { site } from "./site";
 import { services, type Service } from "./services";
 import type { Post } from "./content";
 import { ogImagePath } from "./og";
+import { datePosted, type Role } from "./careers";
 
 const D = site.domain;
 export const abs = (path = "/") => `${D}${path.startsWith("/") ? path : `/${path}`}`;
@@ -253,4 +254,24 @@ export function JsonLd({ data }: { data: object | object[] }) {
       ))}
     </>
   );
+}
+
+/** Google for Jobs: one JobPosting per role page. */
+export function ldJob(r: Role) {
+  const hq = site.offices[0];
+  const html = `<p>${r.about}</p><h3>Responsibilities</h3><ul>${r.responsibilities.map((x) => `<li>${x}</li>`).join("")}</ul><h3>Requirements</h3><ul>${r.requirements.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: r.title,
+    description: html,
+    datePosted,
+    employmentType: r.type === "Full-time" ? "FULL_TIME" : r.type.toUpperCase().replace(/[^A-Z]+/g, "_"),
+    hiringOrganization: { "@type": "Organization", "@id": ids.org, name: site.name, sameAs: site.domain, logo: abs("/brand/icon-192.png") },
+    jobLocation: { "@type": "Place", address: postalAddress(hq) },
+    occupationalCategory: r.department,
+    ...(r.freshers ? {} : { experienceRequirements: { "@type": "OccupationalExperienceRequirements", monthsOfExperience: 24 } }),
+    directApply: true,
+    url: abs(`/careers/${r.slug}/`),
+  };
 }
