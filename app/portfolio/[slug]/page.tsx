@@ -50,7 +50,7 @@ export default async function ChapterPage({ params }: Props) {
                   <div className="relative">
                     <div className="grid aspect-[16/9] place-items-center border-b border-white/10 bg-gradient-to-br from-brand-500/25 via-ink-800 to-ink-900">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-cover" /> : <span className="font-display text-2xl text-white/80">{p.name}</span>}
+                      {p.image ? <img src={p.image} alt={`${p.name} website`} loading="lazy" width={1349} height={551} className="h-full w-full object-cover object-left-top" /> : <span className="font-display text-2xl text-white/80">{p.name}</span>}
                     </div>
                     <div className="p-7">
                       <h3 className="font-display text-xl font-semibold text-white">{p.name}</h3>
@@ -58,7 +58,10 @@ export default async function ChapterPage({ params }: Props) {
                       <p className="mt-3 text-white/60">{p.summary}</p>
                       {p.results && <ul className="mt-4 space-y-1.5 text-sm text-white/70">{p.results.map((r) => <li key={r} className="flex gap-2"><Icon name="check" className="h-4 w-4 shrink-0 text-brand-500" />{r}</li>)}</ul>}
                       <div className="mt-5 flex flex-wrap gap-2">{p.tags.map((t) => <span key={t} className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/55">{t}</span>)}</div>
-                      {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-6">Visit live site <Icon name="arrow" className="h-4 w-4" /></a>}
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        {p.caseStudy && <Link href={`/case-studies/${p.caseStudy}/`} className="btn-primary">Read the case study <Icon name="arrow" className="h-4 w-4" /></Link>}
+                        {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer" className="btn-ghost">Visit live site <Icon name="arrow" className="h-4 w-4" /></a>}
+                      </div>
                     </div>
                   </div>
                 </Spotlight>

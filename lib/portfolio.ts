@@ -1,6 +1,6 @@
 // Portfolio chapters. Each one is a "station" in the 3D journey on /portfolio/
 // and has its own detail page at /portfolio/<slug>/.
-// TODO(owner): add real projects to each chapter's `projects` list when the team sends them.
+// Add real projects to each chapter's `projects` list as the team sends them. Empty chapters stay noindex.
 
 export type Project = {
   name: string;
@@ -10,6 +10,7 @@ export type Project = {
   link?: string;
   results?: string[];
   image?: string; // path under /public, e.g. "/portfolio/acme-home.jpg"
+  caseStudy?: string; // slug in lib/caseStudies.ts
 };
 
 export type Chapter = {
@@ -33,7 +34,17 @@ export const chapters: Chapter[] = [
       "Custom websites, landing pages and web apps built on modern stacks like Next.js, React and WordPress, designed around how your customers buy.",
     model: "browser",
     services: ["UI/UX design", "Next.js & React builds", "WordPress & CMS", "Landing pages", "Speed & Core Web Vitals", "Care plans"],
-    projects: [],
+    projects: [
+      {
+        name: "Misconi USA ecosystem",
+        client: "Misconi USA · Knoxville, Tennessee",
+        summary: "Four connected websites for a US business readiness company: the brand hub, the Get Your Business Score assessment platform, the Misconi USA Inc. catalogue and a supplier representation network.",
+        tags: ["Web design", "Development", "Multi-site", "Assessment flow"],
+        link: "https://www.misconiusa.com/",
+        image: "/portfolio/misconi-usa.webp",
+        caseStudy: "misconi-usa",
+      },
+    ],
   },
   {
     slug: "marketplace-management",
@@ -54,7 +65,25 @@ export const chapters: Chapter[] = [
     intro: "Storefronts, checkout, payments, inventory and automation wired together so your store runs smoothly at any scale.",
     model: "stack",
     services: ["Shopify builds", "Custom stores", "Payments & checkout", "Inventory & orders", "Automation & reporting"],
-    projects: [],
+    projects: [
+      {
+        name: "Easy Box Cutter",
+        client: "Easy Box Cutter · Houston, Texas",
+        summary: "We run the online business of a safety box cutter brand: an online store organised by commercial, residential and food-grade use, bundle offers, marketplaces and social media.",
+        tags: ["E-commerce store", "Promotions", "Marketplaces", "Social media"],
+        link: "https://www.easyboxcutter.com/",
+        image: "/portfolio/easyboxcutter.webp",
+        caseStudy: "easy-box-cutter",
+      },
+      {
+        name: "Haysar",
+        client: "Haysar · United Kingdom",
+        summary: "Online store for a UK seller of premium compatible toner and ink cartridges for Brother, Canon and other popular printers, with bestseller and new-in collections and help finding the right cartridge for each printer.",
+        tags: ["E-commerce store", "Product catalogue", "UK"],
+        link: "https://haysar.co.uk/",
+        image: "/portfolio/haysar.webp",
+      },
+    ],
   },
   {
     slug: "social-media",
