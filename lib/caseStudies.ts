@@ -110,13 +110,13 @@ export const caseStudies: CaseStudy[] = [
     slug: "easy-box-cutter",
     client: "Easy Box Cutter",
     title: "Easy Box Cutter: Running a Safety Tool Brand's Online Business",
-    description: "How we run the online business of Easy Box Cutter, a Houston safety box cutter brand: the online store, catalogue, offers, marketplaces and social media.",
+    description: "How we run the online business of Easy Box Cutter, a Houston safety box cutter brand: store, catalogue, marketplaces, social media, ads and support.",
     summary:
-      "Easy Box Cutter is a registered trademark based in Houston, Texas, that makes and sells safety box cutters to customers across the US. We look after its online business from end to end, from the store and product catalogue to promotions, marketplace channels and social media.",
+      "Easy Box Cutter is a registered trademark based in Houston, Texas, that makes and sells safety box cutters to customers across the US. We look after its online business from end to end, from store development and the product catalogue to promotions, marketplaces, social media, ads, customer support and daily operations.",
     location: "Houston, Texas, USA",
     industry: "Safety tools and e-commerce",
     chapters: ["e-commerce-stores"],
-    services: ["E-commerce store", "Catalogue & merchandising", "Promotions & offers", "Marketplace management", "Social media", "Ongoing operations"],
+    services: ["Store development", "Catalogue & merchandising", "Promotions & offers", "Marketplace management", "Social media", "Paid ads", "Customer support", "Operations"],
     sites: [{ label: "easyboxcutter.com", url: "https://www.easyboxcutter.com/" }],
     image: "/portfolio/easyboxcutter.webp",
     challenge: [
@@ -148,8 +148,9 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        h: "Marketplaces, social media and daily operations",
-        p: "Beyond the website, we manage the brand's marketplace channels and social media and keep the catalogue, pricing and promotions up to date across all of them.",
+        h: "Marketing, support and daily operations",
+        p: "Beyond the website, we run the rest of the online business so the owner can focus on product and supply.",
+        list: ["Marketplace channel management", "Social media content and community", "Paid advertising campaigns", "Customer service for orders and product questions", "Catalogue, pricing and promotion updates across every channel"],
       },
     ],
     deliverables: [
@@ -159,6 +160,8 @@ export const caseStudies: CaseStudy[] = [
       "Blog content for product education",
       "Marketplace management",
       "Social media management",
+      "Paid ads management",
+      "Customer support and day-to-day operations",
     ],
     updated: "2026-12-21",
   },
