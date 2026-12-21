@@ -97,9 +97,11 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
     if (s === 2) {
       if (!d.experience) return "Pick your years of experience.";
       if (d.experience === "No experience" && d.learned.trim().length < 20) return "Tell us a little about what you've learned or built (a couple of lines).";
+      if (!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(d.portfolio.trim())) return "Please add a link to your portfolio, LinkedIn or GitHub.";
       if (!d.start) return "Let us know when you could start.";
     }
     if (s === 3) {
+      if (!cv) return "Please attach your CV (PDF or Word, up to 4 MB).";
       if (d.note.trim().length < 20) return "Tell us a little about yourself (a couple of lines).";
     }
     return "";
@@ -295,7 +297,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
                             </motion.div>
                           )}
                         </AnimatePresence>
-                        <Text label="Portfolio, LinkedIn or GitHub link (optional)" type="url" value={d.portfolio} onChange={set("portfolio")} placeholder="https://" />
+                        <Text label="Portfolio, LinkedIn or GitHub link" type="url" value={d.portfolio} onChange={set("portfolio")} placeholder="https://" />
                         <Group label="When could you start?">
                           <div className="grid grid-cols-2 gap-2">
                             {startOptions.map((s) => (
@@ -310,7 +312,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
 
                     {step === 3 && (
                       <>
-                        <Group label="Resume / CV (optional, PDF or Word, up to 4 MB)">
+                        <Group label="Resume / CV (PDF or Word, up to 4 MB)">
                           <label
                             onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
                             onDragLeave={() => setDragging(false)}

@@ -150,7 +150,7 @@ export default function Careers() {
           <div className="grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
           <p className="relative font-mono text-xs uppercase tracking-[0.3em] text-brand-300">Final call</p>
           <h2 className="h-display relative mx-auto mt-4 max-w-3xl text-4xl leading-tight sm:text-6xl">Your seat is waiting.</h2>
-          <p className="relative mx-auto mt-5 max-w-xl text-lg text-white/60">It takes about three minutes. Attach your CV if you have one, or just tell us about yourself.</p>
+          <p className="relative mx-auto mt-5 max-w-xl text-lg text-white/60">It takes about three minutes. Keep your CV (PDF or Word) and a portfolio or LinkedIn link ready.</p>
           <div className="relative mt-9 flex flex-wrap justify-center gap-3">
             <ApplyButton>Apply now <Icon name="plane" className="h-4 w-4" /></ApplyButton>
             <a href={`mailto:${site.careersEmail}?subject=Careers%20question`} className="btn-ghost">Ask us a question</a>
