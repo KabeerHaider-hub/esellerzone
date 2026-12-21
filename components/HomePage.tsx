@@ -204,7 +204,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
                   </div>
                   <p className="mt-6 font-mono text-xs tracking-[0.25em] text-brand-400">{String(i + 1).padStart(2, "0")} · CHAPTER</p>
                   <p className="mt-2 font-display text-lg font-semibold text-white">
-                    <Link href={`/portfolio/${c.slug}/`} className="after:absolute after:inset-0 after:content-['']">{c.title} projects</Link>
+                    <Link href={c.projects.length ? `/portfolio/#${c.slug}` : "/portfolio/"} className="after:absolute after:inset-0 after:content-['']">{c.title} projects</Link>
                   </p>
                   <p className="mt-2 text-sm text-white/55">{c.tagline}</p>
                 </div>

@@ -29,6 +29,66 @@
       "source": "/v2/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/portfolio/web-design-development",
+      "destination": "/portfolio/#web-design-development",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/web-design-development/",
+      "destination": "/portfolio/#web-design-development",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/marketplace-management",
+      "destination": "/portfolio/#marketplace-management",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/marketplace-management/",
+      "destination": "/portfolio/#marketplace-management",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/e-commerce-stores",
+      "destination": "/portfolio/#e-commerce-stores",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/e-commerce-stores/",
+      "destination": "/portfolio/#e-commerce-stores",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/social-media",
+      "destination": "/portfolio/#social-media",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/social-media/",
+      "destination": "/portfolio/#social-media",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/seo-paid-ads",
+      "destination": "/portfolio/#seo-paid-ads",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/seo-paid-ads/",
+      "destination": "/portfolio/#seo-paid-ads",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/branding-creative",
+      "destination": "/portfolio/#branding-creative",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/branding-creative/",
+      "destination": "/portfolio/#branding-creative",
+      "permanent": true
     }
   ],
   "headers": [

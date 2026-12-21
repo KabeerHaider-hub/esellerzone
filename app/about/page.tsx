@@ -40,7 +40,7 @@ export default function About() {
         <div>
           <SectionHeading eyebrow="Our story" title={<>Built by sellers, <span className="text-gradient">for sellers.</span></>} />
           <Reveal className="mt-6 space-y-4 text-white/65">
-            <p>We started by helping sellers launch and scale on Amazon, Walmart and eBay. As our clients grew, they needed more: stores, websites, ads, branding and software that all worked together.</p>
+            <p>eSeller Zone was founded in {site.founded} by {site.founder.name}, our {site.founder.title}. We started by helping sellers launch and scale on Amazon, Walmart and eBay. As our clients grew, they needed more: stores, websites, ads, branding and software that all worked together.</p>
             <p>So we built the team to deliver all of it. Today eSeller Zone covers the full journey, from sourcing a first product to automating a multi-marketplace operation, with one plan and one point of contact.</p>
             <p>Our model is simple: we grow your business, not your expenses. When you win, we win.</p>
           </Reveal>

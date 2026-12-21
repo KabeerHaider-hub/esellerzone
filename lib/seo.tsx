@@ -143,6 +143,8 @@ export function ldSiteGraph() {
         ],
         areaServed,
         knowsAbout: services.map((s) => s.title),
+        foundingDate: site.founded,
+        founder: { "@type": "Person", name: site.founder.name, jobTitle: site.founder.title },
         numberOfEmployees: { "@type": "QuantitativeValue", minValue: 11, maxValue: 50 },
         sameAs,
       },
