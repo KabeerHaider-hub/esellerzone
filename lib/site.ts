@@ -6,6 +6,7 @@ export const site = {
   description:
     "eSeller Zone is a full-service digital and e-commerce growth agency: marketplace management, online stores, websites, apps, AI automation, SEO, paid ads and branding under one roof.",
   email: "info@esellerzone.com",
+  careersEmail: "career@esellerzone.com", // job applications from /careers/ only; everything else goes to info@
   phone: "+1 707-786-3133", // US line via Zenvyra Digital; Karachi number is offices[0].phone
   whatsapp: "", // digits only, e.g. "923000000000"
   address: "Tariq Center, Office 211, Tariq Rd, P.E.C.H.S Block 2, Karachi 75400, Pakistan",
@@ -70,5 +71,6 @@ export const nav = [
   { label: "About", href: "/about/" },
   { label: "Portfolio", href: "/portfolio/" },
   { label: "Blog", href: "/blog/" },
+  { label: "Careers", href: "/careers/" },
   { label: "Contact", href: "/contact/" },
 ];

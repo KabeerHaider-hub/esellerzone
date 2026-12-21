@@ -1,6 +1,6 @@
 import type { IconName } from "@/lib/services";
 
-export const iconPaths: Record<IconName | "arrow" | "check" | "mail" | "pin" | "clock" | "chat" | "spark", string> = {
+export const iconPaths: Record<IconName | "arrow" | "check" | "mail" | "pin" | "clock" | "chat" | "spark" | "upload" | "plane" | "user" | "globe", string> = {
   store: "M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6",
   cart: "M3 4h2l2.4 11.2a1 1 0 001 .8h9.7a1 1 0 001-.8L21 8H6.2M9 20.5a.5.5 0 110-1 .5.5 0 010 1zm9 0a.5.5 0 110-1 .5.5 0 010 1z",
   code: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14",
@@ -19,6 +19,10 @@ export const iconPaths: Record<IconName | "arrow" | "check" | "mail" | "pin" | "
   clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
   chat: "M4 5h16v11H8l-4 4V5z",
   spark: "M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z",
+  upload: "M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3",
+  plane: "M21 4L3 11l7 2 2 7 9-16zM10 13l5-5",
+  user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+  globe: "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z",
 };
 
 export type AnyIcon = keyof typeof iconPaths;
