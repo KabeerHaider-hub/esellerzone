@@ -2,7 +2,7 @@ import { renderRows, smtpUser, transport, isEmail } from "@/lib/mailer";
 import { roles, CV_MAX_BYTES, CV_EXT } from "@/lib/careers";
 import { site } from "@/lib/site";
 
-// Job applications from /careers/ post here as multipart form data (fields + an optional CV file).
+// Job applications from /careers/ post here as multipart form data (every field plus a required CV file).
 // The application is emailed with the CV attached to career@esellerzone.com (site.careersEmail), sent through
 // the info@ mailbox's SMTP. Set CAREERS_TO in Vercel to send them somewhere else. Other forms still go to info@.
 export const runtime = "nodejs";
@@ -48,10 +48,17 @@ export async function POST(req: Request) {
   if (!name || !isEmail(email) || !roles.some((r) => r.title === role)) {
     return Response.json({ success: false, message: "Please fill in your name, email and department." }, { status: 400 });
   }
+  const required = ["phone", "location", "mode", "experience", "portfolio", "start", "note"];
+  if (required.some((k) => !get(k)) || (get("experience") === "No experience" && !get("learned"))) {
+    return Response.json({ success: false, message: "Please fill in every field." }, { status: 400 });
+  }
 
   let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
   const cv = form.get("cv");
-  if (cv && typeof cv !== "string" && cv.size > 0) {
+  if (!cv || typeof cv === "string" || cv.size === 0) {
+    return Response.json({ success: false, message: "Please attach your CV (PDF or Word, up to 4 MB)." }, { status: 400 });
+  }
+  {
     const ext = (cv.name.match(/\.[a-z0-9]+$/i)?.[0] || "").toLowerCase();
     if (!CV_EXT.includes(ext)) return Response.json({ success: false, message: "The CV must be a PDF or Word file." }, { status: 400 });
     if (cv.size > CV_MAX_BYTES) return Response.json({ success: false, message: "The CV must be under 4 MB." }, { status: 400 });
@@ -61,7 +68,7 @@ export async function POST(req: Request) {
 
   const rows = FIELDS.map(([k, label]) => [label, get(k)] as const).filter(([, v]) => v);
   rows.splice(1, 0, ["Status", roles.find((r) => r.title === role)?.hiring ? "Hiring now" : "Not hiring now (future openings)"]);
-  rows.push(["CV", attachments.length ? `Attached (${attachments[0].filename})` : "Not attached"]);
+  rows.push(["CV", `Attached (${attachments[0].filename})`]);
   const user = smtpUser();
 
   try {

@@ -121,7 +121,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
               ))}
             </dl>
             <ApplyButton slug={r.slug} className={`${r.hiring ? "btn-primary" : "btn-ghost"} mt-6 w-full`}>{r.hiring ? "Apply now" : "Apply for future openings"} <Icon name="plane" className="h-4 w-4" /></ApplyButton>
-            <p className="mt-3 text-center text-xs text-white/40">Takes about 3 minutes · CV optional</p>
+            <p className="mt-3 text-center text-xs text-white/40">Takes about 3 minutes · CV required</p>
           </div>
         </aside>
       </section>
