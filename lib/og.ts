@@ -84,14 +84,6 @@ export function ogPages(): OgPage[] {
       sub: "Websites, stores, apps, campaigns and brands we have built.",
       icon: "target",
     },
-    ...chapters.map((c) => ({
-      path: `/portfolio/${c.slug}/`,
-      kicker: `Portfolio · ${c.code}`,
-      title: c.title,
-      accentWords: 1,
-      sub: c.tagline,
-      icon: chapterIcon[c.model],
-    })),
     ...caseStudies.map((c) => ({
       path: `/case-studies/${c.slug}/`,
       kicker: "Case study",

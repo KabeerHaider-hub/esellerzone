@@ -5,7 +5,6 @@ import { PageHero, CtaBand, SectionHeading } from "@/components/Sections";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { caseStudies, getCaseStudy } from "@/lib/caseStudies";
-import { getChapter } from "@/lib/portfolio";
 import { ogImagePath } from "@/lib/og";
 import { pageMeta, JsonLd, ldBreadcrumbs, abs } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -24,7 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CaseStudyPage({ params }: Props) {
   const c = getCaseStudy((await params).slug);
   if (!c) notFound();
-  const chapter = getChapter(c.chapters[0]);
   const path = `/case-studies/${c.slug}/`;
   const others = caseStudies.filter((x) => x.slug !== c.slug);
 
@@ -44,11 +42,9 @@ export default async function CaseStudyPage({ params }: Props) {
             </a>
           ))}
         </div>
-        {chapter && (
-          <Link href={`/portfolio/${chapter.slug}/`} className="mt-8 inline-flex items-center gap-2 text-sm text-white/50 hover:text-white">
-            <Icon name="arrow" className="h-4 w-4 rotate-180" /> Back to {chapter.title.toLowerCase()} portfolio
-          </Link>
-        )}
+        <Link href="/portfolio/" className="mt-8 inline-flex items-center gap-2 text-sm text-white/50 hover:text-white">
+          <Icon name="arrow" className="h-4 w-4 rotate-180" /> Back to the portfolio
+        </Link>
       </PageHero>
 
       <section className="container-x">
@@ -82,6 +78,14 @@ export default async function CaseStudyPage({ params }: Props) {
                   {c.sites.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="block text-brand-300 hover:text-brand-200">{s.label}</a>)}
                 </dd>
               </div>
+              {c.channels?.length ? (
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.2em] text-white/40">Channels we run</dt>
+                  <dd className="mt-2 space-y-1.5">
+                    {c.channels.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="block text-brand-300 hover:text-brand-200">{s.label}</a>)}
+                  </dd>
+                </div>
+              ) : null}
             </dl>
           </div>
         </aside>
@@ -160,7 +164,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <CtaBand title="Want results like these for your business?" />
       <JsonLd
         data={[
-          ldBreadcrumbs([["Portfolio", "/portfolio/"], ...(chapter ? ([[chapter.title, `/portfolio/${chapter.slug}/`]] as [string, string][]) : []), [`${c.client} Case Study`, path]]),
+          ldBreadcrumbs([["Portfolio", "/portfolio/"], [`${c.client} Case Study`, path]]),
           {
             "@context": "https://schema.org",
             "@type": "Article",

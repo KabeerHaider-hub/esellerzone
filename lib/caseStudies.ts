@@ -15,6 +15,8 @@ export type CaseStudy = {
   chapters: string[]; // portfolio chapter slugs this work belongs to
   services: string[];
   sites: { label: string; url: string }[];
+  channels?: { label: string; url: string }[]; // marketplace stores and social profiles we run
+  highlights: string[]; // 3 short points for the portfolio teaser
   image: string;
   challenge: string[];
   approach: string; // intro to the "what we did" sections
@@ -29,11 +31,11 @@ export const caseStudies: CaseStudy[] = [
     slug: "misconi-usa",
     client: "Misconi USA",
     title: "Misconi USA: Four Websites, One Business Readiness Ecosystem",
-    description: "How we designed and built 4 connected websites for Misconi USA, a US business readiness company: brand hub, scoring platform, catalogue and supplier network.",
+    description: "How we built the complete digital ecosystem for Misconi USA's enterprise supply chain business: 4 connected sites for readiness, sourcing and suppliers.",
     summary:
-      "Misconi USA, The Readiness Company, helps American businesses find out what they are ready for and get ready for contracts and growth. We designed and built the four websites that make up its ecosystem, so every visitor lands in the right place and moves naturally to the next step.",
+      "Misconi USA, The Readiness Company, is building an enterprise-scale supply chain business that helps American companies get ready for contracts, suppliers and growth. We delivered the complete digital ecosystem behind it: four connected websites, so every visitor lands in the right place and moves naturally to the next step. The partnership continues into 2027 as the business grows.",
     location: "Knoxville, Tennessee, USA",
-    industry: "Business readiness and B2B services",
+    industry: "Supply chain and business readiness",
     chapters: ["web-design-development"],
     services: ["Website design & development", "Multi-site architecture", "UX & user journeys", "Assessment and checkout flow", "Brand-consistent design"],
     sites: [
@@ -43,6 +45,11 @@ export const caseStudies: CaseStudy[] = [
       { label: "misconiusadistribution.com", url: "https://www.misconiusadistribution.com/" },
     ],
     image: "/portfolio/misconi-usa.webp",
+    highlights: [
+      "Complete digital ecosystem for an enterprise-scale supply chain business",
+      "4 connected sites: brand hub, readiness score, catalogue and supplier network",
+      "Ongoing partnership, expanding further in 2027",
+    ],
     challenge: [
       "Misconi USA runs three different offers under one parent brand. Business owners come to check how ready they are, suppliers come to be represented to buyers, and buyers come for products, consulting and sourcing. Each audience needs its own site and its own path.",
       "At the same time the brand needed to feel like one standard everywhere. A visitor who takes the readiness assessment should understand how it connects to supplier representation and to the wider catalogue, without getting lost between four domains.",
@@ -103,6 +110,7 @@ export const caseStudies: CaseStudy[] = [
       "Supplier directory with categories and readiness levels",
       "Shared navy and gold visual language across every site",
       "Cross-linking and calls to action that move visitors between platforms",
+      "Ongoing development and support, with more work planned for 2027",
     ],
     updated: "2026-12-21",
   },
@@ -118,7 +126,17 @@ export const caseStudies: CaseStudy[] = [
     chapters: ["e-commerce-stores"],
     services: ["Store development", "Catalogue & merchandising", "Promotions & offers", "Marketplace management", "Social media", "Paid ads", "Customer support", "Operations"],
     sites: [{ label: "easyboxcutter.com", url: "https://www.easyboxcutter.com/" }],
+    channels: [
+      { label: "eBay store", url: "https://www.ebay.com/str/frozentreat" },
+      { label: "Instagram", url: "https://www.instagram.com/easyboxcutter/" },
+      { label: "Facebook", url: "https://www.facebook.com/easyboxcutter" },
+    ],
     image: "/portfolio/easyboxcutter.webp",
+    highlights: [
+      "The whole online business, run A to Z by our team",
+      "Online store, eBay store, Instagram and Facebook",
+      "Ads, customer support and daily operations",
+    ],
     challenge: [
       "Easy Box Cutter sells to very different buyers: warehouses and retailers that need commercial cutters in bulk, households that want a safe everyday tool, and food businesses that need food-grade models and blades. Each group should find the right cutter in a few clicks.",
       "As a manufacturer and authorised dealer, the brand also needed one partner to keep the whole online side running every day, instead of separate freelancers for the store, the listings and social media.",

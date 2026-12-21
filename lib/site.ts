@@ -3,6 +3,8 @@ export const site = {
   name: "eSeller Zone",
   domain: "https://esellerzone.com",
   tagline: "Empowering businesses with the future of digital.",
+  founded: "2023",
+  founder: { name: "Shiraz Siddiqui", title: "Founder & CEO" },
   description:
     "eSeller Zone is a full-service digital and e-commerce growth agency: marketplace management, online stores, websites, apps, AI automation, SEO, paid ads and branding under one roof.",
   email: "info@esellerzone.com",

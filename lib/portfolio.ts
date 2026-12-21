@@ -11,6 +11,7 @@ export type Project = {
   results?: string[];
   image?: string; // path under /public, e.g. "/portfolio/acme-home.jpg"
   caseStudy?: string; // slug in lib/caseStudies.ts
+  channels?: { label: string; url: string }[]; // marketplace stores and social profiles
 };
 
 export type Chapter = {
@@ -63,9 +64,13 @@ export const chapters: Chapter[] = [
       {
         name: "Haysar",
         client: "Haysar · United Kingdom",
-        summary: "Online store for a UK seller of premium compatible toner and ink cartridges for Brother, Canon and other popular printers, with bestseller and new-in collections and help finding the right cartridge for each printer.",
-        tags: ["E-commerce store", "Product catalogue", "UK"],
+        summary: "Online store for a UK seller of premium compatible toner and ink cartridges for Brother, Canon and other popular printers, with bestseller and new-in collections, plus its Amazon UK and eBay UK stores.",
+        tags: ["E-commerce store", "Amazon UK", "eBay UK"],
         link: "https://haysar.co.uk/",
+        channels: [
+          { label: "Amazon UK store", url: "https://www.amazon.co.uk/stores/HAYSARCOMMERCELTD/page/C1B3800E-DA2C-4E76-BADF-8EE876319B67" },
+          { label: "eBay UK store", url: "https://www.ebay.co.uk/str/haysar" },
+        ],
         image: "/portfolio/haysar.webp",
       },
     ],
@@ -85,7 +90,7 @@ export const chapters: Chapter[] = [
     slug: "e-commerce-stores",
     code: "COM",
     title: "E-Commerce Stores",
-    tagline: "Shopify and custom stores built to sell.",
+    tagline: "Online stores we build and run, A to Z.",
     intro: "Storefronts, checkout, payments, inventory and automation wired together so your store runs smoothly at any scale.",
     model: "stack",
     services: ["Shopify builds", "Custom stores", "Payments & checkout", "Inventory & orders", "Automation & reporting"],
