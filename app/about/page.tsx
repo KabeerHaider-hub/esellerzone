@@ -4,13 +4,13 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { LogoStacked } from "@/components/Logo";
 import { PartnerCard } from "@/components/PartnerCard";
-import { pageMeta, JsonLd, ldBreadcrumbs } from "@/lib/seo";
+import { pageMeta, JsonLd, ldBreadcrumbs, ldWebPage } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "About Us: Full-Service Digital Agency",
   description:
-    "Meet eSeller Zone: a full-service digital agency for websites, apps, e-commerce, marketing, branding and ebooks, partnered with Zenvyra Digital in the US, growing brands across the US, UK and worldwide.",
+    "Meet eSeller Zone: a full-service digital agency for websites, apps, software, AI, e-commerce, marketing, branding and ebooks, serving US, UK and global brands.",
   path: "/about/",
 });
 
@@ -34,7 +34,7 @@ export default function About() {
           <div className="relative mx-auto aspect-square max-w-md">
             <div className="grid-bg absolute inset-0 rounded-3xl border border-white/10 [mask-image:radial-gradient(circle,black,transparent_75%)]" />
             <div className="absolute inset-[18%] rounded-full bg-brand-500/25 blur-3xl" />
-            <div className="absolute inset-0 grid place-items-center"><LogoStacked className="h-auto w-[55%] animate-float" /></div>
+            <div className="absolute inset-0 grid place-items-center"><LogoStacked decorative className="h-auto w-[55%] animate-float" /></div>
           </div>
         </Reveal>
         <div>
@@ -70,7 +70,7 @@ export default function About() {
 
       {/* TODO(owner): add real team members and photos here when ready. */}
       <CtaBand title="Let's build what's next, together." />
-      <JsonLd data={[ldBreadcrumbs([["About", "/about/"]]), { "@context": "https://schema.org", "@type": "AboutPage", url: `${site.domain}/about/`, about: { "@id": `${site.domain}/#organization` } }]} />
+      <JsonLd data={[ldBreadcrumbs([["About", "/about/"]]), ldWebPage({ type: "AboutPage", name: `About ${site.name}`, description: site.description, path: "/about/" })]} />
     </>
   );
 }

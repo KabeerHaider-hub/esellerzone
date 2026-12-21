@@ -40,7 +40,7 @@ const serviceList: Omit<Service, "packages">[] = [
   {
     slug: "marketplace-management",
     title: "Marketplace Management",
-    seoTitle: "Amazon Account Management Services | Walmart, eBay & TikTok Shop",
+    seoTitle: "Amazon Account Management Services | Walmart, eBay, TikTok",
     seoDescription:
       "Full-service Amazon account management for US and UK brands, plus Walmart, eBay and TikTok Shop: listings, PPC, inventory, account health and reporting.",
     short: "Amazon, Walmart, eBay and TikTok Shop, run end to end: listings, sourcing, ads and account health.",

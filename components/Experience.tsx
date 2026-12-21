@@ -54,7 +54,7 @@ export function Preloader() {
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
           <motion.div initial={{ scale: 0.6, opacity: 0, rotate: -20 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
-            <LogoStacked className="h-36 w-auto drop-shadow-[0_0_30px_rgba(255,89,13,0.45)]" />
+            <LogoStacked decorative className="h-36 w-auto drop-shadow-[0_0_30px_rgba(255,89,13,0.45)]" />
           </motion.div>
           <div className="mt-10 h-px w-56 overflow-hidden bg-white/10">
             <div className="h-full bg-brand-500 shadow-[0_0_12px_rgba(255,89,13,1)]" style={{ width: `${n}%` }} />

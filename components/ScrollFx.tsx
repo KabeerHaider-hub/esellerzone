@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, useEffect, useState, type ReactNode } from "react";
+import { useRef, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { motion, useScroll, useTransform, useSpring, useInView, animate, type MotionValue } from "framer-motion";
 import { Icon } from "./Icon";
 import type { Service } from "@/lib/services";
@@ -141,7 +141,12 @@ export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const match = value.match(/^(\d+)(.*)$/);
-  const [n, setN] = useState(match ? 0 : null);
+  // Server HTML carries the real number (search engines and no-JS readers see it); the browser resets it to 0 before paint and counts up.
+  const [n, setN] = useState(match ? Number(match[1]) : null);
+  useLayoutEffect(() => {
+    if (match) setN(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (!inView || !match) return;
     const c = animate(0, Number(match[1]), { duration: 1.6, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setN(Math.round(v)) });

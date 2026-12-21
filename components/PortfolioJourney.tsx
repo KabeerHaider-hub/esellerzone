@@ -214,7 +214,7 @@ export function PortfolioJourney({ chapters }: { chapters: Chapter[] }) {
               transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
             >
               <div className="px-6 text-center">
-                <LogoStacked className="mx-auto h-28 w-auto drop-shadow-[0_0_30px_rgba(255,89,13,0.45)]" />
+                <LogoStacked decorative className="mx-auto h-28 w-auto drop-shadow-[0_0_30px_rgba(255,89,13,0.45)]" />
                 <BootLog />
                 <p className="h-display mt-6 text-3xl font-medium tracking-tight sm:text-5xl">Step into our work.</p>
                 <p className="mx-auto mt-3 max-w-md text-white/55">Websites, marketplaces, social media and more, one station at a time.</p>

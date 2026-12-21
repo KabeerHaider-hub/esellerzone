@@ -7,6 +7,7 @@ import { posts, getPost, relatedPosts } from "@/lib/content";
 import { site } from "@/lib/site";
 import { getService } from "@/lib/services";
 import { pageMeta, JsonLd, ldPost, ldBreadcrumbs, ldFaq } from "@/lib/seo";
+import { ogImagePath } from "@/lib/og";
 
 /** Renders [text](/internal/path/) links inside article text. */
 function Inline({ text }: { text: string }) {
@@ -33,6 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({ title: p.title, description: p.excerpt, path: `/blog/${p.slug}/`, type: "article", publishedTime: p.date, modifiedTime: p.updated });
 }
 
+const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
 export default async function PostPage({ params }: Props) {
   const p = getPost((await params).slug);
   if (!p) notFound();
@@ -47,8 +50,18 @@ export default async function PostPage({ params }: Props) {
         <p className="mt-8 text-xs uppercase tracking-[0.2em] text-brand-400">{p.category}</p>
         <h1 className="h-display mt-4 text-4xl leading-tight sm:text-5xl">{p.title}</h1>
         <p className="mt-5 text-sm text-white/60">
-          {new Date(p.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} · {p.readMins} min read · {site.name} team
+          <time dateTime={p.date}>{fmtDate(p.date)}</time>
+          {p.updated && p.updated !== p.date && (<> · Updated <time dateTime={p.updated}>{fmtDate(p.updated)}</time></>)} · {p.readMins} min read · {site.name} team
         </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${ogImagePath(`/blog/${p.slug}/`)}`}
+          alt={`${p.category} guide: ${p.title}`}
+          width={1200}
+          height={630}
+          fetchPriority="high"
+          className="mt-10 h-auto w-full rounded-2xl border border-white/10"
+        />
         <div className="my-10 h-px bg-gradient-to-r from-brand-500/70 via-white/10 to-transparent" />
         <div className="prose-ez">
           {p.body.map((b, i) => (
