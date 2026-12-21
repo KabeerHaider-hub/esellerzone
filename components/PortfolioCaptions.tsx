@@ -89,10 +89,10 @@ export function ChapterCaption({ ch, index }: { ch: Chapter; index: number }) {
       </motion.p>
       <Chips items={ch.services.slice(0, 4)} kind={kind} reduce={reduce} />
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: reduce ? 0 : 0.8 }}>
-        <Link href={`/portfolio/${ch.slug}/`} className="group pointer-events-auto relative mt-7 inline-flex items-center gap-3 border border-brand-500/70 bg-brand-500/10 px-7 py-3 font-mono text-xs uppercase tracking-[0.3em] text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-950">
+        <Link href={ch.projects.length ? `#${ch.slug}` : "#case-studies"} className="group pointer-events-auto relative mt-7 inline-flex items-center gap-3 border border-brand-500/70 bg-brand-500/10 px-7 py-3 font-mono text-xs uppercase tracking-[0.3em] text-white backdrop-blur transition hover:bg-brand-500 hover:text-ink-950">
           <span className="absolute -left-px -top-px h-2 w-2 border-l border-t border-white" />
           <span className="absolute -bottom-px -right-px h-2 w-2 border-b border-r border-white" />
-          See details <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
+          {ch.projects.length ? "See projects" : "See our work"} <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
         </Link>
       </motion.div>
     </>
