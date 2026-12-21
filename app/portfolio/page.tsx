@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, CtaBand, SectionHeading } from "@/components/Sections";
+import { PortfolioJourney } from "@/components/PortfolioJourney";
+import { CtaBand, SectionHeading } from "@/components/Sections";
 import { Reveal } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
 import { Icon } from "@/components/Icon";
@@ -48,19 +49,15 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 export default function Portfolio() {
   return (
     <>
-      <PageHero
-        eyebrow="Portfolio"
-        title={<>Work we build <span className="text-gradient">and run.</span></>}
-        text="Websites, online stores and complete business management for brands in the US, the UK and beyond. Start with our case studies, then browse every project."
-      >
-        <nav aria-label="Portfolio sections" className="mt-8 flex flex-wrap gap-2">
-          {[{ id: "case-studies", label: "Case studies" }, ...groups.map((g) => ({ id: g.slug, label: g.title }))].map((l) => (
-            <a key={l.id} href={`#${l.id}`} className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 transition hover:border-brand-500/50 hover:text-white">{l.label}</a>
-          ))}
-        </nav>
-      </PageHero>
+      <PortfolioJourney chapters={chapters} />
 
-      <section id="case-studies" className="container-x scroll-mt-28">
+      <nav aria-label="Portfolio sections" className="container-x mt-24 flex flex-wrap gap-2">
+        {[{ id: "case-studies", label: "Case studies" }, ...groups.map((g) => ({ id: g.slug, label: g.title }))].map((l) => (
+          <a key={l.id} href={`#${l.id}`} className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 transition hover:border-brand-500/50 hover:text-white">{l.label}</a>
+        ))}
+      </nav>
+
+      <section id="case-studies" className="container-x mt-12 scroll-mt-28">
         <SectionHeading eyebrow="Case studies" title={<>How we grow <span className="text-gradient">our clients.</span></>} />
         <div className="mt-12 space-y-8">
           {caseStudies.map((c, i) => (
