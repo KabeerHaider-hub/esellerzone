@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { site } from "../../lib/site";
 import { services } from "../../lib/services";
 import { posts } from "../../lib/content";
+import { caseStudies } from "../../lib/caseStudies";
 
 const D = site.domain;
 const lines = [
@@ -23,6 +24,9 @@ const lines = [
   `- [Portfolio](${D}/portfolio/)`,
   `- [Careers](${D}/careers/)`,
   `- [Contact](${D}/contact/)`,
+  "",
+  "## Case studies",
+  ...caseStudies.map((c) => `- [${c.title}](${D}/case-studies/${c.slug}/): ${c.description}`),
   "",
   "## Guides",
   ...posts.map((p) => `- [${p.title}](${D}/blog/${p.slug}/): ${p.excerpt}`),

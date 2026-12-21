@@ -5,6 +5,7 @@ import { services, getService } from "./services";
 import { posts } from "./content";
 import { chapters } from "./portfolio";
 import { roles } from "./careers";
+import { caseStudies } from "./caseStudies";
 
 export type OgPage = {
   path: string; // page URL path, e.g. "/services/seo-services/"
@@ -90,6 +91,13 @@ export function ogPages(): OgPage[] {
       accentWords: 1,
       sub: c.tagline,
       icon: chapterIcon[c.model],
+    })),
+    ...caseStudies.map((c) => ({
+      path: `/case-studies/${c.slug}/`,
+      kicker: "Case study",
+      title: c.client,
+      sub: c.title.split(": ").slice(1).join(": "),
+      icon: chapterIcon[chapters.find((ch) => ch.slug === c.chapters[0])?.model ?? "browser"],
     })),
     {
       path: "/blog/",
