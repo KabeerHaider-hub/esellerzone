@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { postSources } from "@/lib/sources";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/Sections";
 import { Icon } from "@/components/Icon";
@@ -63,6 +64,10 @@ export default async function PostPage({ params }: Props) {
           className="mt-10 h-auto w-full rounded-2xl border border-white/10"
         />
         <div className="my-10 h-px bg-gradient-to-r from-brand-500/70 via-white/10 to-transparent" />
+        <div className="glass mb-10 border-l-2 border-l-brand-500 p-6">
+          <p className="text-xs uppercase tracking-[0.2em] text-brand-400">In short</p>
+          <p className="mt-2 leading-relaxed text-white/80">{p.excerpt}</p>
+        </div>
         <div className="prose-ez">
           {p.body.map((b, i) => (
             <div key={i}>
@@ -81,6 +86,14 @@ export default async function PostPage({ params }: Props) {
                 <p>{f.a}</p>
               </div>
             ))}
+          </section>
+        )}
+        {postSources[p.slug] && (
+          <section className="prose-ez mt-12">
+            <h2>Official resources</h2>
+            <ul>
+              {postSources[p.slug].map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer" className="text-brand-300 underline underline-offset-4 hover:text-brand-200">{r.label}</a></li>)}
+            </ul>
           </section>
         )}
         {related.length > 0 && (

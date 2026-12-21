@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon, type AnyIcon } from "@/components/Icon";
 import { site } from "@/lib/site";
 import { PartnerCard } from "@/components/PartnerCard";
-import { pageMeta, JsonLd, ldBreadcrumbs, ldWebPage, ldFaq } from "@/lib/seo";
+import { pageMeta, JsonLd, ldSiteGraph, ldBreadcrumbs, ldWebPage, ldFaq } from "@/lib/seo";
 
 const contactFaq = [
   { q: "How quickly will you reply?", a: "We reply to every enquiry within one business day with next steps, questions about your project or a suggested time for a call." },
@@ -67,7 +67,7 @@ export default function Contact() {
           ))}
         </div>
       </section>
-      <JsonLd data={[ldBreadcrumbs([["Contact", "/contact/"]]), ldWebPage({ type: "ContactPage", name: `Contact ${site.name}`, path: "/contact/" }), ldFaq(contactFaq)]} />
+      <JsonLd data={[ldSiteGraph(), ldBreadcrumbs([["Contact", "/contact/"]]), ldWebPage({ type: "ContactPage", name: `Contact ${site.name}`, path: "/contact/" }), ldFaq(contactFaq)]} />
     </>
   );
 }

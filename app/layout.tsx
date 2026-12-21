@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollFx";
 import { SmoothScroll, Cursor, Grain } from "@/components/Experience";
 import { site } from "@/lib/site";
-import { JsonLd, ldSiteGraph, defaultOgImage, isPreviewBuild } from "@/lib/seo";
+import { JsonLd, ldSiteGraphCompact, defaultOgImage, isPreviewBuild } from "@/lib/seo";
 import { Analytics } from "@/components/Analytics";
 
 // Fonts are self-hosted (app/fonts, SIL Open Font License) so builds never depend on reaching Google Fonts.
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header services={services.map(({ slug, title, short, icon, category }) => ({ slug, title, short, icon, category }))} />
         <main id="main">{children}</main>
         <Footer />
-        <JsonLd data={ldSiteGraph()} />
+        <JsonLd data={ldSiteGraphCompact()} />
         <Analytics />
       </body>
     </html>

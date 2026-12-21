@@ -163,6 +163,19 @@ export function ldSiteGraph() {
   };
 }
 
+/** Lightweight graph for every other page: the Organization, logo and WebSite by @id only.
+ *  The full company record (offices, contacts, founder) is emitted on home, about and contact. */
+export function ldSiteGraphCompact() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": ids.org, name: site.name, url: abs("/"), logo: { "@id": ids.logo } },
+      { "@type": "ImageObject", "@id": ids.logo, url: abs("/brand/logo-stacked-light-bg.png"), contentUrl: abs("/brand/logo-stacked-light-bg.png"), caption: site.name },
+      { "@type": "WebSite", "@id": ids.website, url: abs("/"), name: site.name, description: site.description, inLanguage: "en", publisher: { "@id": ids.org } },
+    ],
+  };
+}
+
 /** A page node (AboutPage, ContactPage, CollectionPage...) tied into the site graph. */
 export function ldWebPage({ type = "WebPage", name, description, path, about }: { type?: string; name: string; description?: string; path: string; about?: string }) {
   const url = abs(path);

@@ -1,5 +1,5 @@
 import { HomePage } from "@/components/HomePage";
-import { pageMeta, JsonLd, ldFaq } from "@/lib/seo";
+import { pageMeta, JsonLd, ldFaq, ldSiteGraph } from "@/lib/seo";
 import { faqs } from "@/lib/content";
 
 export const metadata = pageMeta({
@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <>
       <HomePage variant={variant} />
-      <JsonLd data={ldFaq(faqs)} />
+      <JsonLd data={[ldSiteGraph(), ldFaq(faqs)]} />
     </>
   );
 }

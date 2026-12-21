@@ -723,7 +723,7 @@ export const posts: Post[] = [
     readMins: 7,
     category: "Outsourcing",
     body: [
-      { p: "Running an online store means juggling marketplaces, ads, listings, a website and customer service at the same time. More and more brands in the US, UK and Europe hand that work to a specialist e-commerce agency instead of hiring a full in-house team. Here is what to expect and how to choose well." },
+      { p: "Running an online store means juggling marketplaces, ads, listings, a website and customer service at the same time. More and more brands in the US, UK and Europe hand that work to a specialist e-commerce agency instead of hiring a full in-house team. Here is what to expect and how to choose well. If you are weighing it up, start with our [marketplace management](/services/marketplace-management/) and [e-commerce development](/services/ecommerce-development/) services, or read [what Amazon account management costs](/blog/amazon-account-management-services/)." },
       { h: "Why brands outsource e-commerce management", list: ["Deep marketplace experience: a good agency has run Amazon FBA, wholesale and private label accounts across many categories", "Lower cost than building an in-house team with the same range of skills", "A team that works your business hours, so problems get fixed the same day", "One partner can cover listings, PPC, web development, design and social media"] },
       { h: "What you can hand over", list: ["Amazon, Walmart, eBay, Etsy and TikTok Shop account management", "Product research, listing creation and A+ content", "PPC campaign management on Amazon, Google and Meta", "Shopify and WooCommerce store builds and maintenance", "SEO, content writing and social media management", "Customer service, order handling and reporting"] },
       { h: "What it costs", p: "Pricing depends on scope, but most agencies charge a monthly retainer for ongoing management and a fixed price for builds. At eSeller Zone, marketplace management starts at $499 a month, Shopify stores start at $999, and SEO starts at $849 a month. Ask every agency for a written scope so you can compare like with like." },
@@ -747,7 +747,7 @@ export const posts: Post[] = [
     readMins: 7,
     category: "Advertising",
     body: [
-      { p: "Amazon advertising is where most sellers win or lose their margin. A well-run account spends money on searches that convert and cuts the rest quickly. Here is the framework we use to bring ACoS down while keeping sales growing." },
+      { p: "Amazon advertising is where most sellers win or lose their margin. A well-run account spends money on searches that convert and cuts the rest quickly. Here is the framework we use to bring ACoS down while keeping sales growing. It pairs well with a strong listing, so see our [Amazon listing optimization guide](/blog/amazon-listing-optimization-guide/), or let our [PPC management team](/services/ppc-paid-advertising/) run the campaigns for you." },
       { h: "Know your numbers first", list: ["ACoS (advertising cost of sale): ad spend divided by ad sales", "TACoS (total ACoS): ad spend divided by all sales, ads and organic", "Break-even ACoS: your profit margin before ad spend. Above it, every ad sale loses money", "Conversion rate and click-through rate per keyword"] },
       { h: "A simple campaign structure", list: ["Auto campaigns to discover new search terms", "Manual broad and phrase campaigns to test and scale proven terms", "Exact match campaigns for your best keywords, with their own budgets", "Product targeting campaigns on competitor and complementary products", "Sponsored Brands and Sponsored Display once Sponsored Products are profitable"] },
       { h: "Harvest and negate every week", p: "Download the search term report weekly. Move search terms with sales into exact match campaigns, and add terms that spend without converting as negative keywords in the campaigns that found them. This one habit does more for ACoS than any bidding trick." },
@@ -801,7 +801,7 @@ export const posts: Post[] = [
     readMins: 9,
     category: "Marketplaces",
     body: [
-      { p: "Walmart Marketplace is one of the largest online marketplaces in the US, and it has far fewer third-party sellers than Amazon. Approval takes more preparation, but brands that get in often face less competition for the same searches. This guide covers what Walmart looks for, how to set up your account and listings, the fulfilment options and how to grow sales once you are live." },
+      { p: "Walmart Marketplace is one of the largest online marketplaces in the US, and it has far fewer third-party sellers than Amazon. Approval takes more preparation, but brands that get in often face less competition for the same searches. This guide covers what Walmart looks for, how to set up your account and listings, the fulfilment options and how to grow sales once you are live. Selling on Amazon too? Compare the models in [Amazon FBA vs FBM](/blog/amazon-fba-vs-fbm/)." },
       { h: "Is Walmart Marketplace right for your brand?", list: ["Your products suit a broad US audience and Walmart's value-focused shoppers", "You can price competitively, because Walmart compares prices across the web", "You can ship quickly and reliably, or use Walmart's fulfilment service", "You already sell successfully online, which helps with approval"] },
       { h: "What Walmart looks for", list: ["A registered business with a US business tax ID and supporting documents", "A history of online or marketplace sales that shows you can fulfil orders reliably", "Products that fit Walmart's catalogue and are allowed to be sold", "Fast, tracked shipping and a clear returns policy", "Good customer service standards"] },
       { p: "Requirements change over time, so check Walmart's current seller requirements before you apply." },
@@ -830,7 +830,7 @@ export const posts: Post[] = [
     readMins: 8,
     category: "Social Commerce",
     body: [
-      { p: "TikTok Shop lets people buy without leaving the app, straight from a video or a live stream. For the right products it can drive sales faster than any other channel, but only with a plan for content and creators." },
+      { p: "TikTok Shop lets people buy without leaving the app, straight from a video or a live stream. For the right products it can drive sales faster than any other channel, but only with a plan for content and creators. Once the shop is live, content drives the sales, so plan it with our [social media content calendar](/blog/social-media-content-calendar/) or hand it to our [social media marketing team](/services/social-media-marketing/)." },
       { h: "Is your product a fit?", list: ["Easy to show in a short video: before and after, unboxing, demonstrations", "Priced for impulse buying", "Margins that leave room for creator commission and ads", "Stock and shipping ready for sudden spikes"] },
       { h: "Setting up your shop", list: ["Register in TikTok Shop Seller Center with your business documents", "Connect your TikTok account and add bank and tax details", "Upload products with clear images, prices and shipping times", "Link your Shopify store if you use one, so stock stays in sync"] },
       { h: "Creators do the heavy lifting", p: "Most TikTok Shop sales come from creator videos, not the brand's own account. Set up an open affiliate plan with a fair commission, send samples to creators in your niche, and give them talking points rather than scripts." },
@@ -858,7 +858,7 @@ export const posts: Post[] = [
     readMins: 8,
     category: "SEO",
     body: [
-      { p: "Paid ads stop the moment you stop paying. SEO keeps bringing in buyers month after month. For online stores, it comes down to four things: the right keywords, strong category and product pages, a fast and crawlable site, and helpful content." },
+      { p: "Paid ads stop the moment you stop paying. SEO keeps bringing in buyers month after month. For online stores, it comes down to four things: the right keywords, strong category and product pages, a fast and crawlable site, and helpful content. For the site-wide basics, use our [technical SEO checklist](/blog/technical-seo-checklist/), and if you want it done for you, see our [SEO services](/services/seo-services/)." },
       { h: "1. Keyword research for stores", list: ["Start with what customers type: product type, material, size, use case", "Target category pages at broad terms like 'women's running shoes'", "Target product pages at specific terms with model, colour or feature", "Use blog posts for questions such as 'how to choose' and 'best for'", "Check search volume and how strong the current top results are"] },
       { h: "2. Category pages", p: "Category pages usually rank for the biggest keywords. Give each one a unique title and heading, a short intro that helps shoppers choose, useful filters, and links to subcategories and top products." },
       { h: "3. Product pages", list: ["Write unique descriptions; never copy the manufacturer's text", "Use descriptive titles and image alt text", "Add product structured data so Google can show price, stock and reviews", "Show reviews, shipping and returns information near the buy button", "Keep out-of-stock pages live when the product is coming back"] },
@@ -883,7 +883,7 @@ export const posts: Post[] = [
     readMins: 8,
     category: "Marketplaces",
     body: [
-      { p: "Brand Registry is Amazon's programme for brand owners. It protects your listings from hijackers and unlocks marketing tools that most successful private label sellers rely on." },
+      { p: "Brand Registry is Amazon's programme for brand owners. It protects your listings from hijackers and unlocks marketing tools that most successful private label sellers rely on. Registry starts with a registered trademark and a consistent brand, which our [branding team](/services/branding-creative/) can help with; then read our [listing optimization guide](/blog/amazon-listing-optimization-guide/)." },
       { h: "What you need", list: ["A registered or pending trademark in a country Amazon supports", "The brand name shown on your products or packaging", "An Amazon account in your name as the trademark owner or an authorised agent", "Product and packaging images that show the brand"] },
       { h: "How to enrol", list: ["Sign in at Amazon Brand Registry with your Seller Central account", "Enter your trademark details and registration number", "Add product categories and images showing your branding", "Confirm the verification code Amazon sends to your trademark contact", "Wait for approval, usually a few days once verified"] },
       { h: "What it unlocks", list: ["Control over product detail pages under your brand", "A+ content with richer images and comparison charts", "Sponsored Brands and Sponsored Brands video ads", "Amazon Stores: your own multi-page brand storefront", "Brand Analytics with search term and customer data", "Tools to report counterfeits and infringements"] },
@@ -997,7 +997,7 @@ export const posts: Post[] = [
     readMins: 9,
     category: "Marketplaces",
     body: [
-      { p: "A great product with a weak listing rarely wins on Amazon. The listing is your shelf, your salesperson and your SEO all at once, so small improvements compound into more traffic and a higher conversion rate." },
+      { p: "A great product with a weak listing rarely wins on Amazon. The listing is your shelf, your salesperson and your SEO all at once, so small improvements compound into more traffic and a higher conversion rate. Better listings also make ads cheaper, as our [Amazon PPC guide](/blog/amazon-ppc-management/) explains, and our [marketplace management](/services/marketplace-management/) team can optimize them for you." },
       { h: "1. Write titles for humans and the algorithm", p: "Lead with the brand and the main keyword, then the key differentiator, size or quantity. Keep it readable on mobile, where most shoppers only see the first 80 characters." },
       { h: "2. Bullets that answer objections", p: "Each bullet should handle one buying question: what it is, who it's for, why it's better, what's included, and the guarantee. Put benefits first and specs second." },
       { h: "3. Images do most of the selling", list: ["A clean main image on pure white that fills 85% of the frame", "Lifestyle images that show scale and use", "Infographics that compare you to alternatives", "A short video when the category allows it"] },

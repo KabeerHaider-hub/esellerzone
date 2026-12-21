@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { preconnect } from "react-dom";
 import { site } from "@/lib/site";
 import { isPreviewBuild } from "@/lib/seo";
 
@@ -7,6 +8,7 @@ import { isPreviewBuild } from "@/lib/seo";
 export function Analytics() {
   const id = process.env.NEXT_PUBLIC_GA_ID || site.gaMeasurementId;
   if (!id || isPreviewBuild) return null;
+  preconnect("https://www.googletagmanager.com");
   return (
     <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
