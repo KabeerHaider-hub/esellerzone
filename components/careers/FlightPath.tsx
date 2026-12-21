@@ -4,10 +4,10 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Icon } from "../Icon";
 
 const STEPS = [
-  { t: "Apply", d: "Pick a role and send your details in about three minutes. CV optional." },
+  { t: "Apply", d: "Pick a department and send your details in about three minutes. CV optional." },
   { t: "We review", d: "A real person on our team reads every application. No bots deciding your future." },
   { t: "Intro chat", d: "If you're a fit, we'll call or message to get to know you and talk timings." },
-  { t: "Skills check", d: "For some roles, a short practical task or a walk through your portfolio." },
+  { t: "Skills check", d: "For some departments, a short practical task or a walk through your portfolio." },
   { t: "Welcome aboard", d: "Offer, onboarding and your first real project with the crew." },
 ];
 

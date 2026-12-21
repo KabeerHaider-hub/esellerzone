@@ -139,20 +139,33 @@ export function CrewConstellation() {
       P.forEach((q, i) => {
         const front = (q.z + 1) / 2;
         const hot = hovered.current === i;
-        const r = (hot ? 7 : 3.5 + front * 2.5) * q.f;
-        const halo = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 5);
-        halo.addColorStop(0, `rgba(255,89,13,${0.35 + front * 0.4})`);
-        halo.addColorStop(1, "rgba(255,89,13,0)");
-        ctx.fillStyle = halo;
-        ctx.beginPath(); ctx.arc(q.x, q.y, r * 5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = hot ? "#fff" : `rgba(255,${180 + front * 60},${140 + front * 90},${0.5 + front * 0.5})`;
-        ctx.beginPath(); ctx.arc(q.x, q.y, r * 0.55, 0, Math.PI * 2); ctx.fill();
+        const live = roles[i].hiring;
+        if (live) {
+          // hiring now: big pulsing beacon
+          const pulse = 0.5 + 0.5 * Math.sin(t * 3 + i);
+          const r = (hot ? 8 : 5 + front * 3) * q.f;
+          const halo = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * (6 + pulse * 2));
+          halo.addColorStop(0, `rgba(255,89,13,${0.5 + front * 0.45})`);
+          halo.addColorStop(1, "rgba(255,89,13,0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(q.x, q.y, r * (6 + pulse * 2), 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(255,120,56,${(1 - pulse) * 0.8 * (0.3 + front)})`;
+          ctx.beginPath(); ctx.arc(q.x, q.y, r * (1.2 + pulse * 2.4), 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(q.x, q.y, r * 0.6, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // not hiring: a faint grey star
+          const r = (hot ? 5 : 2.5 + front * 1.5) * q.f;
+          ctx.fillStyle = hot ? "rgba(255,255,255,0.9)" : `rgba(200,200,210,${0.2 + front * 0.35})`;
+          ctx.beginPath(); ctx.arc(q.x, q.y, r * 0.55, 0, Math.PI * 2); ctx.fill();
+        }
 
         const el = labels.current[i];
         if (el) {
           const right = q.x > W / 2;
           el.style.transform = `translate3d(${q.x + (right ? 14 : -14)}px, ${q.y}px, 0) translate(${right ? "0" : "-100%"}, -50%)`;
-          el.style.opacity = String(hot ? 1 : Math.max(0.08, front * 1.1 - 0.15));
+          const o = Math.max(0.08, front * 1.1 - 0.15);
+          el.style.opacity = String(hot ? 1 : live ? o : o * 0.55);
           el.style.zIndex = String(Math.round(front * 100));
           el.style.pointerEvents = front > 0.45 ? "auto" : "none";
         }
@@ -190,12 +203,17 @@ export function CrewConstellation() {
             onFocus={() => setHover(i)}
             onBlur={() => setHover(-1)}
             className={`absolute left-0 top-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md transition-colors sm:text-xs ${
-              active === i ? "border-brand-500 bg-brand-500 text-ink-950" : "border-white/10 bg-ink-950/60 text-white/80"
+              active === i
+                ? "border-brand-500 bg-brand-500 text-ink-950"
+                : r.hiring
+                  ? "border-brand-500/60 bg-brand-500/15 text-white shadow-[0_0_20px_-6px_rgba(255,89,13,0.9)]"
+                  : "border-white/10 bg-ink-950/60 text-white/50"
             }`}
             style={{ opacity: 0 }}
           >
             <Icon name={r.icon} className="h-3 w-3" />
             {r.title}
+            {r.hiring && <span className="ml-1 rounded-full bg-brand-500 px-1.5 py-px text-[9px] font-semibold uppercase tracking-wider text-ink-950">Hiring</span>}
           </Link>
         ))}
       </nav>

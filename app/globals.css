@@ -128,3 +128,6 @@ html.lenis, html.lenis body { height: auto; }
   animation: ez-holo 9s linear infinite;
 }
 @keyframes ez-holo { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
+/* Departments hiring now: a slow orange glow that breathes around the pass. */
+.ez-live { animation: ez-live 3.2s ease-in-out infinite; }
+@keyframes ez-live { 0%, 100% { box-shadow: 0 0 50px -16px rgba(255, 89, 13, 0.7); } 50% { box-shadow: 0 0 70px -10px rgba(255, 89, 13, 0.95); } }

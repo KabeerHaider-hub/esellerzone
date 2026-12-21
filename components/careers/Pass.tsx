@@ -53,7 +53,8 @@ export type PassData = {
   code: string;
   title: string;
   passenger?: string;
-  dept: string; // department
+  hiring?: boolean; // true = hiring now (lit up), false = not hiring (dimmed), undefined = neutral
+  type?: string;
   shift: string;
   mode: string;
   exp: string;
@@ -65,19 +66,36 @@ export type PassData = {
 
 /** The boarding-pass card used for every role, and as the live preview inside the application form. */
 export function BoardingPass({ d, compact = false, highlight = false }: { d: PassData; compact?: boolean; highlight?: boolean }) {
+  const dim = d.hiring === false && !highlight;
+  const lit = d.hiring === true || highlight;
   return (
     <div
-      className={`ez-pass relative flex h-full overflow-hidden rounded-[22px] border bg-ink-900/80 backdrop-blur-xl transition-colors duration-300 ${
-        highlight ? "border-brand-500/70 shadow-[0_0_60px_-12px_rgba(255,89,13,0.65)]" : "border-white/10 group-hover:border-brand-500/50"
+      className={`ez-pass relative flex h-full overflow-hidden rounded-[22px] border backdrop-blur-xl transition-all duration-500 ${
+        highlight
+          ? "border-brand-500/70 bg-ink-900/80 shadow-[0_0_60px_-12px_rgba(255,89,13,0.65)]"
+          : lit
+            ? "ez-live border-brand-500/60 bg-ink-900/80 shadow-[0_0_50px_-16px_rgba(255,89,13,0.7)] group-hover:border-brand-400"
+            : "border-white/[0.06] bg-ink-900/40 opacity-[0.62] grayscale group-hover:opacity-90 group-hover:grayscale-[0.4]"
       }`}
     >
       {/* holo sheen */}
-      <div className="ez-holo pointer-events-none absolute inset-0 opacity-40" />
+      {!dim && <div className="ez-holo pointer-events-none absolute inset-0 opacity-40" />}
       {/* main section */}
       <div className={`relative flex min-w-0 flex-1 flex-col [&>*]:shrink-0 ${compact ? "p-5" : "p-6 sm:p-7"}`}>
         <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-white/40">eSeller Zone · Boarding pass</span>
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-brand-500/30 bg-brand-500/10 text-brand-400">
+          {d.hiring === true ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/50 bg-brand-500/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.28em] text-brand-200">
+              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" /></span>
+              Now hiring
+            </span>
+          ) : d.hiring === false ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">
+              <span className="h-2 w-2 rounded-full bg-white/25" /> Not hiring right now
+            </span>
+          ) : (
+            <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-white/40">eSeller Zone · Boarding pass</span>
+          )}
+          <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${dim ? "border-white/10 bg-white/[0.03] text-white/50" : "border-brand-500/30 bg-brand-500/10 text-brand-400"}`}>
             <Icon name={d.icon} className="h-[18px] w-[18px]" />
           </span>
         </div>
@@ -96,7 +114,7 @@ export function BoardingPass({ d, compact = false, highlight = false }: { d: Pas
         {d.hook && <p className="mt-3 text-sm leading-relaxed text-white/55">{d.hook}</p>}
         <dl className={`mt-auto grid grid-cols-2 gap-x-4 gap-y-3 border-t border-dashed border-white/10 pt-4 ${compact ? "mt-4" : "mt-6"}`}>
           {[
-            ["Department", d.dept],
+            ["Type", d.type ?? "Full-time"],
             ["Experience", d.exp],
             ["Work mode", d.mode],
             ["Shift", d.shift],
@@ -119,7 +137,7 @@ export function BoardingPass({ d, compact = false, highlight = false }: { d: Pas
       <div className={`relative flex shrink-0 flex-col items-center justify-between ${compact ? "w-16 py-5" : "w-20 py-6 sm:w-24"}`}>
         <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/35 [writing-mode:vertical-rl]">{d.code}</span>
         <Barcode seed={d.code + (d.passenger ?? "")} className="h-24 w-7 text-white/70 sm:h-28" />
-        <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-brand-400 [writing-mode:vertical-rl]">Seat open</span>
+        <span className={`font-mono text-[9px] uppercase tracking-[0.3em] [writing-mode:vertical-rl] ${dim ? "text-white/35" : "text-brand-400"}`}>{d.hiring === false ? "Waitlist" : "Seat open"}</span>
       </div>
       {d.stamp}
     </div>

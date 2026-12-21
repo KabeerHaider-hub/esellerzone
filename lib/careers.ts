@@ -1,15 +1,14 @@
-// Careers: open roles shown on /careers/ and /careers/<slug>/. Edit this file to add, remove or change a role.
+// Careers: departments shown on /careers/ and /careers/<slug>/. Edit this file to add, remove or change a role.
 // Applications from the form go to /api/careers/ (app/api/careers/route.ts), which emails them with the CV to info@.
 import type { AnyIcon } from "@/components/Icon";
 
 export type WorkMode = "On-site" | "Hybrid" | "Remote";
-export type Department = "Sales" | "Marketing" | "Design" | "Content" | "Engineering" | "E-commerce" | "Operations";
 
 export type Role = {
   slug: string;
   code: string; // short code printed on the boarding pass, e.g. "WEB-03"
-  title: string;
-  department: Department;
+  title: string; // the department name shown on the card
+  hiring: boolean; // true = hiring now (highlighted); false = not hiring, applications kept for future openings
   icon: AnyIcon;
   modes: WorkMode[];
   type: string; // employment type shown on the card
@@ -26,8 +25,6 @@ export type Role = {
 
 export const datePosted = "2026-12-18";
 
-export const departments: Department[] = ["Sales", "Marketing", "Design", "Content", "Engineering", "E-commerce", "Operations"];
-
 // Working hours. Most roles use the night shift; a role can set its own `shift`.
 export const SHIFT_NIGHT = "Night shift";
 export const SHIFT_MARKETPLACE = "Evening shift";
@@ -37,10 +34,10 @@ const ALL: WorkMode[] = ["On-site", "Hybrid", "Remote"];
 
 export const roles: Role[] = [
   {
-    slug: "sales-executive",
+    slug: "sales",
     code: "SLS-01",
-    title: "Sales Executive",
-    department: "Sales",
+    title: "Sales",
+    hiring: true,
     icon: "target",
     modes: ALL,
     type: "Full-time",
@@ -67,70 +64,100 @@ export const roles: Role[] = [
     tools: ["LinkedIn", "CRM", "Google Workspace", "Zoom"],
   },
   {
-    slug: "social-media-executive",
-    code: "SOC-02",
-    title: "Social Media Executive",
-    department: "Marketing",
+    slug: "marketing",
+    code: "MKT-02",
+    title: "Marketing",
+    hiring: true,
+    icon: "search",
+    modes: ALL,
+    type: "Full-time",
+    shift: SHIFT_NIGHT,
+    freshers: true,
+    experience: "Freshers to 3+ years",
+    hook: "Run Meta, Google and TikTok campaigns where every dollar has to earn its place.",
+    about:
+      "You'll plan, launch and optimise paid campaigns across Meta, Google and TikTok. You'll test audiences and creatives, read the data, and keep cost per result moving in the right direction. Freshers who have run even small campaigns of their own are welcome.",
+    responsibilities: [
+      "Set up and manage campaigns on Meta, Google and TikTok Ads",
+      "Research keywords and audiences and plan budgets",
+      "A/B test creatives and copy with the design and content teams",
+      "Track conversions and report ROAS, CPA and CTR clearly",
+      "Spot wasted spend and fix it fast",
+    ],
+    requirements: [
+      "Hands-on knowledge of Meta Ads Manager or Google Ads",
+      "Comfortable with numbers, spreadsheets and analytics",
+      "Analytical, curious and detail-oriented",
+      "Good written English",
+    ],
+    niceToHave: ["Google Ads or Meta certification", "GA4 and Google Tag Manager experience"],
+    tools: ["Meta Ads Manager", "Google Ads", "GA4", "TikTok Ads"],
+  },
+  {
+    slug: "marketplace",
+    code: "MKP-03",
+    title: "Marketplace",
+    hiring: true,
+    icon: "store",
+    modes: ALL,
+    type: "Full-time",
+    shift: SHIFT_MARKETPLACE,
+    freshers: true,
+    experience: "Freshers to 3+ years",
+    hook: "Manage stores and listings on Amazon, Walmart, eBay, Etsy, TikTok Shop and Shopify.",
+    about:
+      "You'll help online sellers grow. You'll create and optimise listings, manage inventory and orders, handle account health, and work with the ads team on sponsored campaigns. You'll learn how the biggest marketplaces work from the inside.",
+    responsibilities: [
+      "Create and optimise product listings, titles, bullets and A+ content",
+      "Manage inventory, orders, pricing and account health",
+      "Do product and keyword research",
+      "Support Amazon PPC and other marketplace ads",
+      "Report on sales and suggest ways to grow",
+    ],
+    requirements: [
+      "Knowledge of at least one of Amazon, Walmart, eBay, Etsy, TikTok Shop or Shopify",
+      "Good written English for listings and seller support",
+      "Organised and comfortable with spreadsheets",
+      "Eager to learn fast-changing marketplace rules",
+    ],
+    niceToHave: ["Amazon PPC experience", "Helium 10 or Jungle Scout"],
+    tools: ["Seller Central", "Shopify", "Helium 10", "Google Sheets"],
+  },
+  {
+    slug: "social-media-management",
+    code: "SMM-04",
+    title: "Social Media Management",
+    hiring: false,
     icon: "megaphone",
     modes: ALL,
     type: "Full-time",
     shift: SHIFT_NIGHT,
     freshers: true,
-    experience: "Freshers to 2 years",
-    hook: "Post, engage and grow communities across Instagram, Facebook, TikTok and LinkedIn for real brands.",
+    experience: "Freshers to 3+ years",
+    hook: "Plan, post and grow communities on Instagram, Facebook, TikTok and LinkedIn for brands that want to be noticed.",
     about:
-      "You'll run the day-to-day of our clients' social channels: scheduling posts, replying to comments and messages, spotting trends early, and reporting what works. If you live on social media and notice why one post flies and another flops, this is your seat.",
+      "This team runs our clients' social channels from strategy to the last reply. Newer members handle scheduling, community replies and trend spotting; experienced members own content calendars, guide designers and writers, and present results to clients. Whichever end you start at, you'll learn why one post flies and another flops.",
     responsibilities: [
-      "Schedule and publish content across Instagram, Facebook, TikTok and LinkedIn",
-      "Engage with followers, reply to comments and DMs, and grow each community",
-      "Track trends, audio and formats and suggest timely ideas",
-      "Prepare simple weekly and monthly performance reports",
-      "Work with designers and writers to keep content on brand",
+      "Plan monthly content calendars around each brand's goals",
+      "Schedule and publish posts, reels and stories across platforms",
+      "Reply to comments and messages and keep every community active",
+      "Spot trends, sounds and formats early and turn them into ideas",
+      "Track reach and engagement and report what to do next",
     ],
     requirements: [
       "A genuine love for social media and short-form content",
       "Good written English and an eye for detail",
-      "Basic understanding of reach, engagement and insights",
-      "Able to manage several brands at once",
+      "Able to look after several brands at once",
+      "For senior seats: 2+ years managing brand or agency accounts",
     ],
-    niceToHave: ["Basic Canva or CapCut skills", "A personal page or project you've grown"],
+    niceToHave: ["Canva or CapCut skills", "Influencer or UGC campaign experience", "A page or account you've grown yourself"],
     tools: ["Meta Business Suite", "TikTok", "Canva", "CapCut"],
   },
   {
-    slug: "social-media-manager",
-    code: "SMM-03",
-    title: "Social Media Manager",
-    department: "Marketing",
-    icon: "chat",
-    modes: ALL,
-    type: "Full-time",
-    shift: SHIFT_NIGHT,
-    freshers: false,
-    experience: "2+ years",
-    hook: "Own the strategy, lead the calendar and turn followers into customers for a portfolio of brands.",
-    about:
-      "You'll set the direction for our clients' social presence. You'll build content strategies and calendars, guide designers, writers and executives, plan campaigns with our paid team, and report results in a way clients understand. You'll be the person who knows why the numbers moved.",
-    responsibilities: [
-      "Build social strategies and monthly content calendars for each client",
-      "Lead and review the work of social executives, designers and writers",
-      "Plan launches and campaigns with the paid marketing team",
-      "Analyse performance and present clear reports and next steps to clients",
-      "Keep every brand's voice consistent across platforms",
-    ],
-    requirements: [
-      "2+ years managing social media for brands or an agency",
-      "Strong strategic thinking and excellent written English",
-      "Confident presenting to clients",
-      "A portfolio of accounts or campaigns you've grown",
-    ],
-    niceToHave: ["Experience with influencer or UGC campaigns", "Basic paid social knowledge"],
-    tools: ["Meta Business Suite", "Later / Buffer", "Notion", "Google Sheets"],
-  },
-  {
-    slug: "graphic-designer",
-    code: "DSN-04",
-    title: "Graphic Designer",
-    department: "Design",
+    slug: "creative-designer",
+    code: "DSN-05",
+    title: "Creative Designer",
+    hiring: false,
     icon: "pen",
     modes: ALL,
     type: "Full-time",
@@ -158,9 +185,9 @@ export const roles: Role[] = [
   },
   {
     slug: "web-developer",
-    code: "WEB-05",
+    code: "WEB-06",
     title: "Web Developer",
-    department: "Engineering",
+    hiring: false,
     icon: "code",
     modes: ALL,
     type: "Full-time",
@@ -188,9 +215,9 @@ export const roles: Role[] = [
   },
   {
     slug: "app-developer",
-    code: "APP-06",
+    code: "APP-07",
     title: "App Developer",
-    department: "Engineering",
+    hiring: false,
     icon: "phone",
     modes: ALL,
     type: "Full-time",
@@ -217,130 +244,10 @@ export const roles: Role[] = [
     tools: ["Flutter", "React Native", "Firebase", "Git"],
   },
   {
-    slug: "content-writer-social-media",
-    code: "WRT-07",
-    title: "Content Writer (Social Media)",
-    department: "Content",
-    icon: "spark",
-    modes: ALL,
-    type: "Full-time",
-    shift: SHIFT_NIGHT,
-    freshers: true,
-    experience: "Freshers to 2+ years",
-    hook: "Write hooks, captions and scripts that people stop, read, share and act on.",
-    about:
-      "You'll write the words behind our clients' social presence: captions, carousels, reel and TikTok scripts, hooks and ad copy. You'll adapt to different brand voices and learn what makes people stop scrolling.",
-    responsibilities: [
-      "Write captions, carousel copy, hooks and short video scripts",
-      "Adapt tone of voice for each brand and platform",
-      "Research trends, topics and competitors",
-      "Write short ad copy with the paid marketing team",
-      "Proofread everything before it goes out",
-    ],
-    requirements: [
-      "Excellent written English with a creative, punchy style",
-      "Understanding of how different platforms work",
-      "Writing samples (personal posts and blogs count)",
-      "Open to feedback and quick turnarounds",
-    ],
-    niceToHave: ["Copywriting or storytelling courses", "Basic SEO knowledge"],
-    tools: ["Google Docs", "ChatGPT / Claude", "Notion", "Canva"],
-  },
-  {
-    slug: "content-writer-ebooks",
-    code: "BK-08",
-    title: "Content Writer (eBooks)",
-    department: "Content",
-    icon: "book",
-    modes: ALL,
-    type: "Full-time",
-    shift: SHIFT_NIGHT,
-    freshers: true,
-    experience: "Freshers to 3+ years",
-    hook: "Research, outline and write ebooks and long-form content that people finish reading.",
-    about:
-      "You'll write long-form content for clients and authors: non-fiction ebooks, guides, lead magnets and publishing projects. You'll research deeply, structure ideas clearly and keep readers turning pages, working with our designers on layout and covers.",
-    responsibilities: [
-      "Research topics and build clear chapter outlines",
-      "Write and edit ebooks, guides and long-form content",
-      "Match each client's voice, audience and goals",
-      "Prepare manuscripts for design and publishing (e.g. Amazon KDP)",
-      "Proofread and fact-check thoroughly",
-    ],
-    requirements: [
-      "Excellent written English and grammar",
-      "Able to write long, well-structured content on deadline",
-      "Writing samples of long-form work (any topic)",
-      "Strong research skills",
-    ],
-    niceToHave: ["Ghostwriting or self-publishing experience", "Knowledge of Amazon KDP"],
-    tools: ["Google Docs", "Grammarly", "Notion", "Amazon KDP"],
-  },
-  {
-    slug: "paid-marketing-specialist",
-    code: "ADS-09",
-    title: "Paid Marketing Specialist",
-    department: "Marketing",
-    icon: "search",
-    modes: ALL,
-    type: "Full-time",
-    shift: SHIFT_NIGHT,
-    freshers: true,
-    experience: "Freshers to 3+ years",
-    hook: "Run Meta, Google and TikTok campaigns where every dollar has to earn its place.",
-    about:
-      "You'll plan, launch and optimise paid campaigns across Meta, Google and TikTok. You'll test audiences and creatives, read the data, and keep cost per result moving in the right direction. Freshers who have run even small campaigns of their own are welcome.",
-    responsibilities: [
-      "Set up and manage campaigns on Meta, Google and TikTok Ads",
-      "Research keywords and audiences and plan budgets",
-      "A/B test creatives and copy with the design and content teams",
-      "Track conversions and report ROAS, CPA and CTR clearly",
-      "Spot wasted spend and fix it fast",
-    ],
-    requirements: [
-      "Hands-on knowledge of Meta Ads Manager or Google Ads",
-      "Comfortable with numbers, spreadsheets and analytics",
-      "Analytical, curious and detail-oriented",
-      "Good written English",
-    ],
-    niceToHave: ["Google Ads or Meta certification", "GA4 and Google Tag Manager experience"],
-    tools: ["Meta Ads Manager", "Google Ads", "GA4", "TikTok Ads"],
-  },
-  {
-    slug: "marketplace-ecommerce-specialist",
-    code: "COM-10",
-    title: "Marketplace & E-commerce Specialist",
-    department: "E-commerce",
-    icon: "store",
-    modes: ALL,
-    type: "Full-time",
-    shift: SHIFT_MARKETPLACE,
-    freshers: true,
-    experience: "Freshers to 3+ years",
-    hook: "Manage stores and listings on Amazon, Walmart, eBay, Etsy, TikTok Shop and Shopify.",
-    about:
-      "You'll help online sellers grow. You'll create and optimise listings, manage inventory and orders, handle account health, and work with the ads team on sponsored campaigns. You'll learn how the biggest marketplaces work from the inside.",
-    responsibilities: [
-      "Create and optimise product listings, titles, bullets and A+ content",
-      "Manage inventory, orders, pricing and account health",
-      "Do product and keyword research",
-      "Support Amazon PPC and other marketplace ads",
-      "Report on sales and suggest ways to grow",
-    ],
-    requirements: [
-      "Knowledge of at least one of Amazon, Walmart, eBay, Etsy, TikTok Shop or Shopify",
-      "Good written English for listings and seller support",
-      "Organised and comfortable with spreadsheets",
-      "Eager to learn fast-changing marketplace rules",
-    ],
-    niceToHave: ["Amazon PPC experience", "Helium 10 or Jungle Scout"],
-    tools: ["Seller Central", "Shopify", "Helium 10", "Google Sheets"],
-  },
-  {
-    slug: "qa-engineer",
-    code: "QA-11",
-    title: "QA Engineer",
-    department: "Engineering",
+    slug: "quality-assurance",
+    code: "QA-08",
+    title: "Quality Assurance",
+    hiring: false,
     icon: "check",
     modes: ALL,
     type: "Full-time",
@@ -367,10 +274,40 @@ export const roles: Role[] = [
     tools: ["Jira / Trello", "Postman", "Playwright", "BrowserStack"],
   },
   {
-    slug: "project-manager",
-    code: "PM-12",
-    title: "Project Manager",
-    department: "Operations",
+    slug: "content-writer",
+    code: "WRT-09",
+    title: "Content Writer",
+    hiring: false,
+    icon: "book",
+    modes: ALL,
+    type: "Full-time",
+    shift: SHIFT_NIGHT,
+    freshers: true,
+    experience: "Freshers to 3+ years",
+    hook: "Write the hooks, captions, scripts and ebooks that make people stop, read and act.",
+    about:
+      "Our writers work on two kinds of projects. Short-form: captions, carousel copy, reel scripts and ad copy for social media. Long-form: ebooks, guides and lead magnets for clients and authors, prepared for publishing. You can lean toward one side or write across both, adapting to each brand's voice.",
+    responsibilities: [
+      "Write captions, carousel copy, hooks and short video scripts",
+      "Research, outline and write ebooks, guides and long-form pieces",
+      "Match each brand's voice, audience and goals",
+      "Prepare manuscripts for design and publishing, including Amazon KDP",
+      "Proofread and fact-check everything before it goes out",
+    ],
+    requirements: [
+      "Excellent written English and grammar",
+      "Writing samples of any kind (personal blogs and posts count)",
+      "Strong research skills and comfort with deadlines",
+      "Open to feedback and quick revisions",
+    ],
+    niceToHave: ["Copywriting or storytelling courses", "Ghostwriting or self-publishing experience", "Basic SEO knowledge"],
+    tools: ["Google Docs", "Grammarly", "Notion", "Amazon KDP"],
+  },
+  {
+    slug: "project-management",
+    code: "PM-10",
+    title: "Project Management",
+    hiring: false,
     icon: "clock",
     modes: ALL,
     type: "Full-time",
@@ -412,16 +349,22 @@ export const startOptions = ["Immediately", "Within 2 weeks", "Within a month", 
 
 // "Find your seat" quiz: what someone loves doing -> roles that fit.
 export const passions: { label: string; icon: AnyIcon; roles: string[] }[] = [
-  { label: "Talking to people & closing deals", icon: "target", roles: ["sales-executive"] },
-  { label: "Making things look beautiful", icon: "pen", roles: ["graphic-designer"] },
-  { label: "Writing words people feel", icon: "book", roles: ["content-writer-social-media", "content-writer-ebooks"] },
+  { label: "Talking to people & closing deals", icon: "target", roles: ["sales"] },
+  { label: "Numbers, data & ads", icon: "search", roles: ["marketing"] },
+  { label: "Selling products online", icon: "store", roles: ["marketplace"] },
+  { label: "Living on social media", icon: "megaphone", roles: ["social-media-management"] },
+  { label: "Making things look beautiful", icon: "pen", roles: ["creative-designer"] },
   { label: "Building with code", icon: "code", roles: ["web-developer", "app-developer"] },
-  { label: "Living on social media", icon: "megaphone", roles: ["social-media-executive", "social-media-manager"] },
-  { label: "Numbers, data & ads", icon: "search", roles: ["paid-marketing-specialist"] },
-  { label: "Selling products online", icon: "store", roles: ["marketplace-ecommerce-specialist"] },
-  { label: "Finding bugs before anyone else", icon: "check", roles: ["qa-engineer"] },
-  { label: "Leading projects & people", icon: "clock", roles: ["project-manager"] },
+  { label: "Finding bugs before anyone else", icon: "check", roles: ["quality-assurance"] },
+  { label: "Writing words people feel", icon: "book", roles: ["content-writer"] },
+  { label: "Leading projects & people", icon: "clock", roles: ["project-management"] },
 ];
+
+export const hiringNow = roles.filter((r) => r.hiring);
+
+/** Shown on departments that aren't hiring right now. */
+export const NOT_HIRING_NOTE =
+  "We're not hiring for this department right now, but you can still apply. If your profile stands out, we'll email you when a seat opens. Stay tuned.";
 
 // Limits for the CV upload. Vercel caps a function request at about 4.5 MB, so the file stays under 4 MB.
 export const CV_MAX_BYTES = 4 * 1024 * 1024;
@@ -435,7 +378,8 @@ export const expLabel = (r: Role) => r.experience;
 export const passFor = (r: Role) => ({
   code: r.code,
   title: r.title,
-  dept: r.department,
+  hiring: r.hiring,
+  type: r.type,
   mode: modeLabel(r),
   exp: expLabel(r),
   shift: r.shift,

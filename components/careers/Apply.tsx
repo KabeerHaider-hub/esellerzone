@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type DragEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { roles, workModes, experienceLevels, startOptions, CV_MAX_BYTES, CV_EXT, type Role } from "@/lib/careers";
+import { roles, workModes, NOT_HIRING_NOTE, experienceLevels, startOptions, CV_MAX_BYTES, CV_EXT, type Role } from "@/lib/careers";
 import { site } from "@/lib/site";
 import { Icon } from "../Icon";
 import { getLenis } from "../Experience";
@@ -41,7 +41,7 @@ type Data = {
 };
 
 const STEPS = [
-  { key: "seat", label: "Choose your seat", sub: "Which role, and how you'd like to work." },
+  { key: "seat", label: "Choose your seat", sub: "Which department, and how you'd like to work." },
   { key: "you", label: "Who's boarding", sub: "So we know who you are and how to reach you." },
   { key: "log", label: "Flight log", sub: "Your experience so far. Zero counts." },
   { key: "cargo", label: "Cargo", sub: "Your CV and a few words about you." },
@@ -85,7 +85,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
 
   const check = (s: number): string => {
     if (s === 0) {
-      if (!d.role) return "Pick the role you're applying for.";
+      if (!d.role) return "Pick the department you're applying for.";
       if (!d.mode) return "Pick how you'd like to work.";
     }
     if (s === 1) {
@@ -152,9 +152,10 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
   const pass = useMemo(
     () => ({
       code: role?.code ?? "EZ-00",
-      title: role?.title ?? "Pick your role",
+      title: role?.title ?? "Pick your department",
       passenger: d.name,
-      dept: role?.department ?? "—",
+      hiring: role?.hiring,
+      type: role?.type,
       mode: d.mode || "—",
       exp: expLabel,
       shift: role?.shift ?? "—",
@@ -201,7 +202,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
         {/* Steps */}
         <div ref={panel} data-lenis-prevent className="relative flex max-h-[100svh] flex-col overflow-y-auto overscroll-contain px-5 pb-8 pt-20 sm:px-10 lg:border-l lg:border-white/10 lg:bg-ink-900/40">
           {state === "done" ? (
-            <Done name={d.name} role={d.role} email={d.email} ticket={ticket} pass={pass} onClose={onClose} />
+            <Done hiring={role?.hiring !== false} name={d.name} role={d.role} email={d.email} ticket={ticket} pass={pass} onClose={onClose} />
           ) : (
             <>
               {/* Mobile mini pass */}
@@ -227,18 +228,21 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
                   <div className="mt-8 space-y-6">
                     {step === 0 && (
                       <>
-                        <Group label="Role">
+                        <Group label="Department">
                           <div className="grid gap-2 sm:grid-cols-2">
                             {roles.map((r) => (
                               <Choice key={r.slug} on={d.role === r.title} onClick={() => set("role")(r.title)}>
-                                <Icon name={r.icon} className="h-4 w-4 shrink-0 text-brand-400" />
+                                <Icon name={r.icon} className={`h-4 w-4 shrink-0 ${r.hiring ? "text-brand-400" : "text-white/35"}`} />
                                 <span className="min-w-0">
-                                  <span className="block truncate text-sm font-medium text-white">{r.title}</span>
-                                  <span className="block text-[11px] text-white/45">{r.department}</span>
+                                  <span className={`block truncate text-sm font-medium ${r.hiring ? "text-white" : "text-white/60"}`}>{r.title}</span>
+                                  <span className={`block text-[11px] ${r.hiring ? "text-brand-300" : "text-white/35"}`}>{r.hiring ? "Hiring now" : "Future openings"}</span>
                                 </span>
                               </Choice>
                             ))}
                           </div>
+                          {role && !role.hiring && (
+                            <p className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-white/60">{NOT_HIRING_NOTE}</p>
+                          )}
                         </Group>
                         <Group label="Preferred work mode">
                           <div className="grid grid-cols-3 gap-2">
@@ -347,7 +351,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
 
               {(err || state === "error") && (
                 <p className="mt-6 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300" role="alert">
-                  {err || <>Something went wrong sending your application. Please try again, or email your CV to <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}
+                  {err || <>Something went wrong sending your application. Please try again, or email your CV to <a className="underline" href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>.</>}
                 </p>
               )}
 
@@ -421,7 +425,7 @@ function Stamp({ ticket }: { ticket: string }) {
   );
 }
 
-function Done({ name, role, email, ticket, pass, onClose }: { name: string; role: string; email: string; ticket: string; pass: Parameters<typeof BoardingPass>[0]["d"]; onClose: () => void }) {
+function Done({ hiring, name, role, email, ticket, pass, onClose }: { hiring: boolean; name: string; role: string; email: string; ticket: string; pass: Parameters<typeof BoardingPass>[0]["d"]; onClose: () => void }) {
   return (
     <div className="flex flex-1 flex-col justify-center">
       <div className="mb-8 lg:hidden"><BoardingPass d={{ ...pass, stamp: <Stamp ticket={ticket} /> }} compact highlight /></div>
@@ -429,7 +433,12 @@ function Done({ name, role, email, ticket, pass, onClose }: { name: string; role
         <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-500 text-ink-950"><Icon name="check" className="h-7 w-7" /></span>
         <h3 className="h-display mt-6 text-3xl sm:text-4xl">You&apos;re on the list, {name.split(" ")[0]}.</h3>
         <p className="mt-4 max-w-md leading-relaxed text-white/60">
-          Your application for <span className="text-white">{role}</span> has landed with our team. We read every application, and if your profile is a fit we&apos;ll reach out at <span className="text-white">{email}</span> to set up a chat.
+          Your application for <span className="text-white">{role}</span> has landed with our team.{" "}
+          {hiring ? (
+            <>We read every application, and if your profile is a fit we&apos;ll reach out at <span className="text-white">{email}</span> to set up a chat.</>
+          ) : (
+            <>We&apos;re not hiring for this department right now, but we keep every application. If your profile stands out, we&apos;ll email you at <span className="text-white">{email}</span> when a seat opens.</>
+          )}
         </p>
         <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-white/40">Reference · {ticket}</p>
         <button onClick={onClose} className="btn-primary mt-8">Back to careers</button>

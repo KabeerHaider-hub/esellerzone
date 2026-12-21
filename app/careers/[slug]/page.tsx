@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { roles, getRole, passFor, modeLabel, expLabel } from "@/lib/careers";
+import { roles, getRole, passFor, modeLabel, expLabel, NOT_HIRING_NOTE } from "@/lib/careers";
 import { pageMeta, JsonLd, ldBreadcrumbs, ldJob } from "@/lib/seo";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const r = getRole((await params).slug);
   if (!r) return {};
   return pageMeta({
-    title: `${r.title} Job (${r.department})`,
-    description: `${r.hook} ${r.modes.join(", ")}. ${r.freshers ? "Freshers welcome. " : ""}Apply online at eSeller Zone.`.slice(0, 160),
+    title: r.hiring ? `${r.title} Jobs: Now Hiring` : `${r.title} Careers`,
+    description: `${r.hiring ? "Now hiring. " : ""}${r.hook} ${r.freshers ? "Freshers welcome. " : ""}Apply online at eSeller Zone.`.slice(0, 160),
     path: `/careers/${r.slug}/`,
   });
 }
@@ -43,10 +43,10 @@ function List({ title, items, icon = "check" }: { title: string; items: string[]
 export default async function RolePage({ params }: { params: Promise<{ slug: string }> }) {
   const r = getRole((await params).slug);
   if (!r) notFound();
-  const others = roles.filter((x) => x.slug !== r.slug && x.department === r.department).concat(roles.filter((x) => x.department !== r.department)).slice(0, 3);
+  const others = roles.filter((x) => x.slug !== r.slug).sort((a, b) => Number(b.hiring) - Number(a.hiring)).slice(0, 3);
   const facts: [string, string][] = [
-    ["Department", r.department],
-    ["Role", r.title],
+    ["Department", r.title],
+    ["Status", r.hiring ? "Hiring now" : "Not hiring right now"],
     ["Type", r.type],
     ["Work mode", modeLabel(r)],
     ["Experience", expLabel(r)],
@@ -60,21 +60,22 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
         <div className="pointer-events-none absolute right-0 top-10 h-[420px] w-[620px] max-w-full rounded-full bg-brand-500/20 blur-[130px]" />
         <div className="container-x relative">
           <Link href="/careers/" className="inline-flex items-center gap-2 text-sm text-white/55 hover:text-brand-300">
-            <Icon name="arrow" className="h-4 w-4 rotate-180" /> All open roles
+            <Icon name="arrow" className="h-4 w-4 rotate-180" /> All departments
           </Link>
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
             <Reveal>
-              <span className="eyebrow">{r.department} · {r.code}</span>
+              <span className="eyebrow">{r.hiring ? "Now hiring" : "Future openings"} · {r.code}</span>
               <h1 className="h-display mt-6 text-4xl leading-[1.05] sm:text-6xl">{r.title}</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/60">{r.hook}</p>
+              {!r.hiring && <p className="mt-5 max-w-xl rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-white/60">{NOT_HIRING_NOTE}</p>}
               <div className="mt-8 flex flex-wrap gap-3">
-                <ApplyButton slug={r.slug}>Apply for this role <Icon name="plane" className="h-4 w-4" /></ApplyButton>
+                <ApplyButton slug={r.slug} className={r.hiring ? "btn-primary" : "btn-ghost"}>{r.hiring ? "Apply now" : "Apply for future openings"} <Icon name="plane" className="h-4 w-4" /></ApplyButton>
                 <a href="#details" className="btn-ghost">Read the details</a>
               </div>
             </Reveal>
             <Reveal delay={0.1} className="group">
               <Tilt>
-                <BoardingPass d={passFor(r)} highlight />
+                <BoardingPass d={passFor(r)} highlight={r.hiring} />
               </Tilt>
             </Reveal>
           </div>
@@ -84,7 +85,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
       <section id="details" className="container-x grid scroll-mt-28 gap-12 lg:grid-cols-[1fr_360px]">
         <div className="space-y-14">
           <Reveal>
-            <h2 className="font-display text-2xl font-semibold text-white">About the role</h2>
+            <h2 className="font-display text-2xl font-semibold text-white">About the team</h2>
             <p className="mt-4 text-lg leading-relaxed text-white/65">{r.about}</p>
           </Reveal>
           <List title="What you'll do" items={r.responsibilities} />
@@ -110,7 +111,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="glass p-6">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-400">Role summary</p>
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-400">At a glance</p>
             <dl className="mt-5 divide-y divide-white/5">
               {facts.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 py-3 text-sm">
@@ -119,7 +120,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
                 </div>
               ))}
             </dl>
-            <ApplyButton slug={r.slug} className="btn-primary mt-6 w-full">Apply now <Icon name="plane" className="h-4 w-4" /></ApplyButton>
+            <ApplyButton slug={r.slug} className={`${r.hiring ? "btn-primary" : "btn-ghost"} mt-6 w-full`}>{r.hiring ? "Apply now" : "Apply for future openings"} <Icon name="plane" className="h-4 w-4" /></ApplyButton>
             <p className="mt-3 text-center text-xs text-white/40">Takes about 3 minutes · CV optional</p>
           </div>
         </aside>
@@ -133,14 +134,14 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-brand-500/30 bg-brand-500/10 text-brand-400"><Icon name={o.icon} className="h-5 w-5" /></span>
               <span>
                 <span className="block font-medium text-white group-hover:text-brand-300">{o.title}</span>
-                <span className="mt-1 block text-xs text-white/45">{o.department} · {modeLabel(o)}</span>
+                <span className={`mt-1 block text-xs ${o.hiring ? "text-brand-300" : "text-white/45"}`}>{o.hiring ? "Hiring now" : "Future openings"} · {o.shift}</span>
               </span>
             </Link>
           ))}
         </div>
       </section>
 
-      <JsonLd data={[ldBreadcrumbs([["Careers", "/careers/"], [r.title, `/careers/${r.slug}/`]]), ldJob(r)]} />
+      <JsonLd data={[ldBreadcrumbs([["Careers", "/careers/"], [r.title, `/careers/${r.slug}/`]]), ...(r.hiring ? [ldJob(r)] : [])]} />
     </ApplyProvider>
   );
 }

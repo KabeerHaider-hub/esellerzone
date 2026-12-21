@@ -269,7 +269,6 @@ export function ldJob(r: Role) {
     employmentType: r.type === "Full-time" ? "FULL_TIME" : r.type.toUpperCase().replace(/[^A-Z]+/g, "_"),
     hiringOrganization: { "@type": "Organization", "@id": ids.org, name: site.name, sameAs: site.domain, logo: abs("/brand/icon-192.png") },
     jobLocation: { "@type": "Place", address: postalAddress(hq) },
-    occupationalCategory: r.department,
     ...(r.freshers ? {} : { experienceRequirements: { "@type": "OccupationalExperienceRequirements", monthsOfExperience: 24 } }),
     directApply: true,
     url: abs(`/careers/${r.slug}/`),

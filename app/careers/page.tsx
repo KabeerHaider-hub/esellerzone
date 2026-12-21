@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { roles } from "@/lib/careers";
+import { roles, hiringNow } from "@/lib/careers";
 import { pageMeta, JsonLd, ldBreadcrumbs } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
@@ -10,10 +10,12 @@ import { ApplyProvider, ApplyButton } from "@/components/careers/Apply";
 import { NowBoarding, RoleBoard } from "@/components/careers/Board";
 import { FlightPath } from "@/components/careers/FlightPath";
 
+const hiringList = hiringNow.map((r) => r.title).join(", ").replace(/, ([^,]*)$/, " and $1");
+
 export const metadata: Metadata = pageMeta({
   title: "Careers: Join the eSeller Zone Crew",
   description:
-    "We're hiring sales, social media, design, development, QA, content, paid marketing, e-commerce and project management talent. On-site, hybrid or remote. Freshers welcome. Apply online in minutes.",
+    `eSeller Zone is hiring in ${hiringList}. Apply online in minutes for on-site, hybrid or remote seats. Freshers welcome, and every department takes applications.`,
   path: "/careers/",
 });
 
@@ -35,7 +37,7 @@ export default function Careers() {
         <div className="pointer-events-none absolute right-0 top-20 h-[520px] w-[620px] max-w-full rounded-full bg-brand-500/15 blur-[140px]" />
         <div className="container-x relative grid items-center gap-6 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[1fr_1.05fr]">
           <Reveal>
-            <span className="eyebrow">Careers · {roles.length} open roles</span>
+            <span className="eyebrow">Careers · Now hiring in {hiringList}</span>
             <h1 className="h-display mt-6 text-5xl leading-[1.02] sm:text-7xl">
               Don&apos;t just find a job. <span className="text-gradient">Join the crew.</span>
             </h1>
@@ -45,12 +47,12 @@ export default function Careers() {
             <NowBoarding />
             <div className="mt-9 flex flex-wrap gap-3">
               <ApplyButton>Apply now <Icon name="plane" className="h-4 w-4" /></ApplyButton>
-              <a href="#roles" className="btn-ghost">Explore open roles <Icon name="arrow" className="h-4 w-4 rotate-90" /></a>
+              <a href="#roles" className="btn-ghost">See all departments <Icon name="arrow" className="h-4 w-4 rotate-90" /></a>
             </div>
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6">
               {[
-                [String(roles.length), "open roles"],
-                ["3", "ways to work"],
+                [String(hiringNow.length), "departments hiring now"],
+                [String(roles.length), "departments to join"],
                 ["0", "years needed to apply"],
               ].map(([n, l]) => (
                 <div key={l}>
@@ -63,7 +65,7 @@ export default function Careers() {
           <div className="relative -mx-4 h-[440px] sm:mx-0 sm:h-[560px] lg:h-[680px]">
             <CrewConstellation />
             <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-white/35">
-              Drag to explore · tap a star to open a role
+              Glowing stars are hiring now · tap one to open it
             </p>
           </div>
         </div>
@@ -74,11 +76,13 @@ export default function Careers() {
       {/* ---------- Role board ---------- */}
       <section id="roles" className="container-x scroll-mt-28 pt-24">
         <Reveal className="max-w-3xl">
-          <span className="eyebrow">Open roles</span>
+          <span className="eyebrow">Departments</span>
           <h2 className="h-display mt-5 text-3xl leading-tight sm:text-5xl">
             Pick a seat. <span className="text-gradient">Your boarding pass is ready.</span>
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/60">Every role is open to on-site, hybrid or remote applicants. Each pass shows whether the role is a night or evening shift.</p>
+          <p className="mt-5 text-lg leading-relaxed text-white/60">
+            Glowing passes are hiring now. Dimmed passes aren&apos;t hiring at the moment, but they still take applications, and strong profiles hear from us when a seat opens.
+          </p>
         </Reveal>
         <div className="mt-12">
           <RoleBoard />
@@ -149,7 +153,7 @@ export default function Careers() {
           <p className="relative mx-auto mt-5 max-w-xl text-lg text-white/60">It takes about three minutes. Attach your CV if you have one, or just tell us about yourself.</p>
           <div className="relative mt-9 flex flex-wrap justify-center gap-3">
             <ApplyButton>Apply now <Icon name="plane" className="h-4 w-4" /></ApplyButton>
-            <a href={`mailto:${site.email}?subject=Careers%20question`} className="btn-ghost">Ask us a question</a>
+            <a href={`mailto:${site.careersEmail}?subject=Careers%20question`} className="btn-ghost">Ask us a question</a>
           </div>
         </div>
       </section>

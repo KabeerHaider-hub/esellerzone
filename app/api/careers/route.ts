@@ -1,13 +1,14 @@
 import { renderRows, smtpUser, transport, isEmail } from "@/lib/mailer";
 import { roles, CV_MAX_BYTES, CV_EXT } from "@/lib/careers";
+import { site } from "@/lib/site";
 
 // Job applications from /careers/ post here as multipart form data (fields + an optional CV file).
-// The application is emailed with the CV attached. It goes to CAREERS_TO if set, else FORM_TO, else info@.
-// To send applications to a careers mailbox later, set CAREERS_TO in Vercel (no code change needed).
+// The application is emailed with the CV attached to career@esellerzone.com (site.careersEmail), sent through
+// the info@ mailbox's SMTP. Set CAREERS_TO in Vercel to send them somewhere else. Other forms still go to info@.
 export const runtime = "nodejs";
 
 const FIELDS: [key: string, label: string][] = [
-  ["role", "Role"],
+  ["role", "Department"],
   ["name", "Full name"],
   ["email", "Email"],
   ["phone", "Phone / WhatsApp"],
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
   const email = get("email");
   const role = get("role");
   if (!name || !isEmail(email) || !roles.some((r) => r.title === role)) {
-    return Response.json({ success: false, message: "Please fill in your name, email and role." }, { status: 400 });
+    return Response.json({ success: false, message: "Please fill in your name, email and department." }, { status: 400 });
   }
 
   let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
@@ -59,13 +60,14 @@ export async function POST(req: Request) {
   }
 
   const rows = FIELDS.map(([k, label]) => [label, get(k)] as const).filter(([, v]) => v);
+  rows.splice(1, 0, ["Status", roles.find((r) => r.title === role)?.hiring ? "Hiring now" : "Not hiring now (future openings)"]);
   rows.push(["CV", attachments.length ? `Attached (${attachments[0].filename})` : "Not attached"]);
   const user = smtpUser();
 
   try {
     await transport(pass).sendMail({
       from: `"eSeller Zone Careers" <${user}>`,
-      to: process.env.CAREERS_TO || process.env.FORM_TO || user,
+      to: process.env.CAREERS_TO || site.careersEmail,
       replyTo: email,
       subject: `Job application: ${role} – ${name}`.slice(0, 200),
       ...renderRows(rows),
