@@ -1,12 +1,10 @@
-import nodemailer from "nodemailer";
+import { renderRows, smtpUser, transport, isEmail } from "@/lib/mailer";
 
 // Website forms (contact + package requests) post here. The email is sent from the
 // info@esellerzone.com mailbox through its own SMTP server, so no third-party form
 // service is involved. Set SMTP_PASS (and optionally SMTP_HOST/PORT/USER, FORM_TO)
 // in Vercel > Project > Settings > Environment Variables.
 export const runtime = "nodejs";
-
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export async function POST(req: Request) {
   const pass = process.env.SMTP_PASS;
@@ -30,27 +28,16 @@ export async function POST(req: Request) {
   if (rows.length === 0) return Response.json({ success: false }, { status: 400 });
 
   const email = rows.find(([k]) => k.toLowerCase() === "email")?.[1].trim();
-  const replyTo = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : undefined;
-  const user = process.env.SMTP_USER || "info@esellerzone.com";
-  const port = Number(process.env.SMTP_PORT || 465);
-
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "giowm1172.siteground.biz",
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  });
+  const replyTo = isEmail(email) ? email : undefined;
+  const user = smtpUser();
 
   try {
-    await transport.sendMail({
+    await transport(pass).sendMail({
       from: `"eSeller Zone Website" <${user}>`,
       to: process.env.FORM_TO || user,
       replyTo,
       subject,
-      text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
-      html: `<table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows
-        .map(([k, v]) => `<tr><td style="border:1px solid #ddd;font-weight:bold;vertical-align:top">${esc(k)}</td><td style="border:1px solid #ddd;white-space:pre-wrap">${esc(v)}</td></tr>`)
-        .join("")}</table>`,
+      ...renderRows(rows),
     });
     return Response.json({ success: true });
   } catch (err) {

@@ -4,6 +4,7 @@ import type { AnyIcon } from "@/components/Icon";
 import { services, getService } from "./services";
 import { posts } from "./content";
 import { chapters } from "./portfolio";
+import { roles } from "./careers";
 
 export type OgPage = {
   path: string; // page URL path, e.g. "/services/seo-services/"
@@ -124,6 +125,22 @@ export function ogPages(): OgPage[] {
       sub: "Free quote within one business day: info@esellerzone.com",
       icon: "chat",
     },
+    {
+      path: "/careers/",
+      kicker: "Careers · We're hiring",
+      title: "Don't just find a job. Join the crew.",
+      accentWords: 3,
+      sub: `Now hiring in ${roles.filter((r) => r.hiring).map((r) => r.title).join(", ").replace(/, ([^,]*)$/, " and $1")}. Freshers welcome.`,
+      icon: "spark",
+    },
+    ...roles.map((r) => ({
+      path: `/careers/${r.slug}/`,
+      kicker: r.hiring ? "Careers · Now hiring" : "Careers · Future openings",
+      title: r.title,
+      accentWords: 1,
+      sub: `${r.modes.join(" · ")}${r.freshers ? " · Freshers welcome" : ""}`,
+      icon: r.icon,
+    })),
     {
       path: "/terms/",
       kicker: "Legal",
