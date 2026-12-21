@@ -12,8 +12,8 @@ export function LogoMark({ className = "h-9 w-auto" }: { className?: string }) {
 }
 
 /** Official stacked logo: mark above the SELLER ZONE wordmark. */
-export function LogoStacked({ className = "h-28 w-auto" }: { className?: string }) {
-  return <Image src={stacked} alt="eSeller Zone" className={className} />;
+export function LogoStacked({ className = "h-28 w-auto", decorative = false }: { className?: string; decorative?: boolean }) {
+  return <Image src={stacked} alt={decorative ? "" : "eSeller Zone"} aria-hidden={decorative || undefined} className={className} />;
 }
 
 /** Header/footer logo: the official mark and wordmark side by side. */

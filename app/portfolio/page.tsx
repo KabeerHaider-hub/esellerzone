@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
 import { Icon } from "@/components/Icon";
 import { chapters } from "@/lib/portfolio";
-import { pageMeta, JsonLd, ldBreadcrumbs } from "@/lib/seo";
+import { pageMeta, JsonLd, ldBreadcrumbs, ldWebPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Portfolio: Web Design, E-Commerce & Marketing Work",
@@ -39,7 +39,7 @@ export default function Portfolio() {
         </div>
       </section>
       <CtaBand title="Your brand could be the next station." />
-      <JsonLd data={ldBreadcrumbs([["Portfolio", "/portfolio/"]])} />
+      <JsonLd data={[ldBreadcrumbs([["Portfolio", "/portfolio/"]]), ldWebPage({ type: "CollectionPage", name: "Portfolio", path: "/portfolio/" })]} />
     </>
   );
 }

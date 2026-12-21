@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
 import { Icon } from "@/components/Icon";
 import { chapters, getChapter } from "@/lib/portfolio";
-import { pageMeta, JsonLd, ldBreadcrumbs } from "@/lib/seo";
+import { pageMeta, JsonLd, ldBreadcrumbs, ldWebPage } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,7 +29,7 @@ export default async function ChapterPage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow={`Portfolio · ${String(i + 1).padStart(2, "0")} · ${c.code}`} title={c.title} text={c.intro}>
+      <PageHero eyebrow={`Portfolio · ${String(i + 1).padStart(2, "0")} · ${c.code}`} title={`${c.title} Portfolio`} text={c.intro}>
         <div className="mt-8 flex flex-wrap gap-2">
           {c.services.map((s) => (
             <span key={s} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/70">{s}</span>
@@ -90,7 +90,7 @@ export default async function ChapterPage({ params }: Props) {
       </section>
 
       <CtaBand title={`Let's build your ${c.title.toLowerCase()} success story.`} />
-      <JsonLd data={ldBreadcrumbs([["Portfolio", "/portfolio/"], [c.title, `/portfolio/${c.slug}/`]])} />
+      <JsonLd data={[ldBreadcrumbs([["Portfolio", "/portfolio/"], [c.title, `/portfolio/${c.slug}/`]]), ldWebPage({ type: "CollectionPage", name: `${c.title} Portfolio`, description: c.intro, path: `/portfolio/${c.slug}/` })]} />
     </>
   );
 }

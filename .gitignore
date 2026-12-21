@@ -14,3 +14,6 @@ out
 # Share images are drawn at build time (npm run og); only the fallback is committed
 public/og/*
 !public/og/default.png
+
+# Generated at build time by scripts/llms/generate.ts
+public/llms.txt

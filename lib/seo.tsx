@@ -43,7 +43,7 @@ type MetaInput = {
 /** Full metadata for a page. Child metadata replaces (not merges) openGraph, so every page sets it all. */
 export function pageMeta({ title, description, path, absoluteTitle, type = "website", publishedTime, modifiedTime, noindex }: MetaInput): Metadata {
   // Google shows about 60 characters. Long titles (e.g. blog posts) drop the brand suffix instead of being cut off.
-  const plain = absoluteTitle || `${title} | ${site.name}`.length > 65;
+  const plain = absoluteTitle || `${title} | ${site.name}`.length > 60;
   const fullTitle = plain ? title : `${title} | ${site.name}`;
   const image = pageOgImage(path, title);
   return {
@@ -90,6 +90,9 @@ const hours = {
   closes: site.openingHours.closes,
 };
 
+/** Phone in E.164 form (+923333128078) for structured data. */
+const e164 = (phone: string) => phone.replace(/[^\d+]/g, "");
+
 const areaServed = site.areaServed.map((c) => ({ "@type": "Country", name: c }));
 
 /** Site-wide graph: the company, the website, and each office as a local business. */
@@ -101,11 +104,11 @@ export function ldSiteGraph() {
     "@id": ids.office(o.id),
     name: o.id === "karachi" ? site.name : `${site.name} (${o.label})`,
     description: site.description,
-    url: abs("/"),
+    url: abs(`/contact/#${o.id}`),
     image: abs(defaultOgImage.url),
     logo: { "@id": ids.logo },
     email: site.email,
-    ...(o.phone ? { telephone: o.phone } : {}),
+    ...(o.phone ? { telephone: e164(o.phone) } : {}),
     address: postalAddress(o),
     openingHoursSpecification: hours,
     priceRange: "$$",
@@ -131,7 +134,7 @@ export function ldSiteGraph() {
         contactPoint: [
           ...site.offices.filter((o) => o.phone).map((o) => ({
             "@type": "ContactPoint",
-            telephone: o.phone,
+            telephone: e164(o.phone),
             contactType: "sales",
             areaServed: o.country,
             availableLanguage: ["English", "Urdu"],
@@ -140,6 +143,7 @@ export function ldSiteGraph() {
         ],
         areaServed,
         knowsAbout: services.map((s) => s.title),
+        numberOfEmployees: { "@type": "QuantitativeValue", minValue: 11, maxValue: 50 },
         sameAs,
       },
       logo,
@@ -154,6 +158,23 @@ export function ldSiteGraph() {
         publisher: { "@id": ids.org },
       },
     ],
+  };
+}
+
+/** A page node (AboutPage, ContactPage, CollectionPage...) tied into the site graph. */
+export function ldWebPage({ type = "WebPage", name, description, path, about }: { type?: string; name: string; description?: string; path: string; about?: string }) {
+  const url = abs(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    ...(description ? { description } : {}),
+    inLanguage: "en",
+    isPartOf: { "@id": ids.website },
+    about: { "@id": about ?? ids.org },
+    publisher: { "@id": ids.org },
   };
 }
 
