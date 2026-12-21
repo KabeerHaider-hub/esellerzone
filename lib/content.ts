@@ -83,6 +83,37 @@ export type Post = {
 // Starter articles for SEO. Add new posts to this array; pages and the sitemap update automatically.
 export const posts: Post[] = [
   {
+    slug: "business-process-automation-guide",
+    services: ["ai-automation", "software-solutions", "website-development"],
+    title: "Business Process Automation: What to Automate First",
+    excerpt: "A practical guide to business process automation: how to spot the right tasks, common workflows to automate first, where AI helps and how to roll it out.",
+    date: "2026-12-21",
+    readMins: 8,
+    category: "AI & Automation",
+    body: [
+      { p: "Most teams lose hours every week to work that follows the same steps every time: copying details between systems, chasing approvals, sending reminders and building the same reports. Business process automation hands those steps to software, so people spend their time on work that needs judgement. The hard part isn't the tools; it's choosing what to automate first and setting it up so it stays reliable. This guide walks through how to do that." },
+      { h: "What business process automation means", p: "Business process automation uses software to carry out a repeatable series of steps with little or no manual effort. A trigger starts the workflow, such as a new form submission or a paid invoice, and the system then follows rules you define: create a record, notify someone, send an email, update another system." },
+      { list: ["Rule-based automation follows fixed if-this-then-that logic and suits predictable tasks", "AI-assisted automation adds the ability to read, sort or draft content, such as classifying emails or summarising documents", "Integrations connect the tools you already use, so data moves between them without retyping"] },
+      { h: "How to spot what to automate", p: "Start by listing the tasks your team repeats each week. A good candidate usually ticks several of these boxes." },
+      { list: ["It happens often: daily or weekly rather than once a quarter", "It follows the same steps each time", "It involves moving data between systems by hand", "Mistakes are common or costly, such as typos in orders or missed follow-ups", "It slows customers down, such as waiting for a quote or a reply", "The rules can be written down clearly"] },
+      { p: "Avoid automating a messy process as it is. Simplify the steps first, then automate the cleaner version." },
+      { h: "Common workflows to automate first", list: ["Lead capture: website and ad form enquiries go straight into your CRM, are assigned to the right person and get an instant acknowledgement", "Follow-ups: reminders and emails when a quote hasn't been answered or a lead goes quiet", "Customer onboarding: welcome emails, account setup, document requests and kickoff scheduling", "Invoicing and payments: invoices created from completed orders or projects, with payment reminders", "Order processing: orders flow from your store into fulfilment, inventory and accounting", "Approvals: purchase requests, time off or content sign-off routed to the right person with a clear record", "Reporting: daily or weekly dashboards built automatically from your sales, marketing and operations data", "Support triage: incoming tickets sorted by topic and urgency and sent to the right team"] },
+      { h: "Where AI adds value", list: ["Reading unstructured inputs such as emails, PDFs and invoices, and pulling out the key details", "Classifying and routing enquiries by intent or urgency", "Drafting replies, summaries and reports for a person to check", "Answering common customer questions through a chatbot, with handover to a person for anything complex", "Spotting unusual patterns, such as a sudden drop in orders or a spike in returns"] },
+      { p: "If customer questions take up a lot of time, our [guide to AI chatbots for business](/blog/ai-chatbot-for-business/) explains how to set one up well." },
+      { h: "Off-the-shelf tools or custom automation?", list: ["No-code automation tools work well for simple workflows between popular apps", "Built-in automations in your CRM, store or accounting software are often the quickest win", "Custom automation makes sense when workflows span many systems, need complex rules, handle sensitive data or must scale reliably", "Many businesses mix both: ready-made tools for common tasks and custom integrations where the process is unique"] },
+      { p: "Our comparison of [custom software vs off-the-shelf](/blog/custom-software-vs-off-the-shelf/) covers the cost and control trade-offs in more detail." },
+      { h: "How to roll it out", list: ["Map the current process step by step, including who does what and which systems are involved", "Pick one workflow with clear value and low risk for a first project", "Define what success looks like, such as hours saved, faster response times or fewer errors", "Build and test with real but safe data before switching it on", "Keep a person in the loop for decisions that affect money, customers or compliance", "Train the team and document how the workflow works and who owns it", "Monitor it: set alerts for failures, and review results after the first month"] },
+      { h: "Common mistakes to avoid", list: ["Automating everything at once instead of starting small", "Letting AI send messages or make decisions without review where errors would be costly", "Forgetting about data privacy and access permissions", "Having no owner, so broken workflows go unnoticed", "Relying on fragile connections that fail when one app changes"] },
+      { h: "eSeller Zone AI and automation packages", p: "Our AI and automation packages are one-time fees. AI Starter at $999 covers a business process review, basic workflow automation, one system integration, an AI chatbot, lead collection, basic CRM integration and team training. Business Automation at $2,499 adds CRM and sales automation, AI customer support, marketing and email automation, multi-step workflows, inventory or order automation, third-party integrations and a reporting dashboard. Enterprise AI at $6,999 covers a custom AI strategy, custom AI agents, multi-department automation, custom dashboards and enterprise API integrations." },
+      { p: "eSeller Zone builds automation for businesses in the US, UK and worldwide. Tell us which tasks take up your team's time, and we'll recommend what to automate first." },
+    ],
+    faq: [
+      { q: "What is the difference between business process automation and AI automation?", a: "Business process automation follows set rules to carry out repeatable steps, such as moving data or sending notifications. AI automation adds the ability to understand content, such as reading emails or documents and deciding how to sort them. Many workflows use both." },
+      { q: "How long does it take to automate a business process?", a: "A simple workflow between two common tools can often be set up in days. Multi-step workflows that connect several systems usually take a few weeks, including mapping, building, testing and training." },
+      { q: "Will automation replace my staff?", a: "In most small and growing businesses, automation removes repetitive tasks rather than whole roles. It frees people to spend more time on customers, sales and work that needs judgement." },
+    ],
+  },
+  {
     slug: "linkedin-marketing-for-b2b",
     services: ["social-media-marketing", "branding-creative", "ppc-paid-advertising"],
     title: "LinkedIn Marketing for B2B: A Practical Strategy Guide",
