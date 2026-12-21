@@ -54,7 +54,7 @@ const fmtSize = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1
 
 function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: () => void }) {
   const initial = roles.find((r) => r.slug === initialSlug);
-  const [step, setStep] = useState(initial ? 1 : 0);
+  const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [d, setD] = useState<Data>({
     role: initial?.title ?? "", mode: "", name: "", email: "", phone: "", location: "",
