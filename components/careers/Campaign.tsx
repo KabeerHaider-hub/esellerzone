@@ -138,7 +138,7 @@ export function CampaignPopup() {
                   Apply now <Icon name="plane" className="h-4 w-4" />
                 </button>
                 <Link href={`/careers/${CAMPAIGN.slug}/`} onClick={close} className="btn-ghost">
-                  See responsibilities & requirements
+                  View job details
                 </Link>
               </div>
             </div>
