@@ -55,7 +55,7 @@ export function HiringStats() {
  * without having opened the Marketplace page, and once on /careers/ after a moment for the same visitors.
  * Closing it, or applying from it, hides it for the rest of the visit.
  */
-export function CampaignPopup() {
+export function CampaignPopup({ auto = true }: { auto?: boolean }) {
   const live = useCampaignLive();
   const brief = useContext(BriefCtx);
   const open = live && brief.open;
@@ -63,11 +63,11 @@ export function CampaignPopup() {
   const close = brief.close;
 
   useEffect(() => {
-    if (!live || briefWasSeen()) return;
+    if (!auto || !live || briefWasSeen()) return;
     const t = setTimeout(() => { if (!briefWasSeen()) brief.show(); }, 2200);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live]);
+  }, [live, auto]);
 
   useEffect(() => {
     if (!open) return;

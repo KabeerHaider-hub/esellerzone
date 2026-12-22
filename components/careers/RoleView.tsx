@@ -5,6 +5,7 @@ import { getRole, passFor, modeLabel, expLabel, NOT_HIRING_NOTE } from "@/lib/ca
 import { Reveal } from "../Reveal";
 import { Icon } from "../Icon";
 import { ApplyProvider, ApplyButton } from "./Apply";
+import { CampaignPopup } from "./Campaign";
 import { BoardingPass, Tilt } from "./Pass";
 import { useRoles } from "./useRoles";
 
@@ -142,6 +143,7 @@ export function RoleView({ slug }: { slug: string }) {
         </div>
       </section>
 
+      <CampaignPopup auto={false} />
     </ApplyProvider>
   );
 }
