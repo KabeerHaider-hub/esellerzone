@@ -18,9 +18,9 @@ export function ApplyProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<null | { slug?: string }>(null);
   const [brief, setBrief] = useState(false);
   const start = useCallback((slug?: string) => {
-    // During the hiring campaign, "Apply now" on the Marketplace card first shows the job brief,
-    // unless the visitor has already opened the role's page or seen the brief.
-    if (slug === CAMPAIGN.slug && campaignLive(Date.now()) && !briefSeen()) return setBrief(true);
+    // During the hiring campaign, every "Apply now" for Marketplace first shows the job brief,
+    // for new and returning visitors alike. "Apply now" inside the brief opens the form.
+    if (slug === CAMPAIGN.slug && campaignLive(Date.now())) return setBrief(true);
     setOpen({ slug });
   }, []);
   return (
