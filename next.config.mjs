@@ -10,5 +10,8 @@ const nextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
+  // When the site was built. Time-limited content (e.g. a hiring campaign in lib/careers.ts) renders for this
+  // moment, then the browser re-checks the real date, so it switches on time even without a new build.
+  env: { NEXT_PUBLIC_BUILD_TIME: String(Date.now()) },
 };
 export default nextConfig;

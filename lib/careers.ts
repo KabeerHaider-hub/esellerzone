@@ -21,6 +21,9 @@ export type Role = {
   requirements: string[];
   niceToHave: string[];
   tools: string[];
+  designation?: string; // specific job title shown under the department during a hiring campaign
+  applyBy?: string; // last day to apply, shown on the card, e.g. "10 January 2027"
+  validThrough?: string; // ISO date-time for Google's JobPosting
 };
 
 export const datePosted = "2026-12-18";
@@ -32,7 +35,7 @@ export const workModes: WorkMode[] = ["On-site", "Hybrid", "Remote"];
 
 const ALL: WorkMode[] = ["On-site", "Hybrid", "Remote"];
 
-export const roles: Role[] = [
+export const baseRoles: Role[] = [
   {
     slug: "sales",
     code: "SLS-01",
@@ -335,7 +338,68 @@ export const roles: Role[] = [
   },
 ];
 
-export const getRole = (slug: string) => roles.find((r) => r.slug === slug);
+/* ------------------------------------------------------------------------------------------------
+ * Hiring campaign: E-Commerce Marketplace Specialist (Amazon UAE + Noon UAE), open until the end of
+ * 10 January 2027 (Pakistan time). While it runs, Marketplace is the only department hiring and its card
+ * and page use the text below. After the deadline everything switches back on its own: Sales and Marketing
+ * hire again (their `hiring: true` above) and Marketplace shows "not hiring right now".
+ * ---------------------------------------------------------------------------------------------- */
+export const CAMPAIGN = {
+  slug: "marketplace",
+  designation: "E-Commerce Marketplace Specialist",
+  applyBy: "10 January 2027",
+  ends: Date.parse("2027-01-10T23:59:59+05:00"),
+  validThrough: "2027-01-10T23:59:59+05:00",
+  datePosted: "2026-12-22",
+};
+
+const campaignRole: Partial<Role> = {
+  designation: CAMPAIGN.designation,
+  applyBy: CAMPAIGN.applyBy,
+  validThrough: CAMPAIGN.validThrough,
+  hiring: true,
+  freshers: false,
+  experience: "2+ years in e-commerce",
+  hook: "Run Amazon UAE and Noon UAE seller accounts end to end, from sourcing and listings to PPC and profit.",
+  about:
+    "We're looking for an E-Commerce Marketplace Specialist to take ownership of Amazon and Noon seller accounts in the UAE. You'll find the right products and suppliers, build listings that rank and convert, run the advertising, and keep inventory, pricing and account health in shape. You'll manage several accounts on your own and report on how each one is growing.",
+  responsibilities: [
+    "Manage and optimise Amazon and Noon seller accounts",
+    "Carry out product research, market analysis and competitor analysis",
+    "Find, evaluate and coordinate with suppliers and distributors for sourcing, pricing and procurement",
+    "Create and optimise product listings to improve visibility and conversions",
+    "Manage PPC and marketplace advertising campaigns",
+    "Monitor inventory, pricing, order fulfilment and account health",
+    "Develop and carry out strategies that drive sales growth and profitability",
+    "Analyse marketplace performance and prepare regular reports",
+  ],
+  requirements: [
+    "At least 2 years of relevant e-commerce experience",
+    "Hands-on experience with Amazon UAE and Noon UAE",
+    "Knowledge of Amazon FBA, FBM and Noon fulfilment models",
+    "Strong analytical, problem-solving and communication skills",
+    "Able to manage several marketplace accounts independently",
+  ],
+  niceToHave: [],
+  tools: ["Amazon Seller Central", "Noon Seller Lab", "Amazon Ads", "Google Sheets"],
+};
+
+export const campaignLive = (now: number) => now <= CAMPAIGN.ends;
+
+/** Departments as they stand at a moment: during the campaign only Marketplace is hiring. */
+export function rolesAt(now: number): Role[] {
+  const live = campaignLive(now);
+  return baseRoles.map((r) => {
+    if (r.slug === CAMPAIGN.slug) return live ? { ...r, ...campaignRole } : { ...r, hiring: false };
+    return live ? { ...r, hiring: false } : r;
+  });
+}
+
+/** Build time (set in next.config.mjs). Server-rendered pages use it; the browser then re-checks the real date. */
+export const BUILD_NOW = Number(process.env.NEXT_PUBLIC_BUILD_TIME) || Date.now();
+export const roles: Role[] = rolesAt(BUILD_NOW);
+
+export const getRole = (slug: string, list: Role[] = roles) => list.find((r) => r.slug === slug);
 
 export const experienceLevels = [
   { value: "none", label: "No experience", sub: "Fresher / student" },
@@ -361,6 +425,7 @@ export const passions: { label: string; icon: AnyIcon; roles: string[] }[] = [
 ];
 
 export const hiringNow = roles.filter((r) => r.hiring);
+export const hiringOf = (list: Role[]) => list.filter((r) => r.hiring);
 
 /** Shown on departments that aren't hiring right now. */
 export const NOT_HIRING_NOTE =
@@ -385,4 +450,6 @@ export const passFor = (r: Role) => ({
   shift: r.shift,
   icon: r.icon,
   hook: r.hook,
+  designation: r.designation,
+  applyBy: r.applyBy,
 });

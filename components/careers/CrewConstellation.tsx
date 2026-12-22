@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { roles } from "@/lib/careers";
+import { baseRoles as roles } from "@/lib/careers";
+import { useRoles } from "./useRoles";
 import { Icon } from "../Icon";
 
 /**
@@ -15,6 +16,9 @@ export function CrewConstellation() {
   const labels = useRef<(HTMLAnchorElement | null)[]>([]);
   const hovered = useRef<number>(-1);
   const [active, setActive] = useState(-1);
+  const live = useRoles();
+  const hiringRef = useRef<boolean[]>(live.map((r) => r.hiring));
+  hiringRef.current = live.map((r) => r.hiring);
 
   useEffect(() => {
     const cv = canvas.current!, box = wrap.current!;
@@ -139,7 +143,7 @@ export function CrewConstellation() {
       P.forEach((q, i) => {
         const front = (q.z + 1) / 2;
         const hot = hovered.current === i;
-        const live = roles[i].hiring;
+        const live = hiringRef.current[i];
         if (live) {
           // hiring now: big pulsing beacon
           const pulse = 0.5 + 0.5 * Math.sin(t * 3 + i);
@@ -205,7 +209,7 @@ export function CrewConstellation() {
             className={`absolute left-0 top-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur-md transition-colors sm:text-xs ${
               active === i
                 ? "border-brand-500 bg-brand-500 text-ink-950"
-                : r.hiring
+                : live[i]?.hiring
                   ? "border-brand-500/60 bg-brand-500/15 text-white shadow-[0_0_20px_-6px_rgba(255,89,13,0.9)]"
                   : "border-white/10 bg-ink-950/60 text-white/50"
             }`}
@@ -213,7 +217,7 @@ export function CrewConstellation() {
           >
             <Icon name={r.icon} className="h-3 w-3" />
             {r.title}
-            {r.hiring && <span className="ml-1 rounded-full bg-brand-500 px-1.5 py-px text-[9px] font-semibold uppercase tracking-wider text-ink-950">Hiring</span>}
+            {live[i]?.hiring && <span className="ml-1 rounded-full bg-brand-500 px-1.5 py-px text-[9px] font-semibold uppercase tracking-wider text-ink-950">Hiring</span>}
           </Link>
         ))}
       </nav>

@@ -55,6 +55,8 @@ export type PassData = {
   passenger?: string;
   hiring?: boolean; // true = hiring now (lit up), false = not hiring (dimmed), undefined = neutral
   type?: string;
+  designation?: string;
+  applyBy?: string;
   shift: string;
   mode: string;
   exp: string;
@@ -108,6 +110,14 @@ export function BoardingPass({ d, compact = false, highlight = false }: { d: Pas
           <span className={`font-display font-bold leading-none tracking-tight text-outline ${compact ? "text-3xl" : "text-4xl sm:text-5xl"}`}>{d.code.split("-")[1]}</span>
         </div>
         <h3 className={`mt-4 font-display font-semibold leading-tight text-white ${compact ? "text-lg" : "text-xl sm:text-2xl"}`}>{d.title}</h3>
+        {d.designation && d.hiring && (
+          <p className={`mt-1.5 font-medium leading-snug text-brand-300 ${compact ? "text-sm" : "text-sm sm:text-base"}`}>Looking for: {d.designation}</p>
+        )}
+        {d.applyBy && d.hiring && (
+          <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
+            <Icon name="clock" className="h-3 w-3 text-brand-400" /> Apply by {d.applyBy}
+          </p>
+        )}
         {d.passenger !== undefined && (
           <p className="mt-1 truncate font-mono text-xs uppercase tracking-[0.2em] text-brand-300">Passenger · {d.passenger || "Your name"}</p>
         )}

@@ -2,21 +2,26 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { roles, hiringNow, passions, passFor, NOT_HIRING_NOTE, type Role } from "@/lib/careers";
+import { passions, passFor, NOT_HIRING_NOTE, type Role } from "@/lib/careers";
+import { useRoles } from "./useRoles";
 import { Icon } from "../Icon";
 import { BoardingPass, Tilt } from "./Pass";
 import { ApplyButton } from "./Apply";
 
 /** "Now boarding: <role>" with a scramble effect between role names. */
 export function NowBoarding() {
-  const [text, setText] = useState(hiringNow[0]?.title ?? roles[0].title);
+  const roles = useRoles();
+  const hiringNow = roles.filter((r) => r.hiring);
+  const label = (r: Role) => r.designation ?? r.title;
+  const [text, setText] = useState(hiringNow[0] ? label(hiringNow[0]) : roles[0].title);
   useEffect(() => {
+    if (hiringNow[0]) setText(label(hiringNow[0]));
     if (hiringNow.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+<>/";
     let i = 0, raf = 0, timer: ReturnType<typeof setTimeout>;
     const next = () => {
       i = (i + 1) % hiringNow.length;
-      const target = hiringNow[i].title;
+      const target = label(hiringNow[i]);
       const t0 = performance.now();
       const tick = (now: number) => {
         const p = Math.min(1, (now - t0) / 700);
@@ -29,7 +34,8 @@ export function NowBoarding() {
     };
     timer = setTimeout(next, 1800);
     return () => { clearTimeout(timer); cancelAnimationFrame(raf); };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hiringNow.map((r) => r.slug).join()]);
   return (
     <p className="mt-8 flex flex-wrap items-center gap-3 font-mono text-sm uppercase tracking-[0.2em]">
       <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-500/10 px-3 py-1 text-brand-300">
@@ -104,6 +110,8 @@ function Group({ title, note, list, live }: { title: string; note: string; list:
 
 /** The department board: departments hiring now glow at the top; the rest sit dimmed below. */
 export function RoleBoard() {
+  const roles = useRoles();
+  const hiringNow = roles.filter((r) => r.hiring);
   const [passion, setPassion] = useState<number>(-1);
   const [filter, setFilter] = useState<Filter>("all");
   const match = (r: Role) =>

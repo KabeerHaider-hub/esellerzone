@@ -5,7 +5,7 @@ import { site } from "./site";
 import { services, type Service } from "./services";
 import type { Post } from "./content";
 import { ogImagePath } from "./og";
-import { datePosted, type Role } from "./careers";
+import { datePosted, CAMPAIGN, type Role } from "./careers";
 
 const D = site.domain;
 export const abs = (path = "/") => `${D}${path.startsWith("/") ? path : `/${path}`}`;
@@ -299,9 +299,10 @@ export function ldJob(r: Role) {
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",
-    title: r.title,
+    title: r.designation ?? r.title,
     description: html,
-    datePosted,
+    datePosted: r.validThrough ? CAMPAIGN.datePosted : datePosted,
+    ...(r.validThrough ? { validThrough: r.validThrough } : {}),
     employmentType: r.type === "Full-time" ? "FULL_TIME" : r.type.toUpperCase().replace(/[^A-Z]+/g, "_"),
     hiringOrganization: { "@type": "Organization", "@id": ids.org, name: site.name, sameAs: site.domain, logo: abs("/brand/icon-192.png") },
     jobLocation: { "@type": "Place", address: postalAddress(hq) },

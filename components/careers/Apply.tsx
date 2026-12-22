@@ -1,11 +1,12 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type DragEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { roles, workModes, NOT_HIRING_NOTE, experienceLevels, startOptions, CV_MAX_BYTES, CV_EXT, type Role } from "@/lib/careers";
+import { workModes, NOT_HIRING_NOTE, experienceLevels, startOptions, CV_MAX_BYTES, CV_EXT, type Role } from "@/lib/careers";
 import { site } from "@/lib/site";
 import { Icon } from "../Icon";
 import { getLenis } from "../Experience";
 import { BoardingPass } from "./Pass";
+import { useRoles } from "./useRoles";
 
 /* ------------------------------------------------------------------ context */
 
@@ -53,6 +54,7 @@ const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
 const fmtSize = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: () => void }) {
+  const roles = useRoles();
   const initial = roles.find((r) => r.slug === initialSlug);
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
@@ -157,6 +159,8 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
       title: role?.title ?? "Pick your department",
       passenger: d.name,
       hiring: role?.hiring,
+      designation: role?.designation,
+      applyBy: role?.applyBy,
       type: role?.type,
       mode: d.mode || "—",
       exp: expLabel,
@@ -237,7 +241,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
                                 <Icon name={r.icon} className={`h-4 w-4 shrink-0 ${r.hiring ? "text-brand-400" : "text-white/35"}`} />
                                 <span className="min-w-0">
                                   <span className={`block truncate text-sm font-medium ${r.hiring ? "text-white" : "text-white/60"}`}>{r.title}</span>
-                                  <span className={`block text-[11px] ${r.hiring ? "text-brand-300" : "text-white/35"}`}>{r.hiring ? "Hiring now" : "Future openings"}</span>
+                                  <span className={`block text-[11px] ${r.hiring ? "text-brand-300" : "text-white/35"}`}>{r.hiring ? (r.designation ? `Hiring: ${r.designation}` : "Hiring now") : "Not hiring right now"}</span>
                                 </span>
                               </Choice>
                             ))}
