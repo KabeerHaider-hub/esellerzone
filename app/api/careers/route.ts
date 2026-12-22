@@ -1,5 +1,5 @@
 import { renderRows, smtpUser, transport, isEmail } from "@/lib/mailer";
-import { rolesAt, CV_MAX_BYTES, CV_EXT } from "@/lib/careers";
+import { rolesAt, meetsExperience, CV_MAX_BYTES, CV_EXT } from "@/lib/careers";
 import { site } from "@/lib/site";
 
 // Job applications from /careers/ post here as multipart form data (every field plus a required CV file).
@@ -52,6 +52,13 @@ export async function POST(req: Request) {
   const required = ["phone", "location", "mode", "experience", "portfolio", "start", "note"];
   if (required.some((k) => !get(k)) || (get("experience") === "No experience" && !get("learned"))) {
     return Response.json({ success: false, message: "Please fill in every field." }, { status: 400 });
+  }
+  const picked = roles.find((x) => x.title === role)!;
+  if (!picked.modes.includes(get("mode") as never)) {
+    return Response.json({ success: false, message: `This role is ${picked.modes.join(" or ").toLowerCase()} only.` }, { status: 400 });
+  }
+  if (!meetsExperience(picked, get("experience"))) {
+    return Response.json({ success: false, message: `This role needs at least ${picked.minYears} years of experience.` }, { status: 400 });
   }
 
   let attachments: { filename: string; content: Buffer; contentType: string }[] = [];

@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { CAMPAIGN, campaignLive, BUILD_NOW, rolesAt } from "@/lib/careers";
 import { Icon } from "../Icon";
 import { getLenis } from "../Experience";
-import { useApply } from "./Apply";
+import { BriefCtx, briefWasSeen } from "./Apply";
 import { useRoles } from "./useRoles";
 
 /** True while the hiring campaign runs. Starts from build time, then checks the real date in the browser. */
@@ -50,26 +50,23 @@ export function HiringStats() {
   );
 }
 
-const SEEN = `ez-seen-${CAMPAIGN.slug}`;
-const DISMISSED = `ez-campaign-dismissed-${CAMPAIGN.slug}`;
-
 /**
- * Pop-up on /careers/ during the campaign, for visitors who haven't opened the Marketplace page yet.
- * Shown once per visit (closing it hides it until the next visit).
+ * Job brief pop-up during the campaign. It opens when someone presses "Apply now" on the Marketplace card
+ * without having opened the Marketplace page, and once on /careers/ after a moment for the same visitors.
+ * Closing it, or applying from it, hides it for the rest of the visit.
  */
 export function CampaignPopup() {
   const live = useCampaignLive();
-  const apply = useApply();
-  const [open, setOpen] = useState(false);
+  const brief = useContext(BriefCtx);
+  const open = live && brief.open;
   const role = rolesAt(Date.now()).find((r) => r.slug === CAMPAIGN.slug)!;
+  const close = brief.close;
 
   useEffect(() => {
-    if (!live) return;
-    try {
-      if (localStorage.getItem(SEEN) || sessionStorage.getItem(DISMISSED)) return;
-    } catch {}
-    const t = setTimeout(() => setOpen(true), 2200);
+    if (!live || briefWasSeen()) return;
+    const t = setTimeout(() => { if (!briefWasSeen()) brief.show(); }, 2200);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live]);
 
   useEffect(() => {
@@ -80,11 +77,6 @@ export function CampaignPopup() {
     window.addEventListener("keydown", onKey);
     return () => { lenis?.start(); window.removeEventListener("keydown", onKey); };
   });
-
-  const close = () => {
-    setOpen(false);
-    try { sessionStorage.setItem(DISMISSED, "1"); } catch {}
-  };
 
   return (
     <AnimatePresence>
@@ -134,7 +126,7 @@ export function CampaignPopup() {
                 ))}
               </ul>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <button type="button" onClick={() => { close(); apply(CAMPAIGN.slug); }} className="btn-primary">
+                <button type="button" onClick={brief.apply} className="btn-primary">
                   Apply now <Icon name="plane" className="h-4 w-4" />
                 </button>
                 <Link href={`/careers/${CAMPAIGN.slug}/`} onClick={close} className="btn-ghost">

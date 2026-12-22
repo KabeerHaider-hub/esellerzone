@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type DragEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { workModes, NOT_HIRING_NOTE, experienceLevels, startOptions, CV_MAX_BYTES, CV_EXT, type Role } from "@/lib/careers";
+import { workModes, NOT_HIRING_NOTE, experienceLevels, meetsExperience, startOptions, CAMPAIGN, campaignLive, CV_MAX_BYTES, CV_EXT, type Role } from "@/lib/careers";
 import { site } from "@/lib/site";
 import { Icon } from "../Icon";
 import { getLenis } from "../Experience";
@@ -16,14 +16,34 @@ export const useApply = () => useContext(Ctx);
 /** Wrap a careers page in this; any ApplyButton inside opens the application with that role picked. */
 export function ApplyProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<null | { slug?: string }>(null);
-  const start = useCallback((slug?: string) => setOpen({ slug }), []);
+  const [brief, setBrief] = useState(false);
+  const start = useCallback((slug?: string) => {
+    // During the hiring campaign, "Apply now" on the Marketplace card first shows the job brief,
+    // unless the visitor has already opened the role's page or seen the brief.
+    if (slug === CAMPAIGN.slug && campaignLive(Date.now()) && !briefSeen()) return setBrief(true);
+    setOpen({ slug });
+  }, []);
   return (
     <Ctx.Provider value={start}>
-      {children}
+      <BriefCtx.Provider value={{ open: brief, show: () => setBrief(true), close: () => { markBriefSeen(); setBrief(false); }, apply: () => { markBriefSeen(); setBrief(false); setOpen({ slug: CAMPAIGN.slug }); } }}>
+        {children}
+      </BriefCtx.Provider>
       <AnimatePresence>{open && <ApplyFlight key="apply" initialSlug={open.slug} onClose={() => setOpen(null)} />}</AnimatePresence>
     </Ctx.Provider>
   );
 }
+
+const SEEN_KEY = `ez-seen-${CAMPAIGN.slug}`;
+const BRIEF_KEY = `ez-campaign-dismissed-${CAMPAIGN.slug}`;
+function briefSeen() {
+  try { return !!(localStorage.getItem(SEEN_KEY) || sessionStorage.getItem(BRIEF_KEY)); } catch { return false; }
+}
+function markBriefSeen() {
+  try { sessionStorage.setItem(BRIEF_KEY, "1"); } catch {}
+}
+/** State of the campaign job brief pop-up (rendered by CampaignPopup). */
+export const BriefCtx = createContext({ open: false, show: () => {}, close: () => {}, apply: () => {} });
+export const briefWasSeen = briefSeen;
 
 export function ApplyButton({ slug, children, className = "btn-primary" }: { slug?: string; children: ReactNode; className?: string }) {
   const apply = useApply();
@@ -72,6 +92,16 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
   const set = (k: keyof Data) => (v: string) => setD((o) => ({ ...o, [k]: v }));
   const role: Role | undefined = roles.find((r) => r.title === d.role);
 
+  // Keep mode and experience valid for the chosen department (e.g. on-site only, 2+ years).
+  useEffect(() => {
+    if (!role) return;
+    setD((o) => ({
+      ...o,
+      mode: role.modes.length === 1 ? role.modes[0] : role.modes.includes(o.mode as never) ? o.mode : "",
+      experience: o.experience && meetsExperience(role, o.experience) ? o.experience : "",
+    }));
+  }, [role]);
+
   // Lock page scroll (Lenis + native) while open; Esc closes.
   useEffect(() => {
     const lenis = getLenis();
@@ -98,6 +128,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
     }
     if (s === 2) {
       if (!d.experience) return "Pick your years of experience.";
+      if (!meetsExperience(role, d.experience)) return `This role needs at least ${role?.minYears} years of experience.`;
       if (d.experience === "No experience" && d.learned.trim().length < 20) return "Tell us a little about what you've learned or built (a couple of lines).";
       if (!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(d.portfolio.trim())) return "Please add a link to your portfolio, LinkedIn or GitHub.";
       if (!d.start) return "Let us know when you could start.";
@@ -229,7 +260,7 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
                   className="mt-4"
                 >
                   <h3 className="h-display text-3xl sm:text-4xl">{STEPS[step].label}</h3>
-                  <p className="mt-2 text-white/55">{STEPS[step].sub}</p>
+                  <p className="mt-2 text-white/55">{step === 2 && role?.minYears ? "Your experience so far." : STEPS[step].sub}</p>
 
                   <div className="mt-8 space-y-6">
                     {step === 0 && (
@@ -252,12 +283,18 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
                         </Group>
                         <Group label="Preferred work mode">
                           <div className="grid grid-cols-3 gap-2">
-                            {(role?.modes ?? workModes).map((m) => (
-                              <Choice key={m} on={d.mode === m} onClick={() => set("mode")(m)} center>
-                                <span className="text-sm font-medium text-white">{m}</span>
-                              </Choice>
-                            ))}
+                            {workModes.map((m) => {
+                              const ok = !role || role.modes.includes(m);
+                              return (
+                                <Choice key={m} on={d.mode === m} onClick={() => set("mode")(m)} center disabled={!ok}>
+                                  <span className={`text-sm font-medium ${ok ? "text-white" : "text-white/40"}`}>{m}</span>
+                                </Choice>
+                              );
+                            })}
                           </div>
+                          {role && role.modes.length < workModes.length && (
+                            <p className="mt-3 text-sm text-brand-200">This role is {role.modes.join(" or ").toLowerCase()} only.</p>
+                          )}
                         </Group>
                       </>
                     )}
@@ -273,16 +310,25 @@ function ApplyFlight({ initialSlug, onClose }: { initialSlug?: string; onClose: 
 
                     {step === 2 && (
                       <>
+                        {role?.minYears && (
+                          <p className="flex items-center gap-3 rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-3 text-sm font-medium text-brand-100">
+                            <Icon name="check" className="h-4 w-4 shrink-0 text-brand-400" />
+                            Minimum {role.minYears} years of experience required for this job.
+                          </p>
+                        )}
                         <Group label="Years of experience">
                           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                            {experienceLevels.map((x) => (
-                              <Choice key={x.value} on={d.experience === x.label} onClick={() => set("experience")(x.label)}>
-                                <span>
-                                  <span className="block text-sm font-medium text-white">{x.label}</span>
-                                  <span className="block text-[11px] text-white/45">{x.sub}</span>
-                                </span>
-                              </Choice>
-                            ))}
+                            {experienceLevels.map((x) => {
+                              const ok = meetsExperience(role, x.label);
+                              return (
+                                <Choice key={x.value} on={d.experience === x.label} onClick={() => set("experience")(x.label)} disabled={!ok}>
+                                  <span>
+                                    <span className={`block text-sm font-medium ${ok ? "text-white" : "text-white/40"}`}>{x.label}</span>
+                                    <span className="block text-[11px] text-white/45">{ok ? x.sub : `Needs ${role?.minYears}+ years`}</span>
+                                  </span>
+                                </Choice>
+                              );
+                            })}
                           </div>
                         </Group>
                         <AnimatePresence initial={false}>
@@ -392,14 +438,15 @@ function Group({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Choice({ on, onClick, children, center = false }: { on: boolean; onClick: () => void; children: ReactNode; center?: boolean }) {
+function Choice({ on, onClick, children, center = false, disabled = false }: { on: boolean; onClick: () => void; children: ReactNode; center?: boolean; disabled?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-pressed={on}
       className={`relative flex min-h-[52px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${center ? "justify-center text-center" : ""} ${
-        on ? "border-brand-500 bg-brand-500/15 shadow-[0_0_24px_-8px_rgba(255,89,13,0.8)]" : "border-white/10 bg-white/[0.03] hover:border-white/25"
+        disabled ? "cursor-not-allowed border-white/5 bg-white/[0.015] opacity-50 grayscale" : on ? "border-brand-500 bg-brand-500/15 shadow-[0_0_24px_-8px_rgba(255,89,13,0.8)]" : "border-white/10 bg-white/[0.03] hover:border-white/25"
       }`}
     >
       {children}
