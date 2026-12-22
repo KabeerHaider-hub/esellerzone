@@ -22,10 +22,12 @@ const S = {
   flutter: { label: "Flutter documentation", url: "https://docs.flutter.dev/" },
   rn: { label: "React Native documentation", url: "https://reactnative.dev/docs/getting-started" },
   webdev: { label: "web.dev by Google", url: "https://web.dev/" },
+  ico: { label: "UK Information Commissioner's Office (ICO)", url: "https://ico.org.uk/" },
   uspto: { label: "USPTO trademarks", url: "https://www.uspto.gov/trademarks" },
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "lead-magnet-ebook-guide": [S.ico],
   "linkedin-marketing-for-b2b": [S.linkedin],
   "technical-seo-checklist": [S.gsc, S.webdev],
   "google-ads-audit-checklist": [S.gads],
