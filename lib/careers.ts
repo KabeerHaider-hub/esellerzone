@@ -11,6 +11,8 @@ export type Role = {
   hiring: boolean; // true = hiring now (highlighted); false = not hiring, applications kept for future openings
   icon: AnyIcon;
   modes: WorkMode[];
+  /** Minimum years of experience; shorter experience levels are greyed out in the form. */
+  minYears?: number;
   type: string; // employment type shown on the card
   shift: string; // working hours shown on the card and role page
   freshers: boolean; // true = people with no experience can apply
@@ -360,6 +362,8 @@ const campaignRole: Partial<Role> = {
   hiring: true,
   freshers: false,
   experience: "2+ years in e-commerce",
+  minYears: 2,
+  modes: ["On-site"],
   hook: "Run Amazon UAE and Noon UAE seller accounts end to end, from sourcing and listings to PPC and profit.",
   about:
     "We're looking for an E-Commerce Marketplace Specialist to take ownership of Amazon and Noon seller accounts in the UAE. You'll find the right products and suppliers, build listings that rank and convert, run the advertising, and keep inventory, pricing and account health in shape. You'll manage several accounts on your own and report on how each one is growing.",
@@ -402,12 +406,16 @@ export const roles: Role[] = rolesAt(BUILD_NOW);
 export const getRole = (slug: string, list: Role[] = roles) => list.find((r) => r.slug === slug);
 
 export const experienceLevels = [
-  { value: "none", label: "No experience", sub: "Fresher / student" },
-  { value: "lt1", label: "Under 1 year", sub: "Getting started" },
-  { value: "1-2", label: "1 to 2 years", sub: "Building momentum" },
-  { value: "3-5", label: "3 to 5 years", sub: "Seasoned" },
-  { value: "5+", label: "5+ years", sub: "Veteran" },
+  { value: "none", label: "No experience", sub: "Fresher / student", years: 0 },
+  { value: "lt1", label: "Under 1 year", sub: "Getting started", years: 0 },
+  { value: "1-2", label: "1 to 2 years", sub: "Building momentum", years: 1 },
+  { value: "2-5", label: "2 to 5 years", sub: "Seasoned", years: 2 },
+  { value: "5+", label: "5+ years", sub: "Veteran", years: 5 },
 ] as const;
+
+/** Can someone at this experience level apply for this role? */
+export const meetsExperience = (role: Pick<Role, "minYears"> | undefined, label: string) =>
+  !role?.minYears || (experienceLevels.find((x) => x.label === label)?.years ?? 0) >= role.minYears;
 
 export const startOptions = ["Immediately", "Within 2 weeks", "Within a month", "In more than a month"];
 
