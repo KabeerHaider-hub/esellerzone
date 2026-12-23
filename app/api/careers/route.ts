@@ -1,5 +1,5 @@
 import { renderRows, smtpUser, transport, isEmail } from "@/lib/mailer";
-import { roles, CV_MAX_BYTES, CV_EXT } from "@/lib/careers";
+import { rolesAt, meetsExperience, CV_MAX_BYTES, CV_EXT } from "@/lib/careers";
 import { site } from "@/lib/site";
 
 // Job applications from /careers/ post here as multipart form data (every field plus a required CV file).
@@ -42,6 +42,7 @@ export async function POST(req: Request) {
   if (String(form.get("_honey") ?? "")) return Response.json({ success: true }); // spam trap filled
 
   const get = (k: string) => String(form.get(k) ?? "").trim().slice(0, k === "note" || k === "learned" ? 5000 : 300);
+  const roles = rolesAt(Date.now());
   const name = get("name").replace(/[\r\n]+/g, " ");
   const email = get("email");
   const role = get("role");
@@ -51,6 +52,13 @@ export async function POST(req: Request) {
   const required = ["phone", "location", "mode", "experience", "portfolio", "start", "note"];
   if (required.some((k) => !get(k)) || (get("experience") === "No experience" && !get("learned"))) {
     return Response.json({ success: false, message: "Please fill in every field." }, { status: 400 });
+  }
+  const picked = roles.find((x) => x.title === role)!;
+  if (!picked.modes.includes(get("mode") as never)) {
+    return Response.json({ success: false, message: `This role is ${picked.modes.join(" or ").toLowerCase()} only.` }, { status: 400 });
+  }
+  if (!meetsExperience(picked, get("experience"))) {
+    return Response.json({ success: false, message: `This role needs at least ${picked.minYears} years of experience.` }, { status: 400 });
   }
 
   let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
@@ -67,7 +75,8 @@ export async function POST(req: Request) {
   }
 
   const rows = FIELDS.map(([k, label]) => [label, get(k)] as const).filter(([, v]) => v);
-  rows.splice(1, 0, ["Status", roles.find((r) => r.title === role)?.hiring ? "Hiring now" : "Not hiring now (future openings)"]);
+  const r = roles.find((x) => x.title === role);
+  rows.splice(1, 0, ["Status", r?.hiring ? `Hiring now${r.designation ? ` (${r.designation})` : ""}` : "Not hiring now (future openings)"]);
   rows.push(["CV", `Attached (${attachments[0].filename})`]);
   const user = smtpUser();
 
@@ -76,7 +85,7 @@ export async function POST(req: Request) {
       from: `"eSeller Zone Careers" <${user}>`,
       to: process.env.CAREERS_TO || site.careersEmail,
       replyTo: email,
-      subject: `Job application: ${role} – ${name}`.slice(0, 200),
+      subject: `Job application: ${r?.hiring && r.designation ? r.designation : role} – ${name}`.slice(0, 200),
       ...renderRows(rows),
       attachments,
     });

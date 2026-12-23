@@ -9,13 +9,14 @@ import { CrewConstellation } from "@/components/careers/CrewConstellation";
 import { ApplyProvider, ApplyButton } from "@/components/careers/Apply";
 import { NowBoarding, RoleBoard } from "@/components/careers/Board";
 import { FlightPath } from "@/components/careers/FlightPath";
+import { HiringEyebrow, HiringStats, CampaignPopup } from "@/components/careers/Campaign";
 
-const hiringList = hiringNow.map((r) => r.title).join(", ").replace(/, ([^,]*)$/, " and $1");
+const hiringList = hiringNow.map((r) => r.designation ?? r.title).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 export const metadata: Metadata = pageMeta({
   title: "Careers: Join the eSeller Zone Crew",
   description:
-    `eSeller Zone is hiring in ${hiringList}. Apply online in minutes for on-site, hybrid or remote seats. Freshers welcome, and every department takes applications.`,
+    `eSeller Zone is hiring: ${hiringList}. Apply online in minutes for on-site, hybrid or remote seats. Every department takes applications for future openings.`,
   path: "/careers/",
 });
 
@@ -37,7 +38,7 @@ export default function Careers() {
         <div className="pointer-events-none absolute right-0 top-20 h-[520px] w-[620px] max-w-full rounded-full bg-brand-500/15 blur-[140px]" />
         <div className="container-x relative grid items-center gap-6 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[1fr_1.05fr]">
           <Reveal>
-            <span className="eyebrow">Careers · Now hiring in {hiringList}</span>
+            <HiringEyebrow />
             <h1 className="h-display mt-6 text-5xl leading-[1.02] sm:text-7xl">
               Don&apos;t just find a job. <span className="text-gradient">Join the crew.</span>
             </h1>
@@ -49,18 +50,7 @@ export default function Careers() {
               <ApplyButton>Apply now <Icon name="plane" className="h-4 w-4" /></ApplyButton>
               <a href="#roles" className="btn-ghost">See all departments <Icon name="arrow" className="h-4 w-4 rotate-90" /></a>
             </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6">
-              {[
-                [String(hiringNow.length), "departments hiring now"],
-                [String(roles.length), "departments to join"],
-                ["0", "years needed to apply"],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <dt className="font-display text-3xl font-semibold text-white sm:text-4xl">{n}</dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.18em] text-white/45">{l}</dd>
-                </div>
-              ))}
-            </dl>
+            <HiringStats />
           </Reveal>
           <div className="relative -mx-4 h-[440px] sm:mx-0 sm:h-[560px] lg:h-[680px]">
             <CrewConstellation />
@@ -158,6 +148,7 @@ export default function Careers() {
         </div>
       </section>
 
+      <CampaignPopup />
       <JsonLd data={[ldBreadcrumbs([["Careers", "/careers/"]])]} />
     </ApplyProvider>
   );

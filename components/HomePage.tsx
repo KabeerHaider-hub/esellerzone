@@ -10,6 +10,7 @@ import { services } from "@/lib/services";
 import { ScrollText, HorizontalServices, CountUp, Parallax } from "@/components/ScrollFx";
 import { faqs, posts } from "@/lib/content";
 import { chapters } from "@/lib/portfolio";
+import { HiringBanner } from "@/components/careers/Campaign";
 
 // Ticker: technologies and platforms across every service, mixed so no single area dominates.
 const tech = ["Next.js", "React", "Flutter", "Python", "Shopify", "AI agents", "Node.js", "React Native", "WordPress", "Amazon", "OpenAI", "Laravel", "Swift", "Google Ads", "TypeScript", "Kotlin", "WooCommerce", "n8n", "Meta Ads", "PHP", "TikTok Shop", "Figma", "Kindle KDP"];
@@ -38,6 +39,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
   const cosmic = variant === "cosmic";
   return (
     <>
+      <HiringBanner />
       {cosmic && (
         <div className="pointer-events-none fixed inset-0 z-0">
           <div className="absolute right-[-10%] top-1/2 h-[700px] w-[700px] -translate-y-1/2 rounded-full bg-brand-500/[0.10] blur-[160px]" />
