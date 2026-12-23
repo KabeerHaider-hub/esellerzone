@@ -23,10 +23,13 @@ const S = {
   rn: { label: "React Native documentation", url: "https://reactnative.dev/docs/getting-started" },
   webdev: { label: "web.dev by Google", url: "https://web.dev/" },
   ico: { label: "UK Information Commissioner's Office (ICO)", url: "https://ico.org.uk/" },
+  appReview: { label: "Apple App Store Review Guidelines", url: "https://developer.apple.com/app-store/review/guidelines/" },
+  playConsole: { label: "Google Play Console Help", url: "https://support.google.com/googleplay/android-developer" },
   uspto: { label: "USPTO trademarks", url: "https://www.uspto.gov/trademarks" },
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "mvp-app-development-guide": [S.appReview, S.playConsole],
   "lead-magnet-ebook-guide": [S.ico],
   "linkedin-marketing-for-b2b": [S.linkedin],
   "technical-seo-checklist": [S.gsc, S.webdev],
