@@ -6,7 +6,7 @@ export const metadata = pageMeta({
   title: "Digital Agency: Web, Apps, E-Commerce, SEO | eSeller Zone",
   absoluteTitle: true,
   description:
-    "Full-service digital agency for US, UK and global brands: websites, mobile apps, Shopify stores, Amazon management, SEO, ads, branding and ebooks.",
+    "Full-service digital agency for brands in the USA, Canada, UK, Europe, Australia and UAE: websites, apps, online stores, marketplaces, SEO, ads and branding.",
   path: "/",
 });
 
