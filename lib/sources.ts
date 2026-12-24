@@ -25,10 +25,13 @@ const S = {
   ico: { label: "UK Information Commissioner's Office (ICO)", url: "https://ico.org.uk/" },
   appReview: { label: "Apple App Store Review Guidelines", url: "https://developer.apple.com/app-store/review/guidelines/" },
   playConsole: { label: "Google Play Console Help", url: "https://support.google.com/googleplay/android-developer" },
+  wcag: { label: "W3C WCAG 2 Overview", url: "https://www.w3.org/WAI/standards-guidelines/wcag/" },
+  eaa: { label: "European Commission: European Accessibility Act", url: "https://ec.europa.eu/social/main.jsp?catId=1202" },
   uspto: { label: "USPTO trademarks", url: "https://www.uspto.gov/trademarks" },
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "website-accessibility-compliance-guide": [S.wcag, S.eaa],
   "mvp-app-development-guide": [S.appReview, S.playConsole],
   "lead-magnet-ebook-guide": [S.ico],
   "linkedin-marketing-for-b2b": [S.linkedin],
