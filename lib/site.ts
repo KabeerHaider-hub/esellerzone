@@ -50,8 +50,8 @@ export const site = {
   },
   // Opening hours in schema.org form (PKT). Closing after midnight is fine: Google reads 17:00-02:00 as overnight.
   openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "17:00", closes: "02:00" },
-  // Main markets we serve (country names), used in structured data. User focus 2026-12-24: USA, Canada, UK, Europe, Australia, UAE.
-  areaServed: ["United States", "Canada", "United Kingdom", "Australia", "Ireland", "Germany", "France", "Netherlands", "Spain", "Italy", "Sweden", "United Arab Emirates"],
+  // Main markets we serve (country names), used in structured data. User focus 2026-12-24: USA, Canada, UK, Europe, Australia, UAE; Pakistan too, but international markets lead.
+  areaServed: ["United States", "Canada", "United Kingdom", "Australia", "Ireland", "Germany", "France", "Netherlands", "Spain", "Italy", "Sweden", "United Arab Emirates", "Pakistan"],
   // Add every official profile here (LinkedIn, YouTube, TikTok, Clutch, etc.). They feed the footer and Google's sameAs.
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/ESellerZone" },
