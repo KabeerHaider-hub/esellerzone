@@ -10,7 +10,7 @@ import { pageMeta, JsonLd, ldSiteGraph, ldBreadcrumbs, ldWebPage, ldFaq } from "
 const contactFaq = [
   { q: "How quickly will you reply?", a: "We reply to every enquiry within one business day with next steps, questions about your project or a suggested time for a call." },
   { q: "What should I include in my message?", a: "Tell us what you want to build or improve, your website or store link if you have one, your target market, your timeline and a rough budget. The more context you share, the more specific our first reply can be." },
-  { q: "Do you work with businesses outside the US and UK?", a: "Yes. We work with brands in the US, UK, Canada, Australia, the UAE and other markets. We plan calls and updates around your time zone." },
+  { q: "Which countries do you work with?", a: "We serve businesses across the USA, Canada, the UK, Europe, Australia and the UAE. Our working day overlaps US mornings, UK and European afternoons and the UAE working day, and we plan calls and updates around your time zone. Prices are in US dollars." },
   { q: "Is the first consultation free?", a: "Yes. The first call is free and comes with no obligation. We use it to understand your goals and recommend the right service and package." },
   { q: "Can you work with my existing team or agency?", a: "Yes. We can take on a full project or work alongside your in-house team or other partners on a specific part, such as development, SEO, advertising or content." },
   { q: "How do payments work?", a: "Websites, stores, apps, software, AI automation, branding and ebook projects are one-time fees agreed before work starts. SEO, paid advertising, social media and marketplace management are monthly. Package prices are listed on each service page." },
@@ -19,7 +19,7 @@ const contactFaq = [
 export const metadata: Metadata = pageMeta({
   title: "Contact Us: Get a Free Project Quote",
   description:
-    "Talk to eSeller Zone about websites, apps, AI, e-commerce, marketing or branding. We work with US, UK and global brands and reply within one business day.",
+    "Talk to us about websites, apps, AI, e-commerce, marketing or branding. We serve the USA, Canada, UK, Europe, Australia and UAE and reply in one business day.",
   path: "/contact/",
 });
 

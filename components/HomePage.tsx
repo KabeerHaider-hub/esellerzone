@@ -59,7 +59,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
           <HeroCopy>
             {/* The keyword line is the page's <h1>; the big slogan below is styled text. */}
             <FadeIn delay={0.05}><h1 className="eyebrow">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Digital agency for websites, apps, e-commerce &amp; marketing, serving US, UK &amp; global brands
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Digital agency for websites, apps, e-commerce &amp; marketing, serving the USA, Canada, UK, Europe, Australia &amp; UAE
             </h1></FadeIn>
             <p className="h-display mt-8 text-[2.9rem] leading-[0.98] sm:text-7xl lg:text-[6.2rem]">
               <SplitReveal text="We grow your business," delay={0} />
@@ -67,7 +67,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
               <SplitReveal text="not your expenses." delay={0.35} accentFrom={0} />
             </p>
             <FadeIn delay={0} className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
-              A full-service digital agency serving US, UK and global brands: websites, mobile apps, software and AI, e-commerce stores and marketplaces, SEO, ads and marketing, branding and ebook publishing, run by one team that only wins when you do.
+              A full-service digital agency serving brands in the USA, Canada, the UK, Europe, Australia and the UAE: websites, mobile apps, software and AI, e-commerce stores and marketplaces, SEO, ads and marketing, branding and ebook publishing, run by one team that only wins when you do.
             </FadeIn>
             <FadeIn delay={0.25} className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Magnetic><Link href="/contact/" className="btn-primary">Get a free growth plan <Icon name="arrow" className="h-4 w-4" /></Link></Magnetic>
@@ -122,7 +122,7 @@ export function HomePage({ variant = "classic" }: { variant?: "classic" | "cosmi
         </div>
         <Reveal>
           <p className="mt-10 max-w-3xl text-base leading-relaxed text-white/60 sm:text-lg">
-            Businesses in the US, UK and worldwide use us for{" "}
+            We help businesses in the USA, Canada, the UK, Europe, Australia and the UAE with{" "}
             <Link href="/services/website-development/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">website design and development</Link>,{" "}
             <Link href="/services/mobile-app-development/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">mobile apps</Link>,{" "}
             <Link href="/services/ai-automation/" className="text-white underline decoration-brand-500/60 underline-offset-4 hover:decoration-brand-500">AI agents and automation</Link>,{" "}

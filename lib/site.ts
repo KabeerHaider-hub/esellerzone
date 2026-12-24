@@ -6,13 +6,13 @@ export const site = {
   founded: "2023",
   founder: { name: "Shiraz Siddiqui", title: "Founder & CEO" },
   description:
-    "eSeller Zone is a full-service digital and e-commerce growth agency: marketplace management, online stores, websites, apps, AI automation, SEO, paid ads and branding under one roof.",
+    "eSeller Zone is a full-service digital agency for brands in the USA, Canada, the UK, Europe, Australia and the UAE: marketplace management, online stores, websites, apps, AI automation, SEO, paid ads and branding under one roof.",
   email: "info@esellerzone.com",
   careersEmail: "career@esellerzone.com", // job applications from /careers/ only; everything else goes to info@
   phone: "+1 707-786-3133", // US line via Zenvyra Digital; Karachi number is offices[0].phone
   whatsapp: "", // digits only, e.g. "923000000000"
   address: "Tariq Center, Office 211, Tariq Rd, P.E.C.H.S Block 2, Karachi 75400, Pakistan",
-  hours: "Mon to Fri, 5 PM to 2 AM (PKT). Saturday and Sunday closed.",
+  hours: "Mon to Fri, 7 AM to 4 PM US Eastern, 12 PM to 9 PM UK (winter time). Saturday and Sunday closed.",
   // Offices: Karachi (eSeller Zone) and the US office of our partner company, Zenvyra Digital.
   offices: [
     {
@@ -44,14 +44,14 @@ export const site = {
   partner: {
     name: "Zenvyra Digital",
     url: "https://zenvyradigital.com/",
-    blurb: "Our US partner company. Together we serve brands across the US, UK and beyond with one team and one plan.",
+    blurb: "Our US partner company. Together we serve brands across the USA, Canada, the UK, Europe, Australia and the UAE with one team and one plan.",
     address: "5680 Highway 6, #253, Missouri City, TX 77459, United States",
     phone: "+1 707-786-3133",
   },
   // Opening hours in schema.org form (PKT). Closing after midnight is fine: Google reads 17:00-02:00 as overnight.
   openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "17:00", closes: "02:00" },
-  // Countries we serve (ISO codes), used in structured data.
-  areaServed: ["US", "GB", "CA", "AU", "AE", "PK"],
+  // Main markets we serve (country names), used in structured data. User focus 2026-12-24: USA, Canada, UK, Europe, Australia, UAE.
+  areaServed: ["United States", "Canada", "United Kingdom", "Australia", "Ireland", "Germany", "France", "Netherlands", "Spain", "Italy", "Sweden", "United Arab Emirates"],
   // Add every official profile here (LinkedIn, YouTube, TikTok, Clutch, etc.). They feed the footer and Google's sameAs.
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/ESellerZone" },

@@ -12,7 +12,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMeta({
   title: "About Us: Full-Service Digital Agency",
   description:
-    "Meet eSeller Zone: a full-service digital agency for websites, apps, software, AI, e-commerce, marketing, branding and ebooks, serving US, UK and global brands.",
+    "Full-service digital agency for web, apps, AI, e-commerce, marketing, branding and ebooks, serving the USA, Canada, UK, Europe, Australia and UAE.",
   path: "/about/",
 });
 
@@ -67,12 +67,13 @@ export default function About() {
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
           <Reveal>
             <h3 className="font-display text-2xl font-semibold text-white">Who we work with</h3>
-            <p className="mt-4 text-white/65">Our clients range from start-ups to enterprise-scale businesses in the United States, the United Kingdom and beyond. Recent work covers supply chain and business readiness, safety tools, food and candy retail, animal health, wholesale distribution, agricultural machinery, luxury fashion and printing supplies.</p>
+            <p className="mt-4 text-white/65">Our clients range from start-ups to enterprise-scale businesses in the United States, the United Kingdom and beyond, and we serve brands across the USA, Canada, the UK, Europe, Australia and the UAE. Recent work covers supply chain and business readiness, safety tools, food and candy retail, animal health, wholesale distribution, agricultural machinery, luxury fashion and printing supplies.</p>
             <Link href="/portfolio/" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand-300 hover:text-brand-200">See the portfolio and case studies <Icon name="arrow" className="h-4 w-4" /></Link>
           </Reveal>
           <Reveal delay={0.08}>
             <h3 className="font-display text-2xl font-semibold text-white">How an engagement runs</h3>
             <p className="mt-4 text-white/65">Every client gets one project lead who owns the plan, the timeline and the reporting. Specialists join as the work needs them, so a store build can bring in design, development, SEO and ads without you managing separate vendors.</p>
+            <p className="mt-4 text-white/65">Our working day overlaps the US morning, the UK and European afternoon and the UAE working day, so calls happen in your business hours. Clients in Australia get updates by the start of their day. Prices are in US dollars.</p>
             <p className="mt-4 text-white/65">Build services such as websites, apps, software and branding are quoted as one-time projects. Ongoing marketing and marketplace management run on monthly plans you can change as you grow.</p>
           </Reveal>
         </div>
