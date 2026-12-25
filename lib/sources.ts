@@ -27,10 +27,12 @@ const S = {
   playConsole: { label: "Google Play Console Help", url: "https://support.google.com/googleplay/android-developer" },
   wcag: { label: "W3C WCAG 2 Overview", url: "https://www.w3.org/WAI/standards-guidelines/wcag/" },
   eaa: { label: "European Commission: European Accessibility Act", url: "https://ec.europa.eu/social/main.jsp?catId=1202" },
+  ecData: { label: "European Commission: Data protection", url: "https://commission.europa.eu/law/law-topic/data-protection_en" },
   uspto: { label: "USPTO trademarks", url: "https://www.uspto.gov/trademarks" },
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "how-to-choose-a-crm": [S.ecData, S.ico],
   "website-accessibility-compliance-guide": [S.wcag, S.eaa],
   "mvp-app-development-guide": [S.appReview, S.playConsole],
   "lead-magnet-ebook-guide": [S.ico],
