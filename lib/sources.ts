@@ -32,6 +32,7 @@ const S = {
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "brand-guidelines-guide": [S.wcag],
   "how-to-choose-a-crm": [S.ecData, S.ico],
   "website-accessibility-compliance-guide": [S.wcag, S.eaa],
   "mvp-app-development-guide": [S.appReview, S.playConsole],
