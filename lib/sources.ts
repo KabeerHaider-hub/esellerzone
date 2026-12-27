@@ -28,10 +28,13 @@ const S = {
   wcag: { label: "W3C WCAG 2 Overview", url: "https://www.w3.org/WAI/standards-guidelines/wcag/" },
   eaa: { label: "European Commission: European Accessibility Act", url: "https://ec.europa.eu/social/main.jsp?catId=1202" },
   ecData: { label: "European Commission: Data protection", url: "https://commission.europa.eu/law/law-topic/data-protection_en" },
+  ioss: { label: "European Commission: VAT One Stop Shop (IOSS)", url: "https://vat-one-stop-shop.ec.europa.eu/" },
+  shopifyIntl: { label: "Shopify Help Center: selling internationally", url: "https://help.shopify.com/en/manual/international" },
   uspto: { label: "USPTO trademarks", url: "https://www.uspto.gov/trademarks" },
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "sell-internationally-online-store": [S.ioss, S.shopifyIntl],
   "brand-guidelines-guide": [S.wcag],
   "how-to-choose-a-crm": [S.ecData, S.ico],
   "website-accessibility-compliance-guide": [S.wcag, S.eaa],
