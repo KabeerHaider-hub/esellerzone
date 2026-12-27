@@ -783,9 +783,10 @@ export const posts: Post[] = [
   {
     slug: "mobile-app-development-cost",
     services: ["mobile-app-development", "software-solutions", "ai-automation"],
-    title: "Mobile App Development Cost: What Drives the Price",
-    excerpt: "What really decides the cost of building an iOS or Android app: features, platforms, design, backend, testing and upkeep, plus how to scope an MVP on budget.",
+    title: "Mobile App Development Pricing: What Drives App Costs",
+    excerpt: "Mobile app development pricing explained: what drives the cost of an iOS or Android app, from features to upkeep, with packages from $2,499 one-time.",
     date: "2026-12-05",
+    updated: "2026-12-27",
     readMins: 8,
     category: "App Development",
     body: [
