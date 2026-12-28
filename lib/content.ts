@@ -83,6 +83,37 @@ export type Post = {
 // Starter articles for SEO. Add new posts to this array; pages and the sitemap update automatically.
 export const posts: Post[] = [
   {
+    slug: "international-google-ads-campaigns",
+    services: ["ppc-paid-advertising", "seo-services", "social-media-marketing"],
+    title: "International Google Ads: How to Target Other Countries",
+    excerpt: "How to run Google Ads in the US, UK, Canada, Europe, Australia and UAE: campaign structure, location and language targeting, budgets, ad copy and tracking.",
+    date: "2026-12-28",
+    readMins: 8,
+    category: "Paid Advertising",
+    body: [
+      { p: "Running Google Ads in more than one country can open new markets quickly, but a single campaign aimed at 'everywhere' usually wastes budget. Costs, competition, language, buying habits and even spelling differ between the USA, Canada, the UK, Europe, Australia and the UAE. This guide explains how to structure international campaigns, set location and language targeting correctly, split budgets, localise ads and measure results by country. If you already run ads at home, start with our [Google Ads audit checklist](/blog/google-ads-audit-checklist/) so you expand a healthy account, not a leaky one." },
+      { h: "Step 1: Choose markets with evidence", p: "Expand where you already have signals of demand. Look at your analytics and Search Console for countries that visit and convert, check Google Keyword Planner for search volume and cost-per-click estimates in each country, and make sure you can actually deliver there: shipping, time zones for support, and any local rules for your product or service." },
+      { h: "Step 2: Structure campaigns by country", p: "Give each country, or each small group of very similar countries, its own campaigns. This keeps budgets, bids and reporting separate, which matters because costs per click can vary a lot between markets." },
+      { list: ["One campaign per country for your main markets, such as US Search, UK Search and Australia Search", "Group smaller markets only when they share a language, currency and similar costs", "Use clear naming, for example 'UK | Search | Web Design', so reports are easy to read", "Keep brand and non-brand campaigns separate in each country"] },
+      { h: "Step 3: Get location targeting right", p: "Google Ads location settings decide who can see your ads. The default can show ads to people outside your chosen country who have shown interest in it, which is rarely what a local service wants." },
+      { list: ["Under location options, choose to target people who are in or regularly in your targeted locations, rather than people who have shown interest in them, unless you sell to travellers or relocators", "Exclude countries and regions you do not serve", "For services delivered locally, such as installers or clinics, target cities or a radius around them", "Review the 'where your ads showed' location report after a week and add exclusions where spend leaks"] },
+      { h: "Step 4: Set language targeting and write local ads", p: "Language targeting uses the languages Google understands a user speaks or reads. Target the language your ads and landing pages are written in, and write each campaign's ads for that market." },
+      { list: ["Use US spelling for the US and UK spelling for the UK, Ireland, Australia and most of Canada's English-speaking audience", "Show prices in the local currency (USD, CAD, GBP, EUR, AUD, AED) in ads and on landing pages", "Mention local delivery times, support hours and returns, which build trust in a new market", "In the UAE, consider Arabic ads and landing pages alongside English, since both are widely used", "For non-English European markets such as Germany or France, translate ads and landing pages properly rather than running English ads"] },
+      { h: "Step 5: Plan budgets, bids and ad schedules", p: "Set budgets per country based on the value of a lead or sale there, not an even split. Competitive markets such as the US often cost more per click, while smaller markets may convert well at lower cost." },
+      { list: ["Start each new country with a modest test budget and clear goals for cost per lead or return on ad spend", "Use manual or target-based bidding only once you have enough conversions in that country", "Check the account time zone: ad schedules follow it, so set schedules that match local business hours in each market", "Remember that the account currency cannot be changed later, so budgets for other countries are converted from it"] },
+      { h: "Step 6: Send traffic to the right landing page", p: "Ads perform only as well as the page they lead to. Each country's ads should land on a page that matches the market: local currency, shipping or service area, contact options and, where needed, the right language. If your site has country versions, link to them directly; our guide on [selling internationally from your online store](/blog/sell-internationally-online-store/) covers setting those up." },
+      { h: "Step 7: Track conversions by country and stay compliant", p: "Measure each market separately so you can move budget to what works." },
+      { list: ["Make sure conversion tracking works on every country version of your site", "Segment reports by country and compare cost per conversion, not just clicks", "Show a cookie consent banner where required, such as in the UK and EU, and use consent mode so measurement respects users' choices", "Check Google Ads policies for your industry in each country, as some sectors such as financial services and healthcare have extra rules in certain markets"] },
+      { h: "Common mistakes", list: ["Running one campaign for all countries with a single budget", "Leaving location targeting on 'presence or interest' and paying for clicks from countries you do not serve", "Sending every country to the same page with the wrong currency or spelling", "Judging a new market after a few days instead of a few weeks of data", "Forgetting to exclude countries in Performance Max and Display campaigns"] },
+      { p: "If you would like help launching or managing Google Ads across several countries, our paid ads team can set up the structure, local ad copy and tracking, and work alongside our SEO and social teams so every channel tells the same story." },
+    ],
+    faq: [
+      { q: "Should I create separate Google Ads campaigns for each country?", a: "Yes, for your main markets. Separate campaigns let you set budgets, bids, ad copy and schedules per country and see clearly which markets are profitable." },
+      { q: "What is the difference between 'presence' and 'presence or interest' in Google Ads?", a: "Presence shows ads to people who are in or regularly in your target locations. Presence or interest also includes people elsewhere who have shown interest in those locations, which can waste budget for most businesses." },
+      { q: "Can I run Google Ads in several currencies from one account?", a: "An account has one billing currency that cannot be changed later. You can still advertise in any country and show local prices in your ads and landing pages; budgets are set in the account currency." },
+    ],
+  },
+  {
     slug: "sell-internationally-online-store",
     services: ["ecommerce-development", "seo-services", "ppc-paid-advertising"],
     title: "How to Sell Internationally From Your Online Store",
