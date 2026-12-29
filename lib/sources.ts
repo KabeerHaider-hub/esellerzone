@@ -30,10 +30,12 @@ const S = {
   ecData: { label: "European Commission: Data protection", url: "https://commission.europa.eu/law/law-topic/data-protection_en" },
   ioss: { label: "European Commission: VAT One Stop Shop (IOSS)", url: "https://vat-one-stop-shop.ec.europa.eu/" },
   shopifyIntl: { label: "Shopify Help Center: selling internationally", url: "https://help.shopify.com/en/manual/international" },
+  gscIntl: { label: "Google Search Central: Managing multi-regional and multilingual sites", url: "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" },
   uspto: { label: "USPTO trademarks", url: "https://www.uspto.gov/trademarks" },
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "international-seo-guide": [S.gscIntl],
   "international-google-ads-campaigns": [S.gads],
   "sell-internationally-online-store": [S.ioss, S.shopifyIntl],
   "brand-guidelines-guide": [S.wcag],
