@@ -35,6 +35,7 @@ const S = {
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "best-social-media-platforms-for-business": [S.meta],
   "international-seo-guide": [S.gscIntl],
   "international-google-ads-campaigns": [S.gads],
   "sell-internationally-online-store": [S.ioss, S.shopifyIntl],
