@@ -32,10 +32,12 @@ const S = {
   shopifyIntl: { label: "Shopify Help Center: selling internationally", url: "https://help.shopify.com/en/manual/international" },
   gscIntl: { label: "Google Search Central: Managing multi-regional and multilingual sites", url: "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" },
   euAiAct: { label: "European Commission: AI Act", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" },
+  isbn: { label: "International ISBN Agency", url: "https://www.isbn-international.org/" },
   uspto: { label: "USPTO trademarks", url: "https://www.uspto.gov/trademarks" },
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "how-to-get-an-isbn": [S.isbn, S.kdp],
   "ai-policy-for-business": [S.euAiAct, S.ico],
   "best-social-media-platforms-for-business": [S.meta],
   "international-seo-guide": [S.gscIntl],
