@@ -83,6 +83,36 @@ export type Post = {
 // Starter articles for SEO. Add new posts to this array; pages and the sitemap update automatically.
 export const posts: Post[] = [
   {
+    slug: "how-to-get-an-isbn",
+    services: ["ebook-writing-publishing", "branding-creative"],
+    title: "How to Get an ISBN for Your Book: US, UK, Canada and More",
+    excerpt: "What an ISBN is, when you need one, how many to buy, and where authors in the US, UK, Canada, Australia, Europe and UAE get ISBNs for print and ebooks.",
+    date: "2027-01-01",
+    readMins: 8,
+    category: "Ebooks & Publishing",
+    body: [
+      { p: "If you are publishing a book, whether it is a business book, a guide for your clients or a novel, you will soon meet the ISBN. It is the number that identifies your book to bookshops, libraries, distributors and online retailers. Getting it right matters more than most authors expect, because whoever owns the ISBN is listed as the book's publisher. This guide explains what an ISBN is, when you need one, how many to get, and where to get them in the USA, Canada, the UK, Europe, Australia and the UAE." },
+      { h: "What an ISBN is", p: "An ISBN (International Standard Book Number) is a unique 13-digit identifier for one specific edition and format of a book. It is issued by a national ISBN agency in each country, all coordinated by the International ISBN Agency. Retailers and distributors use it to order, track and sell your book, and the barcode on the back cover is generated from it." },
+      { h: "When you need an ISBN", list: ["Print books sold through bookshops, libraries or wholesale distributors almost always need one", "Each format needs its own ISBN: paperback, hardcover, ebook and audiobook are separate products", "A new edition with significant changes needs a new ISBN, while a reprint with minor corrections does not", "Ebooks sold only on Amazon Kindle do not need an ISBN, because Amazon assigns its own ASIN", "Some ebook stores and aggregators ask for an ISBN, or offer a free one that only works on their platform", "Free PDFs and lead magnets given away from your own website do not need one"] },
+      { h: "Free ISBNs vs buying your own", p: "Self-publishing platforms such as Amazon KDP offer free ISBNs for print books. They are convenient, but there is a trade-off you should understand before choosing." },
+      { list: ["A free platform ISBN lists the platform, not you, as the publisher of record in some databases", "It usually can only be used with that platform, so moving the book elsewhere means a new ISBN and a new listing", "Buying your own ISBNs lets you name your own imprint, such as your company name, and use the number anywhere", "For business books and brand-building titles, owning the ISBN usually looks more professional and keeps you in control"] },
+      { p: "Our guide to [self-publishing on Amazon KDP](/blog/self-publish-book-amazon-kdp/) explains how ISBNs fit into the KDP setup step by step." },
+      { h: "Where to get an ISBN in each market", p: "You get ISBNs from the agency in the country where the publisher (you or your company) is based, not where the book will be sold. An ISBN from any country works worldwide." },
+      { list: ["United States: Bowker is the official ISBN agency and sells single ISBNs and discounted blocks through its MyIdentifiers website", "United Kingdom and Ireland: Nielsen is the official agency and sells ISBNs online through its ISBN Store", "Canada: ISBNs are free for Canadian publishers through ISBN Canada, run by Library and Archives Canada", "Australia: Thorpe-Bowker is the official agency and sells ISBNs online", "Europe: each country has its own agency, such as MVB in Germany and AFNIL in France, and prices and processes vary", "UAE: the UAE Media Council handles ISBN applications for publishers based in the Emirates"] },
+      { p: "Prices change, so check the official agency in your country. Buying a block of 10 usually costs much less per number than buying one at a time, which helps if you plan print, ebook and audiobook editions." },
+      { h: "How many ISBNs you need", p: "Count one ISBN per format and per edition. A typical business book released as a paperback, a hardcover and an ebook needs three. Add an audiobook and it is four. If you plan a second edition or a series, a block of 10 is usually the better value." },
+      { h: "How to assign an ISBN to your book", list: ["Decide your imprint name, the publisher name that will appear with the ISBN, such as your company's name", "Buy ISBNs from your national agency and log in to its dashboard", "Assign one ISBN to each format and enter the title, author, format, page count, price and publication date", "Generate a barcode for the print edition's back cover; most agencies and cover designers can create one", "Use the same details when you set up the book on KDP, IngramSpark or other distributors, so the records match", "Keep a simple record of which ISBN belongs to which format and edition"] },
+      { h: "Legal deposit and copyright", p: "Some countries require publishers to send copies of new books to the national library. This is called legal deposit. For example, the UK requires deposit with the British Library, Canada with Library and Archives Canada, and Australia with the National Library of Australia. In the US, the Library of Congress handles copyright registration and deposit. An ISBN does not give you copyright: copyright exists when you write the work, and registration, where available, is a separate step." },
+      { h: "Common mistakes to avoid", list: ["Using one ISBN for both the paperback and the ebook", "Reusing an ISBN after changing a book significantly", "Letting a freelancer or agency buy ISBNs in their own name, which makes them the publisher of record", "Entering different titles or author names on the ISBN record and the retailer listing", "Forgetting to update the ISBN record when the price or publication date changes"] },
+      { p: "Planning a book to grow your business? Start with the content and the audience: our guide on [how to hire a ghostwriter](/blog/how-to-hire-a-ghostwriter/) covers the writing side. Our ebook team can write, design, format and publish your book with the ISBNs in your own name, and our branding team can design a cover that matches your brand." },
+    ],
+    faq: [
+      { q: "Do I need an ISBN to sell an ebook on Amazon?", a: "No. Kindle ebooks sold on Amazon are identified by Amazon's own ASIN, so an ISBN is optional. You will need one for print books sold widely and for some other ebook stores." },
+      { q: "Can I use a US ISBN to sell my book in the UK or Europe?", a: "Yes. An ISBN works worldwide. You buy it from the agency in the country where the publisher is based, and it can be used for sales in any country." },
+      { q: "Is a free ISBN from a self-publishing platform good enough?", a: "It can be for a first book sold on one platform. If you want your company named as the publisher or plan to sell through several distributors, buying your own ISBNs gives you more control." },
+    ],
+  },
+  {
     slug: "ai-policy-for-business",
     services: ["ai-automation", "software-solutions"],
     title: "AI Policy for Business: How to Use AI Safely and Legally",
