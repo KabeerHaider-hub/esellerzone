@@ -37,6 +37,7 @@ const S = {
 } satisfies Record<string, Src>;
 
 export const postSources: Record<string, Src[]> = {
+  "publish-app-app-store-google-play": [S.appReview, S.playConsole],
   "how-to-get-an-isbn": [S.isbn, S.kdp],
   "ai-policy-for-business": [S.euAiAct, S.ico],
   "best-social-media-platforms-for-business": [S.meta],
